@@ -553,4 +553,25 @@ class CssPropertyMapperTest {
     assertTrue(resolveAndMap("border-x-4").contains("0px 4px 0px 4px"));
     assertTrue(resolveAndMap("border-y-4").contains("4px 0px 4px 0px"));
   }
+
+  @Test
+  void testMaxWidthAndLargeFontScales() {
+    assertTrue(resolveAndMap("max-w-4xl").contains("896px"), resolveAndMap("max-w-4xl"));
+    assertTrue(resolveAndMap("max-w-5xl").contains("1024px"), resolveAndMap("max-w-5xl"));
+    assertTrue(resolveAndMap("max-w-6xl").contains("1152px"), resolveAndMap("max-w-6xl"));
+    assertTrue(resolveAndMap("max-w-7xl").contains("1280px"), resolveAndMap("max-w-7xl"));
+    assertTrue(resolveAndMap("text-5xl").contains("48px"), resolveAndMap("text-5xl"));
+    assertTrue(resolveAndMap("text-7xl").contains("72px"), resolveAndMap("text-7xl"));
+    assertTrue(resolveAndMap("text-9xl").contains("128px"), resolveAndMap("text-9xl"));
+  }
+
+  @Test
+  void testSpacingScaleEmitsTailwindPixels() {
+    // Tailwind: N => N * 4px. This used to yield 2/4/6px for p-1/p-2/p-3.
+    assertTrue(resolveAndMap("p-1").contains("4px"), resolveAndMap("p-1"));
+    assertTrue(resolveAndMap("p-2").contains("8px"), resolveAndMap("p-2"));
+    assertTrue(resolveAndMap("p-3").contains("12px"), resolveAndMap("p-3"));
+    assertTrue(resolveAndMap("px-1").contains("0px 4px 0px 4px"), resolveAndMap("px-1"));
+    assertTrue(resolveAndMap("p-4").contains("16px"), resolveAndMap("p-4"));
+  }
 }

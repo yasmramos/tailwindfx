@@ -314,6 +314,10 @@ public final class CssPropertyMapper {
       case "xl" -> "576px";
       case "2xl" -> "672px";
       case "3xl" -> "768px";
+      case "4xl" -> "896px";
+      case "5xl" -> "1024px";
+      case "6xl" -> "1152px";
+      case "7xl" -> "1280px";
         // JavaFX does not support percentage values in -fx-max-width/-fx-pref-width properties.
         // "full" should be handled programmatically via maxWidth(Double.MAX_VALUE) or layout
         // managers.
@@ -551,6 +555,11 @@ public final class CssPropertyMapper {
       case "2xl" -> "24px";
       case "3xl" -> "30px";
       case "4xl" -> "36px";
+      case "5xl" -> "48px";
+      case "6xl" -> "60px";
+      case "7xl" -> "72px";
+      case "8xl" -> "96px";
+      case "9xl" -> "128px";
       default -> null;
     };
   }

@@ -38,6 +38,19 @@ class StyleResolverTest {
   }
 
   @Test
+  void testSpacingScaleMatchesTailwind() {
+    // Tailwind: spacing unit = 0.25rem (4px). N => N * 4px.
+    assertEquals("4px", resolver.resolve(StyleToken.parse("p-1")));
+    assertEquals("8px", resolver.resolve(StyleToken.parse("p-2")));
+    assertEquals("12px", resolver.resolve(StyleToken.parse("p-3")));
+    assertEquals("4px", resolver.resolve(StyleToken.parse("w-1")));
+    assertEquals("8px", resolver.resolve(StyleToken.parse("h-2")));
+    assertEquals("12px", resolver.resolve(StyleToken.parse("gap-3")));
+    assertEquals("8px", resolver.resolve(StyleToken.parse("mt-2")));
+    assertEquals("4px", resolver.resolve(StyleToken.parse("px-1")));
+  }
+
+  @Test
   void testResolveColorToken() {
     StyleToken token = StyleToken.parse("bg-blue-500");
     String result = resolver.resolve(token);

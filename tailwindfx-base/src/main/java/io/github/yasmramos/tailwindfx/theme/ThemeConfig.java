@@ -227,15 +227,10 @@ public final class ThemeConfig {
             });
       }
 
-      // Spacing: 0-64 (base 4px)
+      // Spacing: index N maps to N * 0.25rem (4px). p-1 = 4px, p-2 = 8px, p-3 = 12px, ...
       for (int i = 0; i <= 64; i++) {
         spacing[i] = i * 4.0;
       }
-      // Ajustes especiales
-      spacing[0] = 0;
-      spacing[1] = 2;
-      spacing[2] = 4;
-      spacing[3] = 6;
 
       // Breakpoints
       breakpoints.put("sm", 640);
