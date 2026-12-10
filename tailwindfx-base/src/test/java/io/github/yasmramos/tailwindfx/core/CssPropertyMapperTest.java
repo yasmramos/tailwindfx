@@ -422,4 +422,135 @@ class CssPropertyMapperTest {
     assertNull(mapper.map(null, "10px"));
     assertNull(mapper.map(StyleToken.parse("p-4"), null));
   }
+
+  // ---------------------------------------------------------------------------
+  // Additional branch coverage for named-value resolvers. The cases below cover
+  // switch arms that the existing tests do not reach (remaining cursor keywords,
+  // every explicit blur/brightness/contrast value, all skew steps, and the
+  // right/bottom/left/y border side widths).
+  // ---------------------------------------------------------------------------
+
+  @Test
+  void testResolveCursorValues() {
+    assertEquals("default", mapper.resolveNamedValue("cursor", "default"));
+    assertEquals("hand", mapper.resolveNamedValue("cursor", "pointer"));
+    assertEquals("text", mapper.resolveNamedValue("cursor", "text"));
+    assertEquals("move", mapper.resolveNamedValue("cursor", "move"));
+    assertEquals("wait", mapper.resolveNamedValue("cursor", "wait"));
+    assertEquals("wait", mapper.resolveNamedValue("cursor", "help"));
+    assertEquals("crosshair", mapper.resolveNamedValue("cursor", "crosshair"));
+    assertEquals("disappear", mapper.resolveNamedValue("cursor", "not-allowed"));
+    assertEquals("default", mapper.resolveNamedValue("cursor", "context-menu"));
+    assertEquals("text", mapper.resolveNamedValue("cursor", "vertical-text"));
+    assertEquals("hand", mapper.resolveNamedValue("cursor", "alias"));
+    assertEquals("move", mapper.resolveNamedValue("cursor", "all-scroll"));
+    assertEquals("open-hand", mapper.resolveNamedValue("cursor", "grab"));
+    assertEquals("closed-hand", mapper.resolveNamedValue("cursor", "grabbing"));
+    assertEquals("h-resize", mapper.resolveNamedValue("cursor", "col-resize"));
+    assertEquals("v-resize", mapper.resolveNamedValue("cursor", "row-resize"));
+    assertEquals("n-resize", mapper.resolveNamedValue("cursor", "n-resize"));
+    assertEquals("e-resize", mapper.resolveNamedValue("cursor", "e-resize"));
+    assertEquals("s-resize", mapper.resolveNamedValue("cursor", "s-resize"));
+    assertEquals("w-resize", mapper.resolveNamedValue("cursor", "w-resize"));
+    assertEquals("ne-resize", mapper.resolveNamedValue("cursor", "ne-resize"));
+    assertEquals("nw-resize", mapper.resolveNamedValue("cursor", "nw-resize"));
+    assertEquals("se-resize", mapper.resolveNamedValue("cursor", "se-resize"));
+    assertEquals("sw-resize", mapper.resolveNamedValue("cursor", "sw-resize"));
+    assertEquals("ne-resize", mapper.resolveNamedValue("cursor", "nesw-resize"));
+    assertEquals("nw-resize", mapper.resolveNamedValue("cursor", "nwse-resize"));
+    assertEquals("none", mapper.resolveNamedValue("cursor", "none"));
+    assertNull(mapper.resolveNamedValue("cursor", "bogus"));
+  }
+
+  @Test
+  void testResolveBlurValues() {
+    assertEquals("0px", mapper.resolveNamedValue("blur", "none"));
+    assertEquals("2px", mapper.resolveNamedValue("blur", "sm"));
+    assertEquals("4px", mapper.resolveNamedValue("blur", "default"));
+    assertEquals("8px", mapper.resolveNamedValue("blur", "md"));
+    assertEquals("12px", mapper.resolveNamedValue("blur", "lg"));
+    assertEquals("16px", mapper.resolveNamedValue("blur", "xl"));
+    assertEquals("24px", mapper.resolveNamedValue("blur", "2xl"));
+    assertEquals("32px", mapper.resolveNamedValue("blur", "3xl"));
+    assertEquals("10px", mapper.resolveNamedValue("blur", "10"));
+    assertNull(mapper.resolveNamedValue("blur", "bogus"));
+  }
+
+  @Test
+  void testResolveBrightnessValues() {
+    assertEquals("0%", mapper.resolveNamedValue("brightness", "0"));
+    assertEquals("50%", mapper.resolveNamedValue("brightness", "50"));
+    assertEquals("75%", mapper.resolveNamedValue("brightness", "75"));
+    assertEquals("90%", mapper.resolveNamedValue("brightness", "90"));
+    assertEquals("95%", mapper.resolveNamedValue("brightness", "95"));
+    assertEquals("100%", mapper.resolveNamedValue("brightness", "100"));
+    assertEquals("105%", mapper.resolveNamedValue("brightness", "105"));
+    assertEquals("110%", mapper.resolveNamedValue("brightness", "110"));
+    assertEquals("125%", mapper.resolveNamedValue("brightness", "125"));
+    assertEquals("150%", mapper.resolveNamedValue("brightness", "150"));
+    assertEquals("200%", mapper.resolveNamedValue("brightness", "200"));
+    assertEquals("37%", mapper.resolveNamedValue("brightness", "37"));
+  }
+
+  @Test
+  void testResolveContrastValues() {
+    assertEquals("0%", mapper.resolveNamedValue("contrast", "0"));
+    assertEquals("50%", mapper.resolveNamedValue("contrast", "50"));
+    assertEquals("75%", mapper.resolveNamedValue("contrast", "75"));
+    assertEquals("100%", mapper.resolveNamedValue("contrast", "100"));
+    assertEquals("125%", mapper.resolveNamedValue("contrast", "125"));
+    assertEquals("150%", mapper.resolveNamedValue("contrast", "150"));
+    assertEquals("200%", mapper.resolveNamedValue("contrast", "200"));
+    assertEquals("42%", mapper.resolveNamedValue("contrast", "42"));
+  }
+
+  @Test
+  void testResolveGrayscaleInvertSepiaValues() {
+    for (String prefix : new String[] {"grayscale", "invert", "sepia"}) {
+      assertEquals("0%", mapper.resolveNamedValue(prefix, "0"));
+      assertEquals("100%", mapper.resolveNamedValue(prefix, "100"));
+      assertEquals("60%", mapper.resolveNamedValue(prefix, "60"));
+      assertNull(mapper.resolveNamedValue(prefix, "bogus"));
+    }
+  }
+
+  @Test
+  void testResolveSkewValues() {
+    for (String prefix : new String[] {"skew-x", "skew-y"}) {
+      assertEquals("0", mapper.resolveNamedValue(prefix, "0"));
+      assertEquals("0.0175", mapper.resolveNamedValue(prefix, "1"));
+      assertEquals("0.0349", mapper.resolveNamedValue(prefix, "2"));
+      assertEquals("0.0524", mapper.resolveNamedValue(prefix, "3"));
+      assertEquals("0.1051", mapper.resolveNamedValue(prefix, "6"));
+      assertEquals("0.2126", mapper.resolveNamedValue(prefix, "12"));
+      assertEquals(
+          String.valueOf(Math.tan(Math.toRadians(45))),
+          mapper.resolveNamedValue(prefix, "45"));
+      assertNull(mapper.resolveNamedValue(prefix, "bogus"));
+    }
+  }
+
+  @Test
+  void testResolveBorderRadiusAndShadowValues() {
+    for (String r : new String[] {"none", "sm", "default", "md", "lg", "xl", "2xl", "3xl", "full"}) {
+      assertNotNull(mapper.resolveNamedValue("rounded", r), "rounded-" + r);
+    }
+    assertNull(mapper.resolveNamedValue("rounded", "bogus"));
+
+    for (String s : new String[] {"sm", "md", "lg", "xl", "2xl"}) {
+      assertNotNull(mapper.resolveNamedValue("shadow", s), "shadow-" + s);
+    }
+    assertNull(mapper.resolveNamedValue("shadow", "none"));
+    assertNull(mapper.resolveNamedValue("shadow", "bogus"));
+  }
+
+  @Test
+  void testMapBorderSideWidths() {
+    assertTrue(resolveAndMap("border-t-4").contains("4px 0px 0px 0px"));
+    assertTrue(resolveAndMap("border-r-4").contains("0px 4px 0px 0px"));
+    assertTrue(resolveAndMap("border-b-4").contains("0px 0px 4px 0px"));
+    assertTrue(resolveAndMap("border-l-4").contains("0px 0px 0px 4px"));
+    assertTrue(resolveAndMap("border-x-4").contains("0px 4px 0px 4px"));
+    assertTrue(resolveAndMap("border-y-4").contains("4px 0px 4px 0px"));
+  }
 }
