@@ -622,10 +622,12 @@ public final class CssPropertyMapper {
     // shadow utility in the generated stylesheet.
     return switch (shadow) {
       case "sm" -> "dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1)";
-      case "default", "md" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1)";
+      case "default" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1)";
+      case "md" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 4)";
       case "lg" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 10)";
       case "xl" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 25, 0, 0, 20)";
       case "2xl" -> "dropshadow(gaussian, rgba(0,0,0,0.25), 50, 0, 0, 25)";
+      case "inner" -> "innershadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 2)";
         // JavaFX CSS offers no way to clear an inherited effect from a class rule.
       case "none" -> null;
       default -> null;

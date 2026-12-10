@@ -44,6 +44,10 @@ public final class StyleToken {
   // Basic scale: p-4, w-12, gap-8
   private static final Pattern SCALE = Pattern.compile("^(-?)([a-z][a-z-]*)-(\\d+)$");
 
+  // Fractional scale: p-0.5, gap-1.5, w-2.5 (Tailwind .5 spacing steps)
+  private static final Pattern FRACTIONAL_SCALE =
+      Pattern.compile("^(-?)([a-z][a-z-]*)-(\\d+\\.\\d+)$");
+
   // Named: text-sm, rounded-lg, font-bold
   private static final Pattern NAMED = Pattern.compile("^(-?)([a-z][a-z-]*)-([a-z0-9]+)$");
 
@@ -51,6 +55,7 @@ public final class StyleToken {
 
   public enum Kind {
     SCALE,
+    FRACTIONAL,
     COLOR_SHADE,
     ARBITRARY,
     NAMED,
@@ -64,6 +69,7 @@ public final class StyleToken {
   public final Integer shade; // 500, 300, 900 (COLOR_SHADE only)
   public final Integer alpha; // 0-100, null when there is no /alpha
   public final Integer scale; // 4, 8, 12 (SCALE only)
+  public final Double scaleDecimal; // 0.5, 1.5, 2.5 (FRACTIONAL only)
   public final String namedValue; // "sm", "lg", "bold" (NAMED/COLOR_SHADE)
   public final String arbitraryVal; // "13px", "#ff6600" (ARBITRARY)
   public final String subPrefix; // "x", "y", "t", "r", "b", "l" from px-4, pt-2
@@ -142,6 +148,25 @@ public final class StyleToken {
           Kind.SCALE);
     }
 
+    // 3b. Fractional scale: p-0.5, gap-1.5, -translate-x-0.5 (Tailwind .5 spacing steps)
+    m = FRACTIONAL_SCALE.matcher(token);
+    if (m.matches()) {
+      String[] parts = splitSubPrefix(m.group(2));
+      return new StyleToken(
+          raw,
+          !m.group(1).isEmpty(),
+          parts[0], // prefix base
+          parts[1], // subPrefix (x, y, t, r, b, l) o null
+          null,
+          null,
+          null,
+          null,
+          Double.parseDouble(m.group(3)), // fractional scale (0.5, 1.5, ...)
+          null,
+          null,
+          Kind.FRACTIONAL);
+    }
+
     // 4. Named: text-sm, rounded-lg, font-bold, opacity-75 (no color shade)
     m = NAMED.matcher(token);
     if (m.matches()) {
@@ -208,6 +233,34 @@ public final class StyleToken {
       String namedValue,
       String arbitraryVal,
       Kind kind) {
+    this(
+        raw,
+        negative,
+        prefix,
+        subPrefix,
+        colorName,
+        shade,
+        alpha,
+        scale,
+        null,
+        namedValue,
+        arbitraryVal,
+        kind);
+  }
+
+  private StyleToken(
+      String raw,
+      boolean negative,
+      String prefix,
+      String subPrefix,
+      String colorName,
+      Integer shade,
+      Integer alpha,
+      Integer scale,
+      Double scaleDecimal,
+      String namedValue,
+      String arbitraryVal,
+      Kind kind) {
     this.raw = raw;
     this.negative = negative;
     this.prefix = prefix;
@@ -216,6 +269,7 @@ public final class StyleToken {
     this.shade = shade;
     this.alpha = alpha;
     this.scale = scale;
+    this.scaleDecimal = scaleDecimal;
     this.namedValue = namedValue;
     this.arbitraryVal = arbitraryVal;
     this.kind = kind;

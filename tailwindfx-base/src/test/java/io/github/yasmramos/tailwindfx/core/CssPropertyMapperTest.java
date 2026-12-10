@@ -193,7 +193,7 @@ class CssPropertyMapperTest {
         "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);",
         resolveAndMap("shadow-sm"));
     assertEquals(
-        "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);",
+        "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 4);",
         resolveAndMap("shadow-md"));
     assertEquals(
         "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 10);",
@@ -204,6 +204,18 @@ class CssPropertyMapperTest {
     assertEquals(
         "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 50, 0, 0, 25);",
         resolveAndMap("shadow-2xl"));
+    assertEquals(
+        "-fx-effect: innershadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 2);",
+        resolveAndMap("shadow-inner"));
+  }
+
+  @Test
+  void testFractionalSpacingMapsToCss() {
+    assertEquals("-fx-padding: 2px;", resolveAndMap("p-0.5"));
+    assertEquals("-fx-padding: 0px 6px 0px 6px;", resolveAndMap("px-1.5"));
+    assertEquals("-fx-pref-width: 2px;", resolveAndMap("w-0.5"));
+    assertEquals("-fx-hgap: 6px; -fx-vgap: 6px;", resolveAndMap("gap-1.5"));
+    assertEquals("-fx-translate-x: -2px;", resolveAndMap("-translate-x-0.5"));
   }
 
   @Test
@@ -537,7 +549,7 @@ class CssPropertyMapperTest {
     }
     assertNull(mapper.resolveNamedValue("rounded", "bogus"));
 
-    for (String s : new String[] {"sm", "md", "lg", "xl", "2xl"}) {
+    for (String s : new String[] {"default", "sm", "md", "lg", "xl", "2xl", "inner"}) {
       assertNotNull(mapper.resolveNamedValue("shadow", s), "shadow-" + s);
     }
     assertNull(mapper.resolveNamedValue("shadow", "none"));

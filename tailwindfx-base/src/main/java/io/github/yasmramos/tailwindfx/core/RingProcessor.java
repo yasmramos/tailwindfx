@@ -29,6 +29,9 @@ public final class RingProcessor {
   private static final String RING_OPACITY_PREFIX = "ring-opacity";
   private static final String RING_OFFSET_PREFIX = "ring-offset";
 
+  // Tailwind CSS v4 default ring width is 1px (v3 used 3px).
+  private static final int DEFAULT_RING_WIDTH_PX = 1;
+
   private RingProcessor() {
     // Utility class
   }
@@ -86,7 +89,7 @@ public final class RingProcessor {
     if (token.kind == StyleToken.Kind.COLOR_SHADE && token.colorName != null) {
       String color = resolveRingColor(token);
       if (color != null) {
-        return "-fx-border-color: " + color + "; -fx-border-width: 3px;";
+        return "-fx-border-color: " + color + "; -fx-border-width: " + DEFAULT_RING_WIDTH_PX + "px;";
       }
     }
 
@@ -94,7 +97,7 @@ public final class RingProcessor {
     if (token.kind == StyleToken.Kind.NAMED && token.namedValue != null) {
       String color = resolveNamedRingColor(token.namedValue);
       if (color != null) {
-        return "-fx-border-color: " + color + "; -fx-border-width: 3px;";
+        return "-fx-border-color: " + color + "; -fx-border-width: " + DEFAULT_RING_WIDTH_PX + "px;";
       }
     }
 
@@ -106,7 +109,7 @@ public final class RingProcessor {
       if (arbitraryVal.startsWith("#")
           || arbitraryVal.startsWith("rgb")
           || arbitraryVal.startsWith("rgba")) {
-        return "-fx-border-color: " + arbitraryVal + "; -fx-border-width: 3px;";
+        return "-fx-border-color: " + arbitraryVal + "; -fx-border-width: " + DEFAULT_RING_WIDTH_PX + "px;";
       }
 
       // Otherwise assume it's a width

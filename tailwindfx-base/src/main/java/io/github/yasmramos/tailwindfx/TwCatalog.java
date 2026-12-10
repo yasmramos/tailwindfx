@@ -369,21 +369,9 @@ public final class TwCatalog {
     utilities.add("antialiased");
     utilities.add("subpixel-antialiased");
 
-    // Letter spacing
-    utilities.add("tracking-tighter");
-    utilities.add("tracking-tight");
-    utilities.add("tracking-normal");
-    utilities.add("tracking-wide");
-    utilities.add("tracking-wider");
-    utilities.add("tracking-widest");
-
-    // Line height
-    utilities.add("leading-none");
-    utilities.add("leading-tight");
-    utilities.add("leading-snug");
-    utilities.add("leading-normal");
-    utilities.add("leading-relaxed");
-    utilities.add("leading-loose");
+    // Letter spacing (tracking-*) and line height (leading-*) are intentionally not advertised:
+    // JavaFX exposes neither letter-spacing nor a line-height multiplier for Node/Labeled, so
+    // these tokens would compile to nothing. Listing them here would create silent no-ops.
 
     // List style
     utilities.add("list-none");

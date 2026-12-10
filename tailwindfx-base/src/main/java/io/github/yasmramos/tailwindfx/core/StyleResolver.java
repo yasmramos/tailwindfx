@@ -4,6 +4,7 @@ import io.github.yasmramos.tailwindfx.style.StyleToken;
 import io.github.yasmramos.tailwindfx.theme.ThemeConfig;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * StyleResolver — Resolves Tailwind tokens into style values.
@@ -36,11 +37,41 @@ public final class StyleResolver {
 
     return switch (token.kind) {
       case SCALE -> resolveScale(token);
+      case FRACTIONAL -> resolveFractional(token);
       case COLOR_SHADE -> resolveColor(token);
       case ARBITRARY -> resolveArbitrary(token);
       case NAMED -> resolveNamed(token);
       default -> null;
     };
+  }
+
+  /** Prefixes whose fractional steps (p-0.5, gap-1.5, ...) are Tailwind spacing values. */
+  private static final Set<String> FRACTIONAL_SPACING_PREFIXES =
+      Set.of(
+          "p", "m", "w", "h", "gap", "translate", "inset", "top", "right", "bottom", "left",
+          "size", "space");
+
+  private String resolveFractional(StyleToken token) {
+    if (token.scaleDecimal == null || !FRACTIONAL_SPACING_PREFIXES.contains(token.prefix)) {
+      return null;
+    }
+    // Tailwind spacing unit is 0.25rem (4px): 0.5 -> 2px, 1.5 -> 6px, 2.5 -> 10px, 3.5 -> 14px.
+    double px = token.scaleDecimal * 4.0;
+    if (token.negative) {
+      px = -px;
+    }
+    return formatPx(px);
+  }
+
+  private static String formatPx(double px) {
+    if (px == Math.rint(px)) {
+      return (long) px + "px";
+    }
+    String s = String.format(Locale.ROOT, "%.2f", px).replaceAll("0+$", "");
+    if (s.endsWith(".")) {
+      s = s.substring(0, s.length() - 1);
+    }
+    return s + "px";
   }
 
   private String resolveScale(StyleToken token) {

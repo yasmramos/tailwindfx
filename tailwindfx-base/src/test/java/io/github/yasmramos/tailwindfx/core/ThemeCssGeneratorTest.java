@@ -184,7 +184,7 @@ public class ThemeCssGeneratorTest {
         css.contains(
             "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);"), "shadow-sm");
     assertTrue(
-        css.contains("-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);"),
+        css.contains("-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 4);"),
         "shadow-md");
     assertTrue(
         css.contains("-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 10);"),
@@ -195,6 +195,9 @@ public class ThemeCssGeneratorTest {
     assertTrue(
         css.contains("-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 50, 0, 0, 25);"),
         "shadow-2xl");
+    assertTrue(
+        css.contains("-fx-effect: innershadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 2);"),
+        "shadow-inner");
     // The old invalid 4-argument form must be gone.
     assertFalse(css.contains("dropshadow(0,"), "invalid legacy dropshadow signature found");
   }

@@ -487,4 +487,18 @@ class TokenRegistryTest {
     assertTrue(TokenRegistry.isLayoutDependent("-gap-4"));
     assertTrue(TokenRegistry.isJitPrefix("-bg-[#fff]"));
   }
+
+  @Test
+  @DisplayName("Fractional spacing steps require JIT compilation")
+  void testFractionalSpacingRequiresJit() {
+    assertTrue(TokenRegistry.requiresJitCompilation("p-0.5"));
+    assertTrue(TokenRegistry.requiresJitCompilation("p-1.5"));
+    assertTrue(TokenRegistry.requiresJitCompilation("gap-2.5"));
+    assertTrue(TokenRegistry.requiresJitCompilation("-translate-x-0.5"));
+    assertTrue(TokenRegistry.requiresJitCompilation("hover:p-3.5"));
+    // Integer scale steps still resolve through the stylesheet, not JIT.
+    assertFalse(TokenRegistry.requiresJitCompilation("p-4"));
+    // Fractional values outside the spacing scale are not Tailwind spacing utilities.
+    assertFalse(TokenRegistry.requiresJitCompilation("opacity-0.5"));
+  }
 }
