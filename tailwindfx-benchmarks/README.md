@@ -75,6 +75,40 @@ java -jar tailwindfx-benchmarks/target/benchmarks.jar -lp
 
 ## Benchmark Classes
 
+### StyleApplyBenchmark
+
+Each pair compares one warm-cache `TwStyle.apply` call with one `Region.setStyle` call
+using the equivalent prebuilt inline CSS.
+
+| Utilities per call | TailwindFX | Manual CSS |
+|--------------------|------------|------------|
+| 1 | `simple` | `manualCssSimple` |
+| 10 | `batch10` | `manualCssBatch10` |
+| 50 | `batch50` | `manualCssBatch50` |
+| 100 | `batch100` | `manualCssBatch100` |
+
+The simple case applies `w-[320px]`. All cases use arbitrary values so both paths
+write inline CSS. The larger batches repeat ten utilities with different values.
+Setup warms the compiler cache and saves the final CSS after TailwindFX merges
+repeated properties. Batch size counts input tokens.
+
+Each worker reuses one unattached `Region` and clears its classes and inline style
+before each iteration. The measurements cover repeated application of the same
+style, including JavaFX's fast path for an unchanged string. They exclude scene
+rendering and event dispatch.
+
+Run a short check with allocation profiling from the repository root after building.
+On headless Linux, install Xvfb and prefix the command with `xvfb-run -a`.
+
+```bash
+java -jar tailwindfx-benchmarks/target/benchmarks.jar 'StyleApplyBenchmark.*' -wi 1 -i 1 -f 1 -prof gc
+```
+
+Throughput is measured in calls per second. `gc.alloc.rate.norm` reports bytes
+allocated per call (B/op), including the entire batch for batch methods. Compare
+each pair at the same size. Robust CI runs upload `allocation-results.json` in
+the separate `jmh-allocation-results` artifact.
+
 ### JitCompilerBenchmark
 Measures the performance of `JitCompiler.compile()` with different cache scenarios:
 - **benchmarkCacheHit**: Compilation with warm cache (tokens pre-populated) - Average Time mode
