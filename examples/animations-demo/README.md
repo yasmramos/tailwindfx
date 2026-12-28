@@ -6,11 +6,11 @@ inline styles.
 
 ## Running
 
-The examples are part of the `examples` Maven profile:
+Run these commands from the repository root with the `examples` Maven profile:
 
 ```bash
 # Build the example module (and its dependencies)
-mvn -P examples -pl examples/animations-demo -am package
+mvn -P examples -pl examples/animations-demo -am -DskipTests install
 
 # Run the main showcase
 mvn -P examples -pl examples/animations-demo javafx:run
