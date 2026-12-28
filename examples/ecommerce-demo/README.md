@@ -39,11 +39,10 @@ From the repository root, build the required modules once:
 mvn -P examples -pl examples/ecommerce-demo -am -DskipTests install
 ```
 
-Then launch the application:
+From the same repository root, launch the application:
 
 ```bash
-cd examples/ecommerce-demo
-mvn javafx:run
+mvn -P examples -pl examples/ecommerce-demo javafx:run
 ```
 
 ## Running the tests
@@ -85,7 +84,7 @@ Key files:
 
 The screenshots in this README were captured headlessly by rendering the scene and writing a PNG.
 To regenerate them, add a small TestFX `*IT` test that calls `scene.snapshot(null)` on the FX thread
-and writes the image with `ImageIO`, then run it with `mvn verify`.
+and writes the image with `ImageIO`, then run the verification command above.
 
 ## License
 

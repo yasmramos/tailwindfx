@@ -424,4 +424,133 @@ class GradientProcessorTest {
       assertTrue(result.inlineStyle().contains("to bottom right"));
     }
   }
+
+  @Nested
+  @DisplayName("Named colors, arbitrary values and opacity")
+  class NamedColorCoverageTests {
+
+    private String gradient(String... tokens) {
+      GradientProcessor.GradientResult result = GradientProcessor.processGradientTokens(tokens);
+      assertTrue(result.isGradient(), "expected a gradient for " + java.util.Arrays.toString(tokens));
+      assertNotNull(result.inlineStyle());
+      return result.inlineStyle();
+    }
+
+    @Test
+    @DisplayName("Resolves every named color keyword")
+    void testAllNamedColors() {
+      String[][] colors = {
+        {"transparent", "transparent"},
+        {"white", "#ffffff"},
+        {"black", "#000000"},
+        {"red", "#ef4444"},
+        {"green", "#22c55e"},
+        {"blue", "#3b82f6"},
+        {"yellow", "#eab308"},
+        {"purple", "#a855f7"},
+        {"pink", "#ec4899"},
+        {"gray", "#6b7280"},
+        {"grey", "#6b7280"},
+        {"orange", "#f97316"},
+        {"teal", "#14b8a6"},
+        {"cyan", "#06b6d4"},
+        {"indigo", "#6366f1"},
+        {"lime", "#84cc16"},
+        {"emerald", "#10b981"},
+        {"rose", "#f43f5e"},
+        {"amber", "#f59e0b"},
+        {"sky", "#0ea5e9"},
+        {"violet", "#8b5cf6"},
+        {"fuchsia", "#d946ef"},
+        {"slate", "#475569"},
+        {"zinc", "#525252"},
+        {"neutral", "#737373"},
+        {"stone", "#78716c"},
+      };
+      for (String[] color : colors) {
+        String css = gradient("from-" + color[0]);
+        assertTrue(css.contains(color[1]), color[0] + " -> " + css);
+      }
+    }
+
+    @Test
+    @DisplayName("Named color matching is case-insensitive")
+    void testNamedColorCaseInsensitive() {
+      assertTrue(gradient("from-WHITE").contains("#ffffff"));
+      assertTrue(gradient("from-Red").contains("#ef4444"));
+    }
+
+    @Test
+    @DisplayName("Unknown named color yields no gradient")
+    void testUnknownNamedColor() {
+      assertFalse(
+          GradientProcessor.processGradientTokens(new String[] {"from-notacolor"}).isGradient());
+    }
+
+    @Test
+    @DisplayName("Arbitrary hex, rgb, hsl and named values")
+    void testArbitraryValues() {
+      assertTrue(gradient("from-[#fff]").contains("#fff"));
+      assertTrue(gradient("from-[rgb(255,0,0)]").contains("rgb(255,0,0)"));
+      assertTrue(gradient("from-[hsl(0,100%,50%)]").contains("hsl(0,100%,50%)"));
+      assertTrue(gradient("from-[red]").contains("#ef4444"));
+      assertFalse(
+          GradientProcessor.processGradientTokens(new String[] {"from-[notacolor]"}).isGradient());
+    }
+
+    @Test
+    @DisplayName("Opacity modifiers accept percent, decimal, empty and invalid values")
+    void testOpacityModifiers() {
+      assertTrue(gradient("from-blue-500/80").contains("rgba("));
+      assertTrue(gradient("from-blue-500/0.5").contains("rgba("));
+      assertTrue(gradient("from-blue-500/").contains("rgba("));
+      assertTrue(gradient("from-blue-500/abc").contains("rgba("));
+    }
+
+    @Test
+    @DisplayName("Opacity modifier on a non-hex base returns the base color")
+    void testOpacityOnNonHexBase() {
+      String css = gradient("from-transparent/50");
+      assertTrue(css.contains("transparent"), css);
+    }
+
+    @Test
+    @DisplayName("Opacity modifier on an invalid base yields no gradient")
+    void testOpacityOnInvalidBase() {
+      assertFalse(
+          GradientProcessor.processGradientTokens(new String[] {"from-notacolor/50"})
+              .isGradient());
+    }
+
+    @Test
+    @DisplayName("Invalid hex with opacity falls back to the raw value")
+    void testOpacityOnInvalidHex() {
+      String css = gradient("from-[#ggg]/50");
+      assertTrue(css.contains("#ggg"), css);
+    }
+
+    @Test
+    @DisplayName("Non-numeric and unknown shades yield no gradient")
+    void testNonNumericShade() {
+      assertFalse(
+          GradientProcessor.processGradientTokens(new String[] {"from-blue-dark"}).isGradient());
+      assertFalse(
+          GradientProcessor.processGradientTokens(new String[] {"from-unknown-500"}).isGradient());
+    }
+
+    @Test
+    @DisplayName("Unknown direction falls back to bottom")
+    void testUnknownDirectionFallsBackToBottom() {
+      String css = gradient("bg-gradient-to-zzz", "from-red", "to-blue");
+      assertTrue(css.contains("to bottom"), css);
+    }
+
+    @Test
+    @DisplayName("Blank and null tokens are ignored")
+    void testBlankTokensIgnored() {
+      GradientProcessor.GradientResult result =
+          GradientProcessor.processGradientTokens(new String[] {null, "", "   ", "from-red"});
+      assertTrue(result.isGradient());
+    }
+  }
 }

@@ -162,4 +162,11 @@ class RingProcessorTest {
     assertNotNull(css);
     assertTrue(css.contains("derive(-fx-text-fill"));
   }
+
+  @Test
+  void testRingDefaultWidthMatchesTailwindV4() {
+    String css = RingProcessor.processRingToken(StyleToken.parse("ring-blue-500"));
+    assertNotNull(css);
+    assertTrue(css.contains("-fx-border-width: 1px"), css);
+  }
 }

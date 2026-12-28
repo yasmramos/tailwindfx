@@ -368,7 +368,7 @@ public final class TwLayout {
     }
 
     try {
-      return Integer.parseInt(token.substring(token.lastIndexOf('-') + 1)) * TwConfig.unit();
+      return Double.parseDouble(token.substring(token.lastIndexOf('-') + 1)) * TwConfig.unit();
     } catch (NumberFormatException e) {
       return Double.NaN;
     }

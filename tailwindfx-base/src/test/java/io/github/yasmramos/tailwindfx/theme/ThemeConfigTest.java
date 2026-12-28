@@ -118,9 +118,9 @@ class ThemeConfigTest {
     ThemeConfig config = ThemeConfig.defaultConfig();
 
     assertEquals(0.0, config.spacing(0), "Spacing 0 should be 0");
-    assertEquals(2.0, config.spacing(1), "Spacing 1 should be 2px");
-    assertEquals(4.0, config.spacing(2), "Spacing 2 should be 4px");
-    assertEquals(6.0, config.spacing(3), "Spacing 3 should be 6px");
+    assertEquals(4.0, config.spacing(1), "Spacing 1 should be 4px (0.25rem)");
+    assertEquals(8.0, config.spacing(2), "Spacing 2 should be 8px (0.5rem)");
+    assertEquals(12.0, config.spacing(3), "Spacing 3 should be 12px (0.75rem)");
     assertEquals(16.0, config.spacing(4), "Spacing 4 should be 16px");
     assertEquals(64.0, config.spacing(16), "Spacing 16 should be 64px");
   }

@@ -335,4 +335,89 @@ class VariantManagerTest {
           return null;
         });
   }
+
+  // ---------------------------------------------------------------------------
+  // Responsive (breakpoint) bindings: register/unregister per Scene and the
+  // active/inactive decision driven by the Stage breakpoint.
+  // ---------------------------------------------------------------------------
+
+  @Test
+  @DisplayName("Responsive bindings apply or skip styles based on the Stage breakpoint")
+  void responsiveBindingWithStage() throws Exception {
+    onFx(
+        () -> {
+          javafx.stage.Stage stage = new javafx.stage.Stage();
+          Pane root = new Pane();
+          stage.setScene(new Scene(root, 900, 600));
+          stage.setWidth(900); // MD range (768..1023)
+          stage.show();
+          try {
+            JitCompiler jit = new JitCompiler();
+
+            Region activeSm = new Region();
+            Region activeMd = new Region();
+            Region inactiveLg = new Region();
+            Region inactiveXl = new Region();
+            Region inactiveXxl = new Region();
+            Region activeUnknown = new Region();
+            root.getChildren()
+                .addAll(activeSm, activeMd, inactiveLg, inactiveXl, inactiveXxl, activeUnknown);
+
+            VariantManager.bindResponsiveVariant(activeSm, "sm", UTILITY, jit);
+            VariantManager.bindResponsiveVariant(activeMd, "md", UTILITY, jit);
+            VariantManager.bindResponsiveVariant(inactiveLg, "lg", UTILITY, jit);
+            VariantManager.bindResponsiveVariant(inactiveXl, "xl", UTILITY, jit);
+            VariantManager.bindResponsiveVariant(inactiveXxl, "2xl", UTILITY, jit);
+            VariantManager.bindResponsiveVariant(activeUnknown, "unknown", UTILITY, jit);
+
+            assertNotEquals("", activeSm.getStyle(), "sm is active at 900px");
+            assertNotEquals("", activeMd.getStyle(), "md is active at 900px");
+            assertEquals("", inactiveLg.getStyle(), "lg is inactive at 900px");
+            assertEquals("", inactiveXl.getStyle(), "xl is inactive at 900px");
+            assertEquals("", inactiveXxl.getStyle(), "2xl is inactive at 900px");
+            assertNotEquals("", activeUnknown.getStyle(), "unknown breakpoint has minWidth 0");
+
+            // Removing every node from the scene unregisters its binding.
+            root.getChildren().clear();
+            return null;
+          } finally {
+            stage.close();
+          }
+        });
+  }
+
+  @Test
+  @DisplayName("Responsive bindings are no-ops in a Scene without a Stage window")
+  void responsiveBindingWithoutStage() throws Exception {
+    onFx(
+        () -> {
+          Pane root = new Pane();
+          new Scene(root, 800, 600); // scene exists, but no window/Stage is attached
+          Region node = new Region();
+          root.getChildren().add(node);
+
+          VariantManager.bindResponsiveVariant(node, "md", UTILITY, new JitCompiler());
+          assertEquals("", node.getStyle(), "no Stage means no breakpoint can be resolved");
+
+          root.getChildren().remove(node); // triggers unregisterFromScene
+          return null;
+        });
+  }
+
+  @Test
+  @DisplayName("Responsive bindings ignore null arguments and blank utilities")
+  void responsiveBindingNullAndInvalid() throws Exception {
+    onFx(
+        () -> {
+          Region node = new Region();
+          JitCompiler jit = new JitCompiler();
+          VariantManager.bindResponsiveVariant(null, "md", UTILITY, jit);
+          VariantManager.bindResponsiveVariant(node, null, UTILITY, jit);
+          VariantManager.bindResponsiveVariant(node, "md", null, jit);
+          // A utility that does not compile to inline CSS produces no binding.
+          VariantManager.bindResponsiveVariant(node, "md", "not-a-utility", jit);
+          assertEquals("", node.getStyle());
+          return null;
+        });
+  }
 }

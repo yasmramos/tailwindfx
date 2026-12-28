@@ -682,7 +682,7 @@ public final class LayoutApplier {
     if (lastHyphen >= 0 && lastHyphen < cleanToken.length() - 1) {
       String numPart = cleanToken.substring(lastHyphen + 1);
       try {
-        int value = Integer.parseInt(numPart);
+        double value = Double.parseDouble(numPart);
         return negative ? -value : value;
       } catch (NumberFormatException e) {
         // Named scale keywords ("mt-auto", "w-full", "h-screen", "p-px", ...) are valid Tailwind

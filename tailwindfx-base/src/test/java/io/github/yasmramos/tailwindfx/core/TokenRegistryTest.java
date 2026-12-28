@@ -436,4 +436,69 @@ class TokenRegistryTest {
     assertFalse(TokenRegistry.requiresJitCompilation(null));
     assertFalse(TokenRegistry.requiresJitCompilation(""));
   }
+
+  @Test
+  @DisplayName("requiresJitCompilation rejects malformed arbitrary properties")
+  void testRequiresJitCompilationMalformedArbitraryProperties() {
+    assertFalse(TokenRegistry.requiresJitCompilation("[:a]")); // colon at index 1
+    assertFalse(TokenRegistry.requiresJitCompilation("[:]"));
+    assertFalse(TokenRegistry.requiresJitCompilation("[a]")); // no colon
+  }
+
+  @Test
+  @DisplayName("requiresJitCompilation handles nested, empty and malformed brackets")
+  void testRequiresJitCompilationBracketEdgeCases() {
+    assertTrue(TokenRegistry.requiresJitCompilation("a[b[c]]"));
+    assertFalse(TokenRegistry.requiresJitCompilation("a[]"));
+    assertFalse(TokenRegistry.requiresJitCompilation("a[   ]"));
+    assertFalse(TokenRegistry.requiresJitCompilation("a]b"));
+    assertFalse(TokenRegistry.requiresJitCompilation("a[b"));
+  }
+
+  @Test
+  @DisplayName("requiresJitCompilation handles arbitrary modifiers after a slash")
+  void testRequiresJitCompilationArbitraryModifiers() {
+    assertTrue(TokenRegistry.requiresJitCompilation("bg-blue-500/[0.5]"));
+    assertTrue(TokenRegistry.requiresJitCompilation("bg-blue-500/(var(--x))"));
+    assertFalse(TokenRegistry.requiresJitCompilation("bg-blue-500/[]"));
+    // Non-numeric, non-arbitrary modifier but an arbitrary base.
+    assertTrue(TokenRegistry.requiresJitCompilation("w-[200px]/auto"));
+  }
+
+  @Test
+  @DisplayName("requiresJitCompilation distinguishes numeric modifiers")
+  void testRequiresJitCompilationNumericModifiers() {
+    assertTrue(TokenRegistry.requiresJitCompilation("bg-blue-500/0.5"));
+    assertFalse(TokenRegistry.requiresJitCompilation("bg-blue-500/1.2.3"));
+  }
+
+  @Test
+  @DisplayName("stripVariantPrefix tolerates trailing colons and bracket tokens")
+  void testStripVariantPrefixEdgeCases() {
+    assertFalse(TokenRegistry.requiresJitCompilation("md:"));
+    assertTrue(TokenRegistry.requiresJitCompilation("[color:red]"));
+  }
+
+  @Test
+  @DisplayName("Negative marker handling tolerates lone and short tokens")
+  void testNegativeMarkerEdgeCases() {
+    assertFalse(TokenRegistry.isLayoutDependent("-"));
+    assertFalse(TokenRegistry.isJitPrefix("-"));
+    assertTrue(TokenRegistry.isLayoutDependent("-gap-4"));
+    assertTrue(TokenRegistry.isJitPrefix("-bg-[#fff]"));
+  }
+
+  @Test
+  @DisplayName("Fractional spacing steps require JIT compilation")
+  void testFractionalSpacingRequiresJit() {
+    assertTrue(TokenRegistry.requiresJitCompilation("p-0.5"));
+    assertTrue(TokenRegistry.requiresJitCompilation("p-1.5"));
+    assertTrue(TokenRegistry.requiresJitCompilation("gap-2.5"));
+    assertTrue(TokenRegistry.requiresJitCompilation("-translate-x-0.5"));
+    assertTrue(TokenRegistry.requiresJitCompilation("hover:p-3.5"));
+    // Integer scale steps still resolve through the stylesheet, not JIT.
+    assertFalse(TokenRegistry.requiresJitCompilation("p-4"));
+    // Fractional values outside the spacing scale are not Tailwind spacing utilities.
+    assertFalse(TokenRegistry.requiresJitCompilation("opacity-0.5"));
+  }
 }

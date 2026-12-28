@@ -4,26 +4,24 @@ Example applications demonstrating TailwindFX capabilities.
 
 ## Prerequisites
 
-Make sure you have TailwindFX library installed in your local Maven repository:
+Use Java 17 or later and Maven 3.8.7 or later. From the repository root,
+install the framework and its Maven plugin:
 
 ```bash
-cd ../tailwindfx
-mvn clean install
+mvn -DskipTests install
 ```
 
 ## Running Examples
 
 ### Dashboard App
 
+From the same repository root, choose one of the following commands.
+The first uses the module’s `Launcher` class. The second starts
+`DashboardApp` with the JavaFX Maven plugin.
+
 ```bash
-# Using Maven
-mvn exec:java
-
-# Or specify main class explicitly
-mvn exec:java -Dexec.mainClass=tailwindfx.examples.DashboardApp
-
-# Using JavaFX Maven plugin
-mvn javafx:run
+mvn -P examples -pl examples/tailwindfx-examples compile exec:java
+mvn -P examples -pl examples/tailwindfx-examples compile javafx:run
 ```
 
 ## Examples Included
@@ -43,21 +41,22 @@ A complete dashboard showing various TailwindFX features:
 ## Project Structure
 
 ```
-tailwindfx-examples/
+examples/tailwindfx-examples/
 ├── pom.xml
 ├── README.md
 └── src/main/java/tailwindfx/examples/
     ├── Dashboard.java       # Dashboard component
     ├── DashboardApp.java    # Main application
+    ├── Launcher.java        # Entry point for exec:java
     └── README.md           # Examples documentation
 ```
 
 ## Creating Your Own Project
 
-1. Copy this `pom.xml` as a template
-2. Update the `tailwindfx.version` property
-3. Add your example classes
-4. Run with `mvn exec:java`
+Use the [module POM](pom.xml) as a reference. It inherits versions from
+the repository parent. For a standalone project, specify the dependency
+versions explicitly and configure your own main class. The snippet below uses
+the versions installed by the root build in this checkout.
 
 ### Example pom.xml
 
@@ -68,14 +67,14 @@ tailwindfx-examples/
     <version>1.0.0</version>
     
     <properties>
-        <tailwindfx.version>0.1.1</tailwindfx.version>
-        <javafx.version>25.0.1</javafx.version>
+        <tailwindfx.version>0.1.3</tailwindfx.version>
+        <javafx.version>17</javafx.version>
     </properties>
     
     <dependencies>
         <dependency>
             <groupId>io.github.yasmramos</groupId>
-            <artifactId>tailwindfx</artifactId>
+            <artifactId>tailwindfx-components</artifactId>
             <version>${tailwindfx.version}</version>
         </dependency>
         <dependency>
@@ -89,5 +88,5 @@ tailwindfx-examples/
 
 ## More Information
 
-- Library Documentation: [../tailwindfx/src/main/resources/tailwindfx/MODULES.md](../tailwindfx/src/main/resources/tailwindfx/MODULES.md)
-- Library README: [../tailwindfx/README.md](../tailwindfx/README.md)
+- Library Documentation: [Developer guide](../../docs/DEVELOPER_GUIDE.md)
+- Library README: [TailwindFX](../../README.md)

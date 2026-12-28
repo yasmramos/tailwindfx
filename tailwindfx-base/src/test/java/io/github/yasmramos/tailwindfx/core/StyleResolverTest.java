@@ -38,6 +38,19 @@ class StyleResolverTest {
   }
 
   @Test
+  void testSpacingScaleMatchesTailwind() {
+    // Tailwind: spacing unit = 0.25rem (4px). N => N * 4px.
+    assertEquals("4px", resolver.resolve(StyleToken.parse("p-1")));
+    assertEquals("8px", resolver.resolve(StyleToken.parse("p-2")));
+    assertEquals("12px", resolver.resolve(StyleToken.parse("p-3")));
+    assertEquals("4px", resolver.resolve(StyleToken.parse("w-1")));
+    assertEquals("8px", resolver.resolve(StyleToken.parse("h-2")));
+    assertEquals("12px", resolver.resolve(StyleToken.parse("gap-3")));
+    assertEquals("8px", resolver.resolve(StyleToken.parse("mt-2")));
+    assertEquals("4px", resolver.resolve(StyleToken.parse("px-1")));
+  }
+
+  @Test
   void testResolveColorToken() {
     StyleToken token = StyleToken.parse("bg-blue-500");
     String result = resolver.resolve(token);
@@ -89,5 +102,18 @@ class StyleResolverTest {
   void testResolveNullToken() {
     String result = resolver.resolve(null);
     assertNull(result);
+  }
+
+  @Test
+  void testResolveFractionalSpacing() {
+    assertEquals("2px", resolver.resolve(StyleToken.parse("p-0.5")));
+    assertEquals("6px", resolver.resolve(StyleToken.parse("p-1.5")));
+    assertEquals("10px", resolver.resolve(StyleToken.parse("p-2.5")));
+    assertEquals("14px", resolver.resolve(StyleToken.parse("p-3.5")));
+    assertEquals("6px", resolver.resolve(StyleToken.parse("gap-1.5")));
+    assertEquals("2px", resolver.resolve(StyleToken.parse("w-0.5")));
+    assertEquals("-2px", resolver.resolve(StyleToken.parse("-translate-x-0.5")));
+    // Fractional steps only exist on the spacing scale; other prefixes stay unresolved.
+    assertNull(resolver.resolve(StyleToken.parse("opacity-0.5")));
   }
 }

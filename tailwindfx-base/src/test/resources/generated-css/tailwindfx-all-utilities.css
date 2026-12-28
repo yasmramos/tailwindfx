@@ -319,9 +319,9 @@
     -color-emerald-900: #064e3b;
     -color-emerald-950: #022c22;
     -spacing-0: 0px;
-    -spacing-1: 2px;
-    -spacing-2: 4px;
-    -spacing-3: 6px;
+    -spacing-1: 4px;
+    -spacing-2: 8px;
+    -spacing-3: 12px;
     -spacing-4: 16px;
     -spacing-5: 20px;
     -spacing-6: 24px;
@@ -457,7 +457,7 @@
   -fx-translate-x: 0px;
 }
 .\-translate-x-1 {
-  -fx-translate-x: -2px;
+  -fx-translate-x: -4px;
 }
 .\-translate-x-10 {
   -fx-translate-x: -40px;
@@ -475,7 +475,7 @@
   -fx-translate-x: -64px;
 }
 .\-translate-x-2 {
-  -fx-translate-x: -4px;
+  -fx-translate-x: -8px;
 }
 .\-translate-x-20 {
   -fx-translate-x: -80px;
@@ -487,7 +487,7 @@
   -fx-translate-x: -112px;
 }
 .\-translate-x-3 {
-  -fx-translate-x: -6px;
+  -fx-translate-x: -12px;
 }
 .\-translate-x-32 {
   -fx-translate-x: -128px;
@@ -538,7 +538,7 @@
   -fx-translate-y: 0px;
 }
 .\-translate-y-1 {
-  -fx-translate-y: -2px;
+  -fx-translate-y: -4px;
 }
 .\-translate-y-10 {
   -fx-translate-y: -40px;
@@ -556,7 +556,7 @@
   -fx-translate-y: -64px;
 }
 .\-translate-y-2 {
-  -fx-translate-y: -4px;
+  -fx-translate-y: -8px;
 }
 .\-translate-y-20 {
   -fx-translate-y: -80px;
@@ -568,7 +568,7 @@
   -fx-translate-y: -112px;
 }
 .\-translate-y-3 {
-  -fx-translate-y: -6px;
+  -fx-translate-y: -12px;
 }
 .\-translate-y-32 {
   -fx-translate-y: -128px;
@@ -2463,8 +2463,8 @@
   -fx-vgap: 0px;
 }
 .gap-1 {
-  -fx-hgap: 2px;
-  -fx-vgap: 2px;
+  -fx-hgap: 4px;
+  -fx-vgap: 4px;
 }
 .gap-10 {
   -fx-hgap: 40px;
@@ -2487,8 +2487,8 @@
   -fx-vgap: 64px;
 }
 .gap-2 {
-  -fx-hgap: 4px;
-  -fx-vgap: 4px;
+  -fx-hgap: 8px;
+  -fx-vgap: 8px;
 }
 .gap-20 {
   -fx-hgap: 80px;
@@ -2503,8 +2503,8 @@
   -fx-vgap: 112px;
 }
 .gap-3 {
-  -fx-hgap: 6px;
-  -fx-vgap: 6px;
+  -fx-hgap: 12px;
+  -fx-vgap: 12px;
 }
 .gap-32 {
   -fx-hgap: 128px;
@@ -2570,7 +2570,7 @@
   -fx-hgap: 0px;
 }
 .gap-x-1 {
-  -fx-hgap: 2px;
+  -fx-hgap: 4px;
 }
 .gap-x-10 {
   -fx-hgap: 40px;
@@ -2588,7 +2588,7 @@
   -fx-hgap: 64px;
 }
 .gap-x-2 {
-  -fx-hgap: 4px;
+  -fx-hgap: 8px;
 }
 .gap-x-20 {
   -fx-hgap: 80px;
@@ -2600,7 +2600,7 @@
   -fx-hgap: 112px;
 }
 .gap-x-3 {
-  -fx-hgap: 6px;
+  -fx-hgap: 12px;
 }
 .gap-x-32 {
   -fx-hgap: 128px;
@@ -2651,7 +2651,7 @@
   -fx-vgap: 0px;
 }
 .gap-y-1 {
-  -fx-vgap: 2px;
+  -fx-vgap: 4px;
 }
 .gap-y-10 {
   -fx-vgap: 40px;
@@ -2669,7 +2669,7 @@
   -fx-vgap: 64px;
 }
 .gap-y-2 {
-  -fx-vgap: 4px;
+  -fx-vgap: 8px;
 }
 .gap-y-20 {
   -fx-vgap: 80px;
@@ -2681,7 +2681,7 @@
   -fx-vgap: 112px;
 }
 .gap-y-3 {
-  -fx-vgap: 6px;
+  -fx-vgap: 12px;
 }
 .gap-y-32 {
   -fx-vgap: 128px;
@@ -2732,7 +2732,7 @@
   -fx-pref-height: 0px;
 }
 .h-1 {
-  -fx-pref-height: 2px;
+  -fx-pref-height: 4px;
 }
 .h-10 {
   -fx-pref-height: 40px;
@@ -2750,7 +2750,7 @@
   -fx-pref-height: 64px;
 }
 .h-2 {
-  -fx-pref-height: 4px;
+  -fx-pref-height: 8px;
 }
 .h-20 {
   -fx-pref-height: 80px;
@@ -2762,7 +2762,7 @@
   -fx-pref-height: 112px;
 }
 .h-3 {
-  -fx-pref-height: 6px;
+  -fx-pref-height: 12px;
 }
 .h-32 {
   -fx-pref-height: 128px;
@@ -2861,7 +2861,7 @@
   -fx-padding: 0px;
 }
 .p-1 {
-  -fx-padding: 2px;
+  -fx-padding: 4px;
 }
 .p-10 {
   -fx-padding: 40px;
@@ -2879,7 +2879,7 @@
   -fx-padding: 64px;
 }
 .p-2 {
-  -fx-padding: 4px;
+  -fx-padding: 8px;
 }
 .p-20 {
   -fx-padding: 80px;
@@ -2891,7 +2891,7 @@
   -fx-padding: 112px;
 }
 .p-3 {
-  -fx-padding: 6px;
+  -fx-padding: 12px;
 }
 .p-32 {
   -fx-padding: 128px;
@@ -2942,7 +2942,7 @@
   -fx-padding: 0px 0px 0px 0px;
 }
 .pb-1 {
-  -fx-padding: 0px 0px 2px 0px;
+  -fx-padding: 0px 0px 4px 0px;
 }
 .pb-10 {
   -fx-padding: 0px 0px 40px 0px;
@@ -2960,7 +2960,7 @@
   -fx-padding: 0px 0px 64px 0px;
 }
 .pb-2 {
-  -fx-padding: 0px 0px 4px 0px;
+  -fx-padding: 0px 0px 8px 0px;
 }
 .pb-20 {
   -fx-padding: 0px 0px 80px 0px;
@@ -2972,7 +2972,7 @@
   -fx-padding: 0px 0px 112px 0px;
 }
 .pb-3 {
-  -fx-padding: 0px 0px 6px 0px;
+  -fx-padding: 0px 0px 12px 0px;
 }
 .pb-32 {
   -fx-padding: 0px 0px 128px 0px;
@@ -3023,7 +3023,7 @@
   -fx-padding: 0px 0px 0px 0px;
 }
 .pl-1 {
-  -fx-padding: 0px 0px 0px 2px;
+  -fx-padding: 0px 0px 0px 4px;
 }
 .pl-10 {
   -fx-padding: 0px 0px 0px 40px;
@@ -3041,7 +3041,7 @@
   -fx-padding: 0px 0px 0px 64px;
 }
 .pl-2 {
-  -fx-padding: 0px 0px 0px 4px;
+  -fx-padding: 0px 0px 0px 8px;
 }
 .pl-20 {
   -fx-padding: 0px 0px 0px 80px;
@@ -3053,7 +3053,7 @@
   -fx-padding: 0px 0px 0px 112px;
 }
 .pl-3 {
-  -fx-padding: 0px 0px 0px 6px;
+  -fx-padding: 0px 0px 0px 12px;
 }
 .pl-32 {
   -fx-padding: 0px 0px 0px 128px;
@@ -3104,7 +3104,7 @@
   -fx-padding: 0px 0px 0px 0px;
 }
 .pr-1 {
-  -fx-padding: 0px 2px 0px 0px;
+  -fx-padding: 0px 4px 0px 0px;
 }
 .pr-10 {
   -fx-padding: 0px 40px 0px 0px;
@@ -3122,7 +3122,7 @@
   -fx-padding: 0px 64px 0px 0px;
 }
 .pr-2 {
-  -fx-padding: 0px 4px 0px 0px;
+  -fx-padding: 0px 8px 0px 0px;
 }
 .pr-20 {
   -fx-padding: 0px 80px 0px 0px;
@@ -3134,7 +3134,7 @@
   -fx-padding: 0px 112px 0px 0px;
 }
 .pr-3 {
-  -fx-padding: 0px 6px 0px 0px;
+  -fx-padding: 0px 12px 0px 0px;
 }
 .pr-32 {
   -fx-padding: 0px 128px 0px 0px;
@@ -3185,7 +3185,7 @@
   -fx-padding: 0px 0px 0px 0px;
 }
 .pt-1 {
-  -fx-padding: 2px 0px 0px 0px;
+  -fx-padding: 4px 0px 0px 0px;
 }
 .pt-10 {
   -fx-padding: 40px 0px 0px 0px;
@@ -3203,7 +3203,7 @@
   -fx-padding: 64px 0px 0px 0px;
 }
 .pt-2 {
-  -fx-padding: 4px 0px 0px 0px;
+  -fx-padding: 8px 0px 0px 0px;
 }
 .pt-20 {
   -fx-padding: 80px 0px 0px 0px;
@@ -3215,7 +3215,7 @@
   -fx-padding: 112px 0px 0px 0px;
 }
 .pt-3 {
-  -fx-padding: 6px 0px 0px 0px;
+  -fx-padding: 12px 0px 0px 0px;
 }
 .pt-32 {
   -fx-padding: 128px 0px 0px 0px;
@@ -3266,7 +3266,7 @@
   -fx-padding: 0px 0px 0px 0px;
 }
 .px-1 {
-  -fx-padding: 0px 2px 0px 2px;
+  -fx-padding: 0px 4px 0px 4px;
 }
 .px-10 {
   -fx-padding: 0px 40px 0px 40px;
@@ -3284,7 +3284,7 @@
   -fx-padding: 0px 64px 0px 64px;
 }
 .px-2 {
-  -fx-padding: 0px 4px 0px 4px;
+  -fx-padding: 0px 8px 0px 8px;
 }
 .px-20 {
   -fx-padding: 0px 80px 0px 80px;
@@ -3296,7 +3296,7 @@
   -fx-padding: 0px 112px 0px 112px;
 }
 .px-3 {
-  -fx-padding: 0px 6px 0px 6px;
+  -fx-padding: 0px 12px 0px 12px;
 }
 .px-32 {
   -fx-padding: 0px 128px 0px 128px;
@@ -3347,7 +3347,7 @@
   -fx-padding: 0px 0px 0px 0px;
 }
 .py-1 {
-  -fx-padding: 2px 0px 2px 0px;
+  -fx-padding: 4px 0px 4px 0px;
 }
 .py-10 {
   -fx-padding: 40px 0px 40px 0px;
@@ -3365,7 +3365,7 @@
   -fx-padding: 64px 0px 64px 0px;
 }
 .py-2 {
-  -fx-padding: 4px 0px 4px 0px;
+  -fx-padding: 8px 0px 8px 0px;
 }
 .py-20 {
   -fx-padding: 80px 0px 80px 0px;
@@ -3377,7 +3377,7 @@
   -fx-padding: 112px 0px 112px 0px;
 }
 .py-3 {
-  -fx-padding: 6px 0px 6px 0px;
+  -fx-padding: 12px 0px 12px 0px;
 }
 .py-32 {
   -fx-padding: 128px 0px 128px 0px;
@@ -3445,535 +3445,535 @@
 }
 .ring-amber-100 {
   -fx-border-color: #fef3c7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-200 {
   -fx-border-color: #fde68a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-300 {
   -fx-border-color: #fcd34d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-400 {
   -fx-border-color: #fbbf24;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-50 {
   -fx-border-color: #fffbeb;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-500 {
   -fx-border-color: #f59e0b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-600 {
   -fx-border-color: #d97706;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-700 {
   -fx-border-color: #b45309;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-800 {
   -fx-border-color: #92400e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-900 {
   -fx-border-color: #78350f;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-amber-950 {
   -fx-border-color: #451a03;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-black {
   -fx-border-color: #000000;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-100 {
   -fx-border-color: #dbeafe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-200 {
   -fx-border-color: #bfdbfe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-300 {
   -fx-border-color: #93c5fd;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-400 {
   -fx-border-color: #60a5fa;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-50 {
   -fx-border-color: #eff6ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-500 {
   -fx-border-color: #3b82f6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-600 {
   -fx-border-color: #2563eb;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-700 {
   -fx-border-color: #1d4ed8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-800 {
   -fx-border-color: #1e40af;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-900 {
   -fx-border-color: #1e3a8a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-blue-950 {
   -fx-border-color: #172554;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-100 {
   -fx-border-color: #cffafe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-200 {
   -fx-border-color: #a5f3fc;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-300 {
   -fx-border-color: #67e8f9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-400 {
   -fx-border-color: #22d3ee;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-50 {
   -fx-border-color: #ecfeff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-500 {
   -fx-border-color: #06b6d4;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-600 {
   -fx-border-color: #0891b2;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-700 {
   -fx-border-color: #0e7490;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-800 {
   -fx-border-color: #155e75;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-900 {
   -fx-border-color: #164e63;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-cyan-950 {
   -fx-border-color: #083344;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-100 {
   -fx-border-color: #d1fae5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-200 {
   -fx-border-color: #a7f3d0;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-300 {
   -fx-border-color: #6ee7b7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-400 {
   -fx-border-color: #34d399;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-50 {
   -fx-border-color: #ecfdf5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-500 {
   -fx-border-color: #10b981;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-600 {
   -fx-border-color: #059669;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-700 {
   -fx-border-color: #047857;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-800 {
   -fx-border-color: #065f46;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-900 {
   -fx-border-color: #064e3b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-emerald-950 {
   -fx-border-color: #022c22;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-100 {
   -fx-border-color: #fae8ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-200 {
   -fx-border-color: #f5d0fe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-300 {
   -fx-border-color: #f0abfc;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-400 {
   -fx-border-color: #e879f9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-50 {
   -fx-border-color: #fdf4ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-500 {
   -fx-border-color: #d946ef;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-600 {
   -fx-border-color: #c026d3;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-700 {
   -fx-border-color: #a21caf;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-800 {
   -fx-border-color: #86198f;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-900 {
   -fx-border-color: #701a75;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-fuchsia-950 {
   -fx-border-color: #4a044e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-100 {
   -fx-border-color: #f3f4f6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-200 {
   -fx-border-color: #e5e7eb;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-300 {
   -fx-border-color: #d1d5db;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-400 {
   -fx-border-color: #9ca3af;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-50 {
   -fx-border-color: #f9fafb;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-500 {
   -fx-border-color: #6b7280;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-600 {
   -fx-border-color: #4b5563;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-700 {
   -fx-border-color: #374151;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-800 {
   -fx-border-color: #1f2937;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-900 {
   -fx-border-color: #111827;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-gray-950 {
   -fx-border-color: #030712;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-100 {
   -fx-border-color: #dcfce7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-200 {
   -fx-border-color: #bbf7d0;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-300 {
   -fx-border-color: #86efac;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-400 {
   -fx-border-color: #4ade80;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-50 {
   -fx-border-color: #f0fdf4;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-500 {
   -fx-border-color: #22c55e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-600 {
   -fx-border-color: #16a34a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-700 {
   -fx-border-color: #15803d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-800 {
   -fx-border-color: #166534;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-900 {
   -fx-border-color: #14532d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-green-950 {
   -fx-border-color: #052e16;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-100 {
   -fx-border-color: #e0e7ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-200 {
   -fx-border-color: #c7d2fe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-300 {
   -fx-border-color: #a5b4fc;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-400 {
   -fx-border-color: #818cf8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-50 {
   -fx-border-color: #eef2ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-500 {
   -fx-border-color: #6366f1;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-600 {
   -fx-border-color: #4f46e5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-700 {
   -fx-border-color: #4338ca;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-800 {
   -fx-border-color: #3730a3;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-900 {
   -fx-border-color: #312e81;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-indigo-950 {
   -fx-border-color: #1e1b4b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-100 {
   -fx-border-color: #ecfccb;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-200 {
   -fx-border-color: #d9f99d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-300 {
   -fx-border-color: #bef264;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-400 {
   -fx-border-color: #a3e635;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-50 {
   -fx-border-color: #f7fee7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-500 {
   -fx-border-color: #84cc16;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-600 {
   -fx-border-color: #65a30d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-700 {
   -fx-border-color: #4d7c0f;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-800 {
   -fx-border-color: #3f6212;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-900 {
   -fx-border-color: #365314;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-lime-950 {
   -fx-border-color: #1a2e05;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-100 {
   -fx-border-color: #efeaf5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-200 {
   -fx-border-color: #ded6e9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-300 {
   -fx-border-color: #cbc0db;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-400 {
   -fx-border-color: #b3a5c9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-50 {
   -fx-border-color: #f7f5fa;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-500 {
   -fx-border-color: #9a88b7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-600 {
   -fx-border-color: #846fa6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-700 {
   -fx-border-color: #715991;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-800 {
   -fx-border-color: #5f487a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-900 {
   -fx-border-color: #4d3a63;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mauve-950 {
   -fx-border-color: #2a1f3a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-100 {
   -fx-border-color: #e8f7f9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-200 {
   -fx-border-color: #d0eff3;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-300 {
   -fx-border-color: #b8e7ed;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-400 {
   -fx-border-color: #9bdce6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-50 {
   -fx-border-color: #f4fbfc;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-500 {
   -fx-border-color: #7ed0df;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-600 {
   -fx-border-color: #62c3d8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-700 {
   -fx-border-color: #46b5d0;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-800 {
   -fx-border-color: #2ba6c7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-900 {
   -fx-border-color: #1298be;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-mist-950 {
   -fx-border-color: #0a6f8a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-100 {
   -fx-border-color: #f5f5f5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-200 {
   -fx-border-color: #e5e5e5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-300 {
   -fx-border-color: #d4d4d4;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-400 {
   -fx-border-color: #a3a3a3;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-50 {
   -fx-border-color: #fafafa;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-500 {
   -fx-border-color: #737373;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-600 {
   -fx-border-color: #525252;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-700 {
   -fx-border-color: #404040;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-800 {
   -fx-border-color: #262626;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-900 {
   -fx-border-color: #171717;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-neutral-950 {
   -fx-border-color: #0a0a0a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-offset-0 {
   -fx-padding: 0px;
@@ -3992,627 +3992,627 @@
 }
 .ring-olive-100 {
   -fx-border-color: #f8f8d1;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-200 {
   -fx-border-color: #efefad;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-300 {
   -fx-border-color: #e6e68a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-400 {
   -fx-border-color: #dddd60;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-50 {
   -fx-border-color: #fcfce8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-500 {
   -fx-border-color: #d4d438;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-600 {
   -fx-border-color: #bfbf2e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-700 {
   -fx-border-color: #a9a927;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-800 {
   -fx-border-color: #8f8f23;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-900 {
   -fx-border-color: #757520;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-olive-950 {
   -fx-border-color: #3d3d12;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-100 {
   -fx-border-color: #ffedd5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-200 {
   -fx-border-color: #fed7aa;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-300 {
   -fx-border-color: #fdba74;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-400 {
   -fx-border-color: #fb923c;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-50 {
   -fx-border-color: #fff7ed;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-500 {
   -fx-border-color: #f97316;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-600 {
   -fx-border-color: #ea580c;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-700 {
   -fx-border-color: #c2410c;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-800 {
   -fx-border-color: #9a3412;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-900 {
   -fx-border-color: #7c2d12;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-orange-950 {
   -fx-border-color: #431407;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-100 {
   -fx-border-color: #fce7f3;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-200 {
   -fx-border-color: #fbcfe8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-300 {
   -fx-border-color: #f9a8d4;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-400 {
   -fx-border-color: #f472b6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-50 {
   -fx-border-color: #fdf2f8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-500 {
   -fx-border-color: #ec4899;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-600 {
   -fx-border-color: #db2777;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-700 {
   -fx-border-color: #be185d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-800 {
   -fx-border-color: #9d174d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-900 {
   -fx-border-color: #831843;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-pink-950 {
   -fx-border-color: #500724;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-100 {
   -fx-border-color: #f3e8ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-200 {
   -fx-border-color: #e9d5ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-300 {
   -fx-border-color: #d8b4fe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-400 {
   -fx-border-color: #c084fc;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-50 {
   -fx-border-color: #faf5ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-500 {
   -fx-border-color: #a855f7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-600 {
   -fx-border-color: #9333ea;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-700 {
   -fx-border-color: #7e22ce;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-800 {
   -fx-border-color: #6b21a8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-900 {
   -fx-border-color: #581c87;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-purple-950 {
   -fx-border-color: #3b0764;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-100 {
   -fx-border-color: #fee2e2;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-200 {
   -fx-border-color: #fecaca;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-300 {
   -fx-border-color: #fca5a5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-400 {
   -fx-border-color: #f87171;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-50 {
   -fx-border-color: #fef2f2;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-500 {
   -fx-border-color: #ef4444;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-600 {
   -fx-border-color: #dc2626;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-700 {
   -fx-border-color: #b91c1c;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-800 {
   -fx-border-color: #991b1b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-900 {
   -fx-border-color: #7f1d1d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-red-950 {
   -fx-border-color: #450a0a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-100 {
   -fx-border-color: #ffe4e6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-200 {
   -fx-border-color: #fecdd3;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-300 {
   -fx-border-color: #fda4af;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-400 {
   -fx-border-color: #fb7185;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-50 {
   -fx-border-color: #fff1f2;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-500 {
   -fx-border-color: #f43f5e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-600 {
   -fx-border-color: #e11d48;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-700 {
   -fx-border-color: #be123c;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-800 {
   -fx-border-color: #9f1239;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-900 {
   -fx-border-color: #881337;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-rose-950 {
   -fx-border-color: #4c0519;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-100 {
   -fx-border-color: #e0f2fe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-200 {
   -fx-border-color: #bae6fd;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-300 {
   -fx-border-color: #7dd3fc;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-400 {
   -fx-border-color: #38bdf8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-50 {
   -fx-border-color: #f0f9ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-500 {
   -fx-border-color: #0ea5e9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-600 {
   -fx-border-color: #0284c7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-700 {
   -fx-border-color: #0369a1;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-800 {
   -fx-border-color: #075985;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-900 {
   -fx-border-color: #0c4a6e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-sky-950 {
   -fx-border-color: #082f49;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-100 {
   -fx-border-color: #f1f5f9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-200 {
   -fx-border-color: #e2e8f0;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-300 {
   -fx-border-color: #cbd5e1;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-400 {
   -fx-border-color: #94a3b8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-50 {
   -fx-border-color: #f8fafc;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-500 {
   -fx-border-color: #64748b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-600 {
   -fx-border-color: #475569;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-700 {
   -fx-border-color: #334155;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-800 {
   -fx-border-color: #1e293b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-900 {
   -fx-border-color: #0f172a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-slate-950 {
   -fx-border-color: #020617;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-100 {
   -fx-border-color: #f5f5f4;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-200 {
   -fx-border-color: #e7e5e4;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-300 {
   -fx-border-color: #d6d3d1;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-400 {
   -fx-border-color: #a8a29e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-50 {
   -fx-border-color: #fafaf9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-500 {
   -fx-border-color: #78716c;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-600 {
   -fx-border-color: #57534e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-700 {
   -fx-border-color: #44403c;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-800 {
   -fx-border-color: #292524;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-900 {
   -fx-border-color: #1c1917;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-stone-950 {
   -fx-border-color: #0c0a09;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-100 {
   -fx-border-color: #f3efeb;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-200 {
   -fx-border-color: #e7e1d9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-300 {
   -fx-border-color: #dad3c8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-400 {
   -fx-border-color: #c9bfb0;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-50 {
   -fx-border-color: #f9f7f5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-500 {
   -fx-border-color: #b8aba0;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-600 {
   -fx-border-color: #a5968b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-700 {
   -fx-border-color: #918075;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-800 {
   -fx-border-color: #7a6b61;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-900 {
   -fx-border-color: #63574e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-taupe-950 {
   -fx-border-color: #3a322d;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-100 {
   -fx-border-color: #ccfbf1;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-200 {
   -fx-border-color: #99f6e4;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-300 {
   -fx-border-color: #5eead4;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-400 {
   -fx-border-color: #2dd4bf;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-50 {
   -fx-border-color: #f0fdfa;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-500 {
   -fx-border-color: #14b8a6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-600 {
   -fx-border-color: #0d9488;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-700 {
   -fx-border-color: #0f766e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-800 {
   -fx-border-color: #115e59;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-900 {
   -fx-border-color: #134e4a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-teal-950 {
   -fx-border-color: #042f2e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-transparent {
   -fx-border-color: transparent;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-100 {
   -fx-border-color: #ede9fe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-200 {
   -fx-border-color: #ddd6fe;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-300 {
   -fx-border-color: #c4b5fd;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-400 {
   -fx-border-color: #a78bfa;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-50 {
   -fx-border-color: #f5f3ff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-500 {
   -fx-border-color: #8b5cf6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-600 {
   -fx-border-color: #7c3aed;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-700 {
   -fx-border-color: #6d28d9;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-800 {
   -fx-border-color: #5b21b6;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-900 {
   -fx-border-color: #4c1d95;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-violet-950 {
   -fx-border-color: #2e1065;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-white {
   -fx-border-color: #ffffff;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-100 {
   -fx-border-color: #fef9c3;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-200 {
   -fx-border-color: #fef08a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-300 {
   -fx-border-color: #fde047;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-400 {
   -fx-border-color: #facc15;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-50 {
   -fx-border-color: #fefce8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-500 {
   -fx-border-color: #eab308;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-600 {
   -fx-border-color: #ca8a04;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-700 {
   -fx-border-color: #a16207;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-800 {
   -fx-border-color: #854d0e;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-900 {
   -fx-border-color: #713f12;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-yellow-950 {
   -fx-border-color: #422006;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-100 {
   -fx-border-color: #f4f4f5;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-200 {
   -fx-border-color: #e4e4e7;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-300 {
   -fx-border-color: #d4d4d8;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-400 {
   -fx-border-color: #a1a1aa;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-50 {
   -fx-border-color: #fafafa;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-500 {
   -fx-border-color: #71717a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-600 {
   -fx-border-color: #52525b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-700 {
   -fx-border-color: #3f3f46;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-800 {
   -fx-border-color: #27272a;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-900 {
   -fx-border-color: #18181b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .ring-zinc-950 {
   -fx-border-color: #09090b;
-  -fx-border-width: 3px;
+  -fx-border-width: 1px;
 }
 .rotate-0 {
   -fx-rotate: 0;
@@ -4780,11 +4780,14 @@
 .shadow-2xl {
   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 50, 0, 0, 25);
 }
+.shadow-inner {
+  -fx-effect: innershadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 2);
+}
 .shadow-lg {
   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 10);
 }
 .shadow-md {
-  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 4);
 }
 .shadow-sm {
   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);
@@ -5702,7 +5705,7 @@
   -fx-translate-x: 0px;
 }
 .translate-x-1 {
-  -fx-translate-x: 2px;
+  -fx-translate-x: 4px;
 }
 .translate-x-10 {
   -fx-translate-x: 40px;
@@ -5720,7 +5723,7 @@
   -fx-translate-x: 64px;
 }
 .translate-x-2 {
-  -fx-translate-x: 4px;
+  -fx-translate-x: 8px;
 }
 .translate-x-20 {
   -fx-translate-x: 80px;
@@ -5732,7 +5735,7 @@
   -fx-translate-x: 112px;
 }
 .translate-x-3 {
-  -fx-translate-x: 6px;
+  -fx-translate-x: 12px;
 }
 .translate-x-32 {
   -fx-translate-x: 128px;
@@ -5783,7 +5786,7 @@
   -fx-translate-y: 0px;
 }
 .translate-y-1 {
-  -fx-translate-y: 2px;
+  -fx-translate-y: 4px;
 }
 .translate-y-10 {
   -fx-translate-y: 40px;
@@ -5801,7 +5804,7 @@
   -fx-translate-y: 64px;
 }
 .translate-y-2 {
-  -fx-translate-y: 4px;
+  -fx-translate-y: 8px;
 }
 .translate-y-20 {
   -fx-translate-y: 80px;
@@ -5813,7 +5816,7 @@
   -fx-translate-y: 112px;
 }
 .translate-y-3 {
-  -fx-translate-y: 6px;
+  -fx-translate-y: 12px;
 }
 .translate-y-32 {
   -fx-translate-y: 128px;
@@ -5864,7 +5867,7 @@
   -fx-pref-width: 0px;
 }
 .w-1 {
-  -fx-pref-width: 2px;
+  -fx-pref-width: 4px;
 }
 .w-10 {
   -fx-pref-width: 40px;
@@ -5882,7 +5885,7 @@
   -fx-pref-width: 64px;
 }
 .w-2 {
-  -fx-pref-width: 4px;
+  -fx-pref-width: 8px;
 }
 .w-20 {
   -fx-pref-width: 80px;
@@ -5894,7 +5897,7 @@
   -fx-pref-width: 112px;
 }
 .w-3 {
-  -fx-pref-width: 6px;
+  -fx-pref-width: 12px;
 }
 .w-32 {
   -fx-pref-width: 128px;

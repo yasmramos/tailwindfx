@@ -314,6 +314,10 @@ public final class CssPropertyMapper {
       case "xl" -> "576px";
       case "2xl" -> "672px";
       case "3xl" -> "768px";
+      case "4xl" -> "896px";
+      case "5xl" -> "1024px";
+      case "6xl" -> "1152px";
+      case "7xl" -> "1280px";
         // JavaFX does not support percentage values in -fx-max-width/-fx-pref-width properties.
         // "full" should be handled programmatically via maxWidth(Double.MAX_VALUE) or layout
         // managers.
@@ -551,6 +555,11 @@ public final class CssPropertyMapper {
       case "2xl" -> "24px";
       case "3xl" -> "30px";
       case "4xl" -> "36px";
+      case "5xl" -> "48px";
+      case "6xl" -> "60px";
+      case "7xl" -> "72px";
+      case "8xl" -> "96px";
+      case "9xl" -> "128px";
       default -> null;
     };
   }
@@ -613,10 +622,12 @@ public final class CssPropertyMapper {
     // shadow utility in the generated stylesheet.
     return switch (shadow) {
       case "sm" -> "dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1)";
-      case "default", "md" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1)";
+      case "default" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1)";
+      case "md" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 4)";
       case "lg" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 10)";
       case "xl" -> "dropshadow(gaussian, rgba(0,0,0,0.1), 25, 0, 0, 20)";
       case "2xl" -> "dropshadow(gaussian, rgba(0,0,0,0.25), 50, 0, 0, 25)";
+      case "inner" -> "innershadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 2)";
         // JavaFX CSS offers no way to clear an inherited effect from a class rule.
       case "none" -> null;
       default -> null;

@@ -394,6 +394,13 @@ public final class TokenRegistry {
     return false;
   }
 
+  /** Fractional spacing utilities (p-0.5, gap-1.5, -translate-x-0.5) that must go through JIT. */
+  private static final Pattern FRACTIONAL_SPACING =
+      Pattern.compile(
+          "^-?(p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|w|h|gap|gap-x|gap-y"
+              + "|translate-x|translate-y|inset|inset-x|inset-y|top|right|bottom|left|size"
+              + "|space-x|space-y)-\\d+\\.\\d+$");
+
   /**
    * Checks if a token requires JIT compilation (arbitrary values, arbitrary properties, or opacity
    * modifiers on colors).
@@ -417,6 +424,12 @@ public final class TokenRegistry {
 
     // Strip variant prefixes for validation
     String baseToken = stripVariantPrefix(token);
+
+    // Fractional spacing steps (p-0.5, gap-1.5, w-2.5, -translate-x-0.5) are valid Tailwind
+    // utilities that must be compiled to inline CSS instead of being looked up as a class.
+    if (FRACTIONAL_SPACING.matcher(baseToken).matches()) {
+      return true;
+    }
 
     // Fast path: arbitrary property [...:...]
     if (baseToken.startsWith("[") && baseToken.endsWith("]")) {

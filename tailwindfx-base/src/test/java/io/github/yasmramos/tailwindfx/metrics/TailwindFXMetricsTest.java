@@ -305,4 +305,209 @@ class TailwindFXMetricsTest {
           });
     }
   }
+
+  @Nested
+  @DisplayName("Extended counters, alerts and health checks")
+  class ExtendedCoverageTests {
+
+    @org.junit.jupiter.api.AfterEach
+    void clearAlertConfig() {
+      metrics.onAlert(null);
+      metrics.alertOnLowCacheHitRatio(0);
+      metrics.alertOnHighConflictRate(0);
+      metrics.alertOnSlowCompile(0);
+    }
+
+    @Test
+    @DisplayName("Records untimed compilations and all simple counters")
+    void testSimpleCounters() {
+      metrics.recordCompilation();
+      assertEquals(1, metrics.compilations());
+
+      metrics.recordConflictResolution("w");
+      metrics.recordConflictResolution("p");
+      metrics.recordConflictResolution("w");
+      assertEquals(3, metrics.conflictResolutions());
+
+      metrics.recordThemeSwitch();
+      metrics.recordAnimationPlay();
+      assertEquals(1, metrics.themeSwitches());
+      assertEquals(1, metrics.animationPlays());
+    }
+
+    @Test
+    @DisplayName("Disabled collector ignores every record method")
+    void testDisabledCollectorIgnoresRecords() {
+      metrics.setEnabled(false);
+      metrics.recordCompilation();
+      metrics.recordCompilation(10);
+      metrics.recordConflictResolution("w");
+      metrics.recordThemeSwitch();
+      metrics.recordAnimationPlay();
+      metrics.recordLayoutPass(10);
+      metrics.recordApply(5);
+
+      assertEquals(0, metrics.compilations());
+      assertEquals(0, metrics.conflictResolutions());
+      assertEquals(0, metrics.themeSwitches());
+      assertEquals(0, metrics.animationPlays());
+      assertEquals(0, metrics.layoutPasses());
+      assertEquals(0, metrics.applyCalls());
+    }
+
+    @Test
+    @DisplayName("Average layout time is zero without passes and averaged with them")
+    void testAverageLayoutTime() {
+      assertEquals(0, metrics.avgLayoutNs());
+
+      metrics.recordLayoutPass(2_000_000);
+      metrics.recordLayoutPass(4_000_000);
+      assertEquals(2, metrics.layoutPasses());
+      assertEquals(3_000_000, metrics.avgLayoutNs());
+    }
+
+    @Test
+    @DisplayName("Conflict counts are grouped by category, most frequent first")
+    void testConflictsByCategory() {
+      metrics.recordConflictResolution("w");
+      metrics.recordConflictResolution("w");
+      metrics.recordConflictResolution("p");
+
+      var byCategory = metrics.conflictsByCategory();
+      assertEquals(2L, byCategory.get("w"));
+      assertEquals(1L, byCategory.get("p"));
+      assertEquals("w", byCategory.keySet().iterator().next());
+    }
+
+    @Test
+    @DisplayName("High conflict rate alert fires through the sampling hook")
+    void testHighConflictRateAlert() {
+      java.util.List<String> fired = new java.util.ArrayList<>();
+      metrics.onAlert((metric, current, threshold) -> fired.add(metric));
+      metrics.alertOnLowCacheHitRatio(0);
+      metrics.alertOnSlowCompile(0);
+      metrics.alertOnHighConflictRate(0.10);
+
+      metrics.recordApply(10);
+      metrics.recordConflictResolution("w");
+      metrics.recordConflictResolution("w"); // 2/10 = 0.2 > 0.1
+      for (int i = 0; i < 50; i++) {
+        metrics.recordCacheMiss();
+      }
+
+      assertTrue(fired.contains("conflictRate"), "expected conflictRate alert, got " + fired);
+    }
+
+    @Test
+    @DisplayName("Slow compile alert fires through the sampling hook")
+    void testSlowCompileAlert() {
+      java.util.List<String> fired = new java.util.ArrayList<>();
+      metrics.onAlert((metric, current, threshold) -> fired.add(metric));
+      metrics.alertOnLowCacheHitRatio(0);
+      metrics.alertOnHighConflictRate(0);
+      metrics.alertOnSlowCompile(0.5);
+
+      metrics.recordCompilation(2_000_000); // 2 ms average
+      for (int i = 0; i < 50; i++) {
+        metrics.recordCacheMiss();
+      }
+
+      assertTrue(fired.contains("avgCompileMs"), "expected avgCompileMs alert, got " + fired);
+    }
+
+    @Test
+    @DisplayName("Report includes top conflicts and layout averages")
+    void testReportWithConflictsAndLayout() {
+      metrics.recordCacheHit();
+      metrics.recordCacheMiss();
+      metrics.recordCompilation(1000);
+      metrics.recordApply(3);
+      metrics.recordConflictResolution("w");
+      metrics.recordThemeSwitch();
+      metrics.recordAnimationPlay();
+      metrics.recordLayoutPass(1_000_000);
+
+      String report = metrics.report();
+      assertTrue(report.contains("Top conflicts"), report);
+      assertTrue(report.contains("w=1"), report);
+      assertTrue(report.contains("Layout passes"), report);
+      assertEquals(report, metrics.toString());
+    }
+
+    @Test
+    @DisplayName("Empty report renders N/A for unavailable averages")
+    void testEmptyReport() {
+      String report = metrics.report();
+      assertTrue(report.contains("N/A"), report);
+    }
+
+    @Test
+    @DisplayName("Health check flags a low cache hit ratio")
+    void testHealthLowCacheRatio() {
+      metrics.onAlert(null);
+      for (int i = 0; i < 100; i++) {
+        metrics.recordCacheMiss();
+      }
+      assertTrue(
+          messages(metrics.checkHealth()).stream().anyMatch(m -> m.contains("Low JIT cache hit")),
+          messages(metrics.checkHealth()).toString());
+    }
+
+    @Test
+    @DisplayName("Health check flags a high conflict resolution rate")
+    void testHealthHighConflictRate() {
+      metrics.recordApply(10);
+      for (int i = 0; i < 5; i++) {
+        metrics.recordConflictResolution("w");
+      }
+      assertTrue(
+          messages(metrics.checkHealth()).stream()
+              .anyMatch(m -> m.contains("High conflict resolution rate")),
+          messages(metrics.checkHealth()).toString());
+    }
+
+    @Test
+    @DisplayName("Health check flags slow layout passes")
+    void testHealthSlowLayout() {
+      for (int i = 0; i < 10; i++) {
+        metrics.recordLayoutPass(3_000_000);
+      }
+      assertTrue(
+          messages(metrics.checkHealth()).stream()
+              .anyMatch(m -> m.contains("Slow TwFlexPane/TwGridPane layout")),
+          messages(metrics.checkHealth()).toString());
+    }
+
+    @Test
+    @DisplayName("Health check flags slow JIT compilation")
+    void testHealthSlowCompile() {
+      for (int i = 0; i < 10; i++) {
+        metrics.recordCompilation(2_000_000);
+      }
+      assertTrue(
+          messages(metrics.checkHealth()).stream()
+              .anyMatch(m -> m.contains("Slow JIT compilation")),
+          messages(metrics.checkHealth()).toString());
+    }
+
+    @Test
+    @DisplayName("Healthy metrics report no issues and printHealth succeeds")
+    void testHealthyMetrics() {
+      metrics.recordCacheHit();
+      assertTrue(metrics.checkHealth().isEmpty(), messages(metrics.checkHealth()).toString());
+      assertDoesNotThrow(metrics::printHealth);
+    }
+
+    @Test
+    @DisplayName("printHealth renders issues when the collector is disabled")
+    void testPrintHealthWithIssues() {
+      metrics.setEnabled(false);
+      assertDoesNotThrow(metrics::printHealth);
+    }
+
+    private static java.util.List<String> messages(
+        java.util.List<TailwindFXMetrics.HealthIssue> issues) {
+      return issues.stream().map(TailwindFXMetrics.HealthIssue::message).toList();
+    }
+  }
 }

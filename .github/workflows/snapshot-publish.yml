@@ -28,6 +28,13 @@ jobs:
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
 
+      - name: Purge stale Maven resolution metadata
+        run: |
+          if [ -d "$HOME/.m2/repository" ]; then
+            find "$HOME/.m2/repository" -name '*.lastUpdated' -delete
+            find "$HOME/.m2/repository" -name '_remote.repositories' -delete
+          fi
+
       - name: Configure Git
         run: |
           git config user.name "yasmramos"

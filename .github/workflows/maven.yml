@@ -20,6 +20,19 @@ jobs:
         distribution: 'temurin'
         cache: maven
     
+    # The setup-java Maven cache can mark cached artifacts as coming from a
+    # repository id that is unavailable in the current build context (for
+    # example "cached from a remote repository ID that is unavailable"),
+    # which makes Maven re-download them and fail the build on a transient
+    # network error. The cached files themselves are valid, so drop only the
+    # resolution markers and let Maven use them.
+    - name: Purge stale Maven resolution metadata
+      run: |
+        if [ -d "$HOME/.m2/repository" ]; then
+          find "$HOME/.m2/repository" -name '*.lastUpdated' -delete
+          find "$HOME/.m2/repository" -name '_remote.repositories' -delete
+        fi
+
     - name: Install xvfb
       run: sudo apt-get update && sudo apt-get install -y xvfb
     
@@ -38,46 +51,53 @@ jobs:
       run: mvn surefire-report:report
     
     - name: Upload test results
+      if: always()
       uses: actions/upload-artifact@v5
       with:
         name: test-results
-        path: target/surefire-reports/
+        # Surefire writes one report directory per module; the root aggregator
+        # has no target/surefire-reports, so the previous path uploaded nothing.
+        path: '**/target/surefire-reports/'
+        if-no-files-found: warn
 
     - name: Parse test results and create badge data
       id: badge_data
       run: |
-        PASSED=$(grep -o 'Tests run: [0-9]*' target/surefire-reports/*.txt 2>/dev/null | head -1 | grep -o '[0-9]*' || echo "0")
-        echo "PASSED=$PASSED" >> $GITHUB_OUTPUT
-        cat > badge-data.json << EOF
-        {
-          "schemaVersion": 1,
-          "label": "tests",
-          "message": "${PASSED} passing",
-          "color": "brightgreen"
-        }
-        EOF
+        # Aggregate the "Tests run" counters from every module's report.
+        PASSED=$(grep -rhoE 'Tests run: [0-9]+' --include='*.txt' */target/surefire-reports 2>/dev/null \
+          | grep -oE '[0-9]+' | awk '{ total += $1 } END { print total + 0 }')
+        echo "PASSED=${PASSED:-0}" >> "$GITHUB_OUTPUT"
+        jq -n --argjson passed "${PASSED:-0}" \
+          '{schemaVersion: 1, label: "tests", message: "\($passed) passing", color: "brightgreen"}' \
+          > badge-data.json
+        cat badge-data.json
 
     - name: Update GitHub Gist with test results
+      env:
+        GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+        # Optional override; defaults to the gist referenced by the README badge.
+        GIST_BADGE_ID: ${{ secrets.GIST_BADGE_ID }}
       run: |
-        GIST_ID="${{ secrets.GIST_BADGE_ID }}"
-        if [ -z "$GIST_ID" ]; then
-          echo "Creating new gist..."
-          RESPONSE=$(curl -s -X POST \
-            -H "Authorization: token ${{ secrets.GIST_TOKEN }}" \
-            -H "Accept: application/vnd.github.v3+json" \
-            https://api.github.com/gists \
-            -d @badge-data.json)
-          GIST_ID=$(echo $RESPONSE | jq -r '.id')
-          echo "Created gist with ID: $GIST_ID"
-          echo "GIST_BADGE_ID=$GIST_ID" >> $GITHUB_ENV
-        else
-          echo "Updating existing gist..."
-          # Update the gist file directly with the JSON content
-          curl -s -X PATCH \
-            -H "Authorization: token ${{ secrets.GIST_TOKEN }}" \
-            -H "Accept: application/vnd.github.v3+json" \
-            https://api.github.com/gists/$GIST_ID \
-            -d @badge-data.json
-          echo "Updated gist: $GIST_ID"
+        GIST_ID="${GIST_BADGE_ID:-85eea898808574addebcd08db98ccb69}"
+        if [ -z "$GIST_TOKEN" ]; then
+          echo "GIST_TOKEN is not configured; skipping the test-count badge update."
+          exit 0
         fi
-        echo "Badge URL: https://gist.githubusercontent.com/${{ github.repository_owner }}/$GIST_ID/raw/test-results.json"
+        # The gist API expects {"files": {"<name>": {"content": "<json>"}}}, not
+        # the shields.io JSON itself, which is why the previous payload never
+        # updated the badge. The file must be named test-results.json to match
+        # the URL used by the README badge.
+        jq -n --arg content "$(cat badge-data.json)" \
+          '{files: {"test-results.json": {content: $content}}}' > gist-payload.json
+        HTTP_CODE=$(curl -s -o /tmp/gist-response.json -w '%{http_code}' -X PATCH \
+          -H "Authorization: token ${GIST_TOKEN}" \
+          -H "Accept: application/vnd.github+json" \
+          "https://api.github.com/gists/${GIST_ID}" \
+          -d @gist-payload.json)
+        if [ "$HTTP_CODE" != "200" ]; then
+          echo "::warning::Failed to update the badge gist (HTTP ${HTTP_CODE})."
+          cat /tmp/gist-response.json
+          exit 0
+        fi
+        echo "Updated badge gist: ${GIST_ID}"
+        echo "Badge URL: https://gist.githubusercontent.com/${{ github.repository_owner }}/${GIST_ID}/raw/test-results.json"

@@ -37,6 +37,13 @@ jobs:
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
+      - name: Purge stale Maven resolution metadata
+        run: |
+          if [ -d "$HOME/.m2/repository" ]; then
+            find "$HOME/.m2/repository" -name '*.lastUpdated' -delete
+            find "$HOME/.m2/repository" -name '_remote.repositories' -delete
+          fi
+
       - name: Configure Git
         run: |
           git config user.name "yasmramos"
@@ -124,9 +131,6 @@ jobs:
             tailwindfx-base/target/*.jar
             tailwindfx-components/target/*.jar
             tailwindfx-maven-plugin/target/*.jar
-            tailwindfx-base/target/*.pom
-            tailwindfx-components/target/*.pom
-            tailwindfx-maven-plugin/target/*.pom
           fail_on_unmatched_files: true
           draft: false
           generate_release_notes: true
@@ -152,7 +156,7 @@ jobs:
           echo "Bumping revision to $NEXT"
           git fetch origin develop
           git checkout develop
-          # Actualizar la propiedad <revision> en el pom.xml raíz
+          # Update the <revision> property in the root pom.xml
           mvn -q versions:set-property -Dproperty=revision -DnewVersion="$NEXT" -DgenerateBackupPoms=false
           git add pom.xml
           git commit -m "chore: bump revision to $NEXT [skip ci]"

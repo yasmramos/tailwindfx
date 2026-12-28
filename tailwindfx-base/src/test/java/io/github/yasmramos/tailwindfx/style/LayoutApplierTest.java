@@ -116,6 +116,31 @@ public class LayoutApplierTest extends ApplicationTest {
   }
 
   @Test
+  public void testApplyFractionalGap() {
+    Label node1 = new Label("gap-frac-1");
+    Label node2 = new Label("gap-frac-2");
+    HBox testHBox = new HBox(node1, node2);
+    interact(() -> {});
+
+    LayoutApplier.applyLayoutDependentStyles(testHBox, Arrays.asList("gap-1.5"));
+
+    // gap-1.5 = 1.5 * 4px = 6px
+    assertEquals(6.0, testHBox.getSpacing(), 0.1, "HBox spacing should be 6px");
+  }
+
+  @Test
+  public void testApplyFractionalMargin() {
+    Label node = new Label("margin-frac");
+    interact(() -> hBox.getChildren().add(node));
+
+    LayoutApplier.applyLayoutDependentStyles(node, Arrays.asList("m-1.5"));
+
+    Insets margin = HBox.getMargin(node);
+    assertNotNull(margin, "HBox margin should be set for fractional values");
+    assertEquals(6.0, margin.getTop(), 0.1, "Margin top should be 6px (1.5 * 4px)");
+  }
+
+  @Test
   public void testApplyFlexGrowInHBox() {
     Label node = new Label("flex-grow-test");
     interact(() -> hBox.getChildren().add(node));
