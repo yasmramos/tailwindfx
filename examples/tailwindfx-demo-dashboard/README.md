@@ -9,7 +9,7 @@ effects, and animations).
 ## Requirements
 
 - Java 17+
-- Maven 3.8+
+- Maven 3.8.7+
 
 ## Build
 
@@ -18,13 +18,13 @@ examples (the `examples` profile is disabled by default so it never leaks
 into the Maven Central publication):
 
 ```bash
-mvn -Dexamples install
+mvn -P examples -pl examples/tailwindfx-demo-dashboard -am -DskipTests install
 ```
 
 ## Run
 
 ```bash
-mvn -pl examples/tailwindfx-demo-dashboard javafx:run
+mvn -P examples -pl examples/tailwindfx-demo-dashboard javafx:run
 ```
 
 A window opens with an admin-style layout: a left sidebar (brand, navigation
