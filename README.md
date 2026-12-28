@@ -14,6 +14,10 @@
 
 TailwindFX brings Tailwind CSS's utility-first approach to JavaFX. Instead of writing boilerplate style code, you compose styles from a comprehensive set of pre-built utility classes — and where CSS falls short, TailwindFX provides equivalent Java APIs.
 
+![TailwindFX Demo Dashboard](docs/images/demo-dashboard.png)
+
+*`examples/tailwindfx-demo-dashboard` — JIT utilities, AOT stylesheet, dark mode, responsive breakpoints, pre-built components, effects and runtime metrics in a single window.*
+
 ### Architecture: TailwindCSS-Style Build-Time Generation + Runtime Class-Based Application ✅
 
 TailwindFX now follows the **TailwindCSS approach**: scan source files at build-time, generate a stylesheet with utility classes, and apply them by name at runtime. JIT inline compilation remains as a fallback for dynamic/arbitrary values not resolved at build-time.
