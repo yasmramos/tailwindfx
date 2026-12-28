@@ -9,6 +9,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- `StyleApplyBenchmark` compares warm-cache `TwStyle.apply` throughput and allocation
+  with prebuilt inline CSS for 1, 10, 50 and 100 utilities.
+
 #### Theme Tokens
 - **`ThemeTokens`** — Semantic `-tw-*` looked-up colors (`-tw-surface`, `-tw-surface-muted`,
   `-tw-surface-subtle`, `-tw-border`, `-tw-border-strong`, `-tw-text`, `-tw-text-strong`,

@@ -45,6 +45,9 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
+    - name: Install xvfb
+      run: sudo apt-get update && sudo apt-get install -y xvfb
+
     - name: Build Benchmarks
       run: mvn -B -P benchmarks package -DskipTests
 
@@ -67,7 +70,7 @@ jobs:
       run: |
         echo "Running JMH Benchmarks in smoke test mode..."
         mkdir -p target
-        java -jar tailwindfx-benchmarks/target/benchmarks.jar \
+        xvfb-run -a java -jar tailwindfx-benchmarks/target/benchmarks.jar \
           -i 3 -wi 2 -f 1 -t 1 -to 5m \
           -rf json -rff target/benchmark-results.json
 
@@ -76,9 +79,18 @@ jobs:
       run: |
         echo "Running JMH Benchmarks in robust mode..."
         mkdir -p target
-        java -jar tailwindfx-benchmarks/target/benchmarks.jar \
+        xvfb-run -a java -jar tailwindfx-benchmarks/target/benchmarks.jar \
           -i 5 -wi 5 -f 3 -t 1 -to 5m \
           -rf json -rff target/benchmark-results.json
+
+    - name: Verify style application benchmarks
+      run: |
+        jq -e '
+          [.[] | select(.benchmark | contains(".StyleApplyBenchmark.")) |
+            .benchmark | split(".") | last] | sort ==
+          ["batch10", "batch100", "batch50", "manualCssBatch10", "manualCssBatch100",
+           "manualCssBatch50", "manualCssSimple", "simple"]
+        ' target/benchmark-results.json
 
     - name: Upload Benchmark Results
       uses: actions/upload-artifact@v5
@@ -86,6 +98,23 @@ jobs:
       with:
         name: jmh-results
         path: target/benchmark-results.json
+        retention-days: 30
+
+    - name: Allocation profile
+      if: steps.mode.outputs.mode == 'robust'
+      run: |
+        xvfb-run -a java -jar tailwindfx-benchmarks/target/benchmarks.jar 'StyleApplyBenchmark.*' \
+          -i 5 -wi 5 -f 3 -t 1 -to 5m -foe true \
+          -prof gc -rf json -rff target/allocation-results.json
+        jq -e 'length == 8 and all(.[]; .secondaryMetrics["gc.alloc.rate.norm"].scoreUnit == "B/op")' \
+          target/allocation-results.json
+
+    - name: Upload Allocation Results
+      if: steps.mode.outputs.mode == 'robust'
+      uses: actions/upload-artifact@v5
+      with:
+        name: jmh-allocation-results
+        path: target/allocation-results.json
         retention-days: 30
 
     - name: Store benchmark results for comparison
