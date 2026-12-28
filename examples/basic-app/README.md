@@ -16,10 +16,10 @@ A beginner-friendly example project built with **TailwindFX** and **JavaFX**, de
 ## Screenshots
 
 ### Login Example
-![Login Example](https://raw.githubusercontent.com/keshavsharma0614-blip/tailwindfx/main/examples/basic-app/login-example.png)
+![Login Example](login-example.png)
 
 ### Dashboard Example
-![Dashboard Example](https://raw.githubusercontent.com/keshavsharma0614-blip/tailwindfx/main/examples/basic-app/dashboard-example.png)
+![Dashboard Example](dashboard-example.png)
 
 ---
 
@@ -29,11 +29,12 @@ A beginner-friendly example project built with **TailwindFX** and **JavaFX**, de
 examples/basic-app/
 ├── README.md
 ├── login-example.png
-└── dashboard-example.png
-
-src/main/java/io/github/yasmramos/tailwindfx/examples/
-├── BasicLoginExample.java
-└── BasicDashboardExample.java
+├── dashboard-example.png
+├── pom.xml
+└── src/main/java/io/github/yasmramos/tailwindfx/examples/
+    ├── BasicApp.java
+    ├── BasicLoginExample.java
+    └── BasicDashboardExample.java
 ```
 
 ---
@@ -41,20 +42,24 @@ src/main/java/io/github/yasmramos/tailwindfx/examples/
 ## Requirements
 
 - Java JDK 17 or higher
-- JavaFX SDK
-- IntelliJ IDEA (recommended) or any Java-supported IDE
+- Maven 3.8.7 or higher
+- A JavaFX SDK if you prefer to run the examples directly from your IDE
 
 ---
 
 ## How to Run
 
-### Step 1 — Clone the Repository
+### Run with Maven
+
+Run both commands from the repository root. The launcher lets you choose
+the login form or the dashboard.
+
 ```bash
-git clone https://github.com/yasmramos/tailwindfx.git
-cd tailwindfx
+mvn -DskipTests install
+mvn -P examples -pl examples/basic-app compile javafx:run
 ```
 
-### Step 2 — Configure JavaFX in Your IDE
+### Run individual examples in your IDE
 
 In IntelliJ IDEA, go to **Run → Edit Configurations → Modify Options → Add VM Options** and paste:
 
@@ -67,17 +72,17 @@ Replace `path/to/javafx-sdk/lib` with your actual JavaFX SDK path, for example:
 --module-path "C:\javafx-sdk-26\lib" --add-modules javafx.controls,javafx.fxml
 ```
 
-### Step 3 — Run the Examples
+Open either of these files from the repository root:
 
 **Login Example:**
 ```
-src/main/java/io/github/yasmramos/tailwindfx/examples/BasicLoginExample.java
+examples/basic-app/src/main/java/io/github/yasmramos/tailwindfx/examples/BasicLoginExample.java
 ```
 Right-click → **Run 'BasicLoginExample.main()'**
 
 **Dashboard Example:**
 ```
-src/main/java/io/github/yasmramos/tailwindfx/examples/BasicDashboardExample.java
+examples/basic-app/src/main/java/io/github/yasmramos/tailwindfx/examples/BasicDashboardExample.java
 ```
 Right-click → **Run 'BasicDashboardExample.main()'**
 
