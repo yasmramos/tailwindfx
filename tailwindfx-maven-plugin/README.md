@@ -7,7 +7,7 @@ Maven plugin for generating optimized TailwindCSS for JavaFX applications at bui
 - **Tree-shaking**: Scans your source code and generates only the CSS utilities you actually use
 - **Customizable**: Configure which features to include (base styles, colors, utilities)
 - **Minification**: Optional CSS minification for production builds
-- **Custom Themes**: Support for custom ThemeConfig implementations
+- **Custom Themes**: Support for a custom theme supplied through a `defaultConfig()` factory (see below)
 
 ## Installation
 
@@ -17,9 +17,9 @@ Add the plugin to your `pom.xml`:
 <build>
     <plugins>
         <plugin>
-            <groupId>io.github.yasmramos.tailwindfx</groupId>
+            <groupId>io.github.yasmramos</groupId>
             <artifactId>tailwindfx-maven-plugin</artifactId>
-            <version>2.0.0-SNAPSHOT</version>
+            <version>0.1.3</version>
             <executions>
                 <execution>
                     <goals>
@@ -50,7 +50,9 @@ Add the plugin to your `pom.xml`:
 | `includeBase` | boolean | `true` | Include base styles (CSS variables, reset) |
 | `includeColors` | boolean | `true` | Include color palette |
 | `minify` | boolean | `false` | Minify the generated CSS |
-| `themeConfigClass` | String | - | Fully qualified name of custom ThemeConfig class |
+| `themeConfigClass` | String | - | Fully qualified name of a class with a public static `defaultConfig()` method returning a `ThemeConfig` |
+| `generateAll` | boolean | `false` | Generate the full utility catalog instead of only the classes found while scanning |
+| `safelist` | List<String> | - | Utility classes to always include, whether or not they appear in the scanned sources (also applies with `generateAll`) |
 
 ## Usage
 
@@ -70,25 +72,32 @@ mvn clean package
 
 ### Custom Theme Configuration
 
-Create a custom ThemeConfig class:
+`ThemeConfig` (`io.github.yasmramos.tailwindfx.theme.ThemeConfig`) is a final class built with its `Builder`; it cannot be extended. Point `themeConfigClass` at your own class exposing a public static `defaultConfig()` method that returns the `ThemeConfig` to use — that is the shape the plugin loads reflectively:
 
 ```java
 package com.example;
 
-import io.github.yasmramos.tailwindfx.config.ThemeConfig;
+import io.github.yasmramos.tailwindfx.theme.ThemeConfig;
 
-public class MyThemeConfig extends ThemeConfig {
-    @Override
-    protected void configure() {
-        // Customize colors, spacing, etc.
-        addColor("brand", "blue", new String[]{
-            "#EFF6FF", "#DBEAFE", "#BFDBFE", "#93C5FD", 
-            "#60A5FA", "#3B82F6", "#2563EB", "#1D4ED8", 
-            "#1E40AF", "#1E3A8A", "#172554"
-        });
+public final class MyThemeConfig {
+
+    private MyThemeConfig() {
+    }
+
+    public static ThemeConfig defaultConfig() {
+        return new ThemeConfig.Builder()
+            // 11 shades, from 50 (lightest) to 950 (darkest)
+            .addColor("brand", new String[]{
+                "#EFF6FF", "#DBEAFE", "#BFDBFE", "#93C5FD",
+                "#60A5FA", "#3B82F6", "#2563EB", "#1D4ED8",
+                "#1E40AF", "#1E3A8A", "#172554"
+            })
+            .build();
     }
 }
 ```
+
+The class must be on the plugin's classpath when the goal runs (for example, declared as a plugin dependency), otherwise the plugin logs a warning and falls back to the default theme.
 
 Configure in pom.xml:
 
@@ -114,9 +123,9 @@ Configure in pom.xml:
 
 ## Requirements
 
-- Maven 3.6+
+- Maven 3.8.7+ (enforced by the parent POM)
 - Java 17+
-- TailwindFX 2.0.0+
+- TailwindFX 0.1.3
 
 ## License
 
