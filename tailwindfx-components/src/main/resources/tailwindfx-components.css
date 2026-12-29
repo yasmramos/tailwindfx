@@ -660,6 +660,7 @@
     -fx-padding: 8px 12px;
     -fx-font-size: 14px;
     -fx-text-fill: -tw-text;
+    -fx-prompt-text-fill: -tw-text-muted;
 }
 
 .tw-input:focused {
