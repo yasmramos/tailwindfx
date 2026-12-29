@@ -37,12 +37,12 @@ Unsure where to begin contributing? You can start by looking at issues labeled:
 ### Pull Requests
 
 1. Fork the repository
-2. Create a new branch from `develop` (`git checkout -b feature/amazing-feature`)
+2. Create a new branch from `main` (`git checkout -b fix/short-description`)
 3. Make your changes
 4. Run tests to ensure everything works
 5. Commit your changes (`git commit -m 'Add amazing feature'`)
 6. Push to your branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request against the `develop` branch
+7. Open a Pull Request against the `main` branch
 
 ## Development Setup
 
