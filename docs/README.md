@@ -66,7 +66,7 @@ public void start(Stage stage) {
 ### Advanced Features
 
 - **[TwMetrics](TwMetrics.md)** - Performance monitoring and health checks
-- **[TwResponsive](TwResponsive.md)** - Responsive design and breakpoint management
+- **[TwResponsive](TwResponsive.md)** - Responsive design, breakpoint management and [container queries](TwResponsive.md#container-queries)
 - **[TwBatch](TwBatch.md)** - Batch operations for performance optimization
 - **[TwFXML](TwFXML.md)** - FXML integration and scene graph processing
 
