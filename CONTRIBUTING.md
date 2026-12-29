@@ -48,8 +48,8 @@ Unsure where to begin contributing? You can start by looking at issues labeled:
 
 ### Prerequisites
 
-* Java 21 or higher
-* Maven 3.6+
+* Java 17 or higher
+* Maven 3.8.7+
 * Git
 
 ### Setting Up the Project
