@@ -43,6 +43,8 @@ import io.github.yasmramos.tailwindfx.metrics.TailwindFXMetrics;
 import io.github.yasmramos.tailwindfx.responsive.ResponsiveNode;
 import io.github.yasmramos.tailwindfx.theme.ThemeManager;
 import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -69,6 +71,9 @@ public class DashboardApp extends Application {
   /** Simple row record used by the data table demo. */
   private record MetricRow(String name, String value, String trend, String status) {}
 
+  /** Row record used by the transactions table on the dashboard. */
+  private record Transaction(String customer, String plan, String amount, String status) {}
+
   @Override
   public void start(Stage stage) {
     // Global configuration: 4px spacing unit and debug logging for JIT compilation.
@@ -87,13 +92,25 @@ public class DashboardApp extends Application {
     TwInstall.installGenerated(scene, "css/tailwindfx-generated.css");
     TwInstall.installGenerated(scene, "/tailwindfx-components.css");
 
+    // The sidebar runs the full height of the window; the header spans only the content column.
+    BorderPane shell = new BorderPane();
+    TwStyle.apply(shell, "bg-gray-100", "dark:bg-gray-800");
+    shell.setTop(buildHeader(scene));
+    shell.setCenter(buildMainArea(stage, scene));
+
     root.setLeft(buildSidebar());
-    root.setTop(buildHeader(scene));
-    root.setCenter(buildMainArea(stage, scene));
+    root.setCenter(shell);
 
     stage.setTitle("TailwindFX Demo Dashboard");
     stage.setScene(scene);
     stage.show();
+
+    // Keep the search field unfocused on startup so its placeholder stays visible.
+    Platform.runLater(
+        () -> {
+          mainScroll.setFocusTraversable(true);
+          mainScroll.requestFocus();
+        });
 
     // Entrance animation for the whole dashboard.
     TwAnimation.fadeIn(root, TwAnimation.SLOW).play();
@@ -164,13 +181,39 @@ public class DashboardApp extends Application {
     HBox profile = new HBox(8, profileAvatar, new VBox(0, name, role));
     TwStyle.apply(profile, "items-center");
 
-    VBox bottom = new VBox(8, divider, profile);
-    TwStyle.apply(bottom, "mt-auto");
+    VBox bottom = new VBox(12, divider, buildStorageWidget(), profile);
 
-    VBox sidebar = new VBox(8, brandRow, menuLabel, nav, bottom);
+    // Flexible gap keeps the usage widget and the profile pinned to the bottom of the sidebar.
+    Region flex = new Region();
+    VBox.setVgrow(flex, Priority.ALWAYS);
+
+    VBox sidebar = new VBox(8, brandRow, menuLabel, nav, flex, bottom);
     // Arbitrary value w-[240px] demonstrates JIT bracket syntax alongside standard tokens.
     TwStyle.apply(sidebar, "w-[240px]", "bg-gray-900", "text-white", "p-4");
     return sidebar;
+  }
+
+  /** Small usage widget pinned above the profile so the sidebar does not end in empty space. */
+  private VBox buildStorageWidget() {
+    Label title = new Label("Storage");
+    TwStyle.apply(title, "text-xs", "text-gray-400");
+
+    Label value = new Label("72% of 20 GB");
+    TwStyle.apply(value, "text-xs", "font-semibold", "text-gray-200");
+
+    Region track = new Region();
+    TwStyle.apply(track, "h-1", "rounded-full", "bg-gray-700");
+    Region fill = new Region();
+    TwStyle.apply(fill, "h-1", "rounded-full", "bg-indigo-500");
+
+    StackPane bar = new StackPane(track, fill);
+    StackPane.setAlignment(fill, Pos.CENTER_LEFT);
+    fill.prefWidthProperty().bind(bar.widthProperty().multiply(0.72));
+    fill.maxWidthProperty().bind(bar.widthProperty().multiply(0.72));
+
+    VBox box = new VBox(6, title, bar, value);
+    TwStyle.apply(box, "p-3", "rounded-lg", "bg-gray-800");
+    return box;
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -231,13 +274,14 @@ public class DashboardApp extends Application {
 
   private ScrollPane mainScroll;
   private TwGridPane kpiGrid;
-  private TwGridPane cardsGrid;
+  private TwGridPane overviewGrid;
+  private TwGridPane galleryGrid;
   private TwCard metricsCard;
   private Label metricsLabel;
 
-  /** Builds the scrollable main area with a KPI stat row and a responsive grid of demo cards. */
+  /** Builds the scrollable main area: KPI row, dashboard rows and the component gallery. */
   private VBox buildMainArea(Stage stage, Scene scene) {
-    // KPI stat cards row above the component gallery.
+    // KPI stat cards row.
     kpiGrid = TwGridPane.create().cols(4).gap(16).build();
     kpiGrid
         .getChildren()
@@ -247,26 +291,37 @@ public class DashboardApp extends Application {
             statCard("👥", "Users", "9,342", "+3.1%", true),
             statCard("📈", "Conversion", "3.42%", "-0.4%", false));
 
-    cardsGrid = TwGridPane.create().cols(3).gap(16).build();
+    // Dashboard rows: a wide chart next to a breakdown, then a table next to notifications.
+    overviewGrid = TwGridPane.create().cols(3).gap(16).build();
+    TwCard revenue = buildRevenueCard();
+    TwGridPane.setColSpan(revenue, 2);
+    TwCard transactions = buildTransactionsCard();
+    TwGridPane.setColSpan(transactions, 2);
+    overviewGrid
+        .getChildren()
+        .addAll(revenue, buildTrafficCard(), transactions, buildNotificationsCard());
 
-    cardsGrid.getChildren().addAll(buildButtonsCard(), buildBadgesCard(), buildAlertsCard());
-    cardsGrid.getChildren().addAll(buildAvatarsCard(), buildFormCard(), buildDataCard());
-    cardsGrid.getChildren().addAll(buildAccordionCard(), buildUtilitiesCard());
-    cardsGrid.getChildren().addAll(buildEffectsCard(), buildMetricsCard());
+    // Component gallery, kept below the first screen so the dashboard reads as a real app.
+    galleryGrid = TwGridPane.create().cols(3).gap(16).build();
+    galleryGrid.getChildren().addAll(buildButtonsCard(), buildBadgesCard(), buildAvatarsCard());
+    galleryGrid.getChildren().addAll(buildFormCard(), buildAccordionCard(), buildEffectsCard());
+    galleryGrid.getChildren().addAll(buildDataCard(), buildUtilitiesCard(), buildMetricsCard());
 
-    // Give the metrics card a double column span to show per-child grid spans.
-    TwGridPane.setColSpan(metricsCard, 2);
-
-    // Animate KPI cards and demo cards in with a fade effect.
     for (javafx.scene.Node child : kpiGrid.getChildren()) {
       TwAnimation.fadeIn(child, TwAnimation.NORMAL).play();
     }
-    for (javafx.scene.Node child : cardsGrid.getChildren()) {
+    for (javafx.scene.Node child : overviewGrid.getChildren()) {
       TwAnimation.fadeIn(child, TwAnimation.NORMAL).play();
     }
 
-    VBox content = new VBox(16, kpiGrid, cardsGrid);
-    TwStyle.apply(content, "p-4");
+    VBox content =
+        new VBox(
+            16,
+            kpiGrid,
+            overviewGrid,
+            sectionHeading("Component gallery"),
+            galleryGrid);
+    TwStyle.apply(content, "p-6");
 
     mainScroll = new ScrollPane(content);
     mainScroll.setFitToWidth(true);
@@ -288,7 +343,7 @@ public class DashboardApp extends Application {
     // Declarative responsive styling of the grid container itself.
     // ResponsiveNode.Builder can be configured before the node is attached to a Scene,
     // and Breakpoint#minWidth is a public field holding the breakpoint width in px.
-    ResponsiveNode.on(cardsGrid)
+    ResponsiveNode.on(galleryGrid)
         .at((int) BreakpointManager.BP.SM.minWidth, "gap-2")
         .at((int) BreakpointManager.BP.LG.minWidth, "gap-4")
         .install(scene);
@@ -307,25 +362,211 @@ public class DashboardApp extends Application {
     switch (bp) {
       case XS -> {
         kpiGrid.cols(1);
-        cardsGrid.cols(1);
+        overviewGrid.cols(1);
+        galleryGrid.cols(1);
       }
       case SM -> {
         kpiGrid.cols(2);
-        cardsGrid.cols(1);
+        overviewGrid.cols(1);
+        galleryGrid.cols(1);
       }
       case MD -> {
         kpiGrid.cols(2);
-        cardsGrid.cols(2);
+        overviewGrid.cols(2);
+        galleryGrid.cols(2);
       }
       case LG -> {
         kpiGrid.cols(4);
-        cardsGrid.cols(3);
+        overviewGrid.cols(3);
+        galleryGrid.cols(2);
       }
       default -> {
         kpiGrid.cols(4);
-        cardsGrid.cols(4);
+        overviewGrid.cols(3);
+        galleryGrid.cols(2);
       }
     }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Section: dashboard rows
+  // ---------------------------------------------------------------------------------------------
+
+  /** Monthly revenue bars; each bar is sized with a JIT arbitrary height value. */
+  private TwCard buildRevenueCard() {
+    Label value = new Label("$48,210");
+    TwStyle.apply(value, "text-2xl", "font-bold", "text-gray-900", "dark:text-white");
+    Label caption = new Label("Revenue this month, up from $42,880 in November");
+    TwStyle.apply(caption, "text-xs", "text-gray-500", "dark:text-gray-400");
+
+    HBox chart = new HBox(10);
+    chart.setAlignment(Pos.BOTTOM_CENTER);
+    chart.setPrefHeight(160);
+    String[] months = {"J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"};
+    int[] heights = {50, 66, 56, 82, 70, 96, 84, 110, 96, 122, 106, 140};
+    for (int i = 0; i < heights.length; i++) {
+      int height = heights[i];
+      boolean current = i == heights.length - 1;
+      Region bar = new Region();
+      TwStyle.apply(
+          bar,
+          "h-[" + height + "px]",
+          "rounded-t",
+          current ? "bg-indigo-600" : "bg-indigo-200",
+          "hover:bg-indigo-400");
+      bar.setMinHeight(height);
+      bar.setPrefHeight(height);
+      bar.setMaxHeight(height);
+      bar.setMaxWidth(Double.MAX_VALUE);
+
+      Label month = new Label(months[i]);
+      TwStyle.apply(month, "text-xs", "text-gray-400");
+
+      VBox column = new VBox(6, bar, month);
+      column.setAlignment(Pos.BOTTOM_CENTER);
+      column.setMaxWidth(Double.MAX_VALUE);
+      HBox.setHgrow(column, Priority.ALWAYS);
+      chart.getChildren().add(column);
+    }
+
+    VBox body = new VBox(4, value, caption, chart);
+    TwCard card = card("Revenue overview", TwBadge.pill("+12.4%", "green"), body);
+    card.setMinHeight(300);
+    card.setPrefHeight(300);
+    return card;
+  }
+
+  /** Traffic breakdown with one progress bar per source. */
+  private TwCard buildTrafficCard() {
+    VBox rows =
+        new VBox(
+            16,
+            trafficRow("Direct", 0.42, "bg-indigo-500"),
+            trafficRow("Organic search", 0.28, "bg-emerald-500"),
+            trafficRow("Referral", 0.18, "bg-amber-500"),
+            trafficRow("Social", 0.12, "bg-purple-500"));
+    Label footer = new Label("12,480 sessions this month");
+    TwStyle.apply(footer, "text-xs", "text-gray-500", "dark:text-gray-400");
+
+    Region flex = new Region();
+    VBox.setVgrow(flex, Priority.ALWAYS);
+
+    VBox body = new VBox(16, rows, flex, footer);
+    TwCard card = card("Traffic sources", null, body);
+    card.setMinHeight(300);
+    card.setPrefHeight(300);
+    return card;
+  }
+
+  private VBox trafficRow(String source, double share, String colorClass) {
+    Region dot = new Region();
+    TwStyle.apply(dot, "rounded-full", colorClass);
+    dot.setMinSize(8, 8);
+    dot.setPrefSize(8, 8);
+    dot.setMaxSize(8, 8);
+
+    Label name = new Label(source);
+    TwStyle.apply(name, "text-sm", "text-gray-700", "dark:text-gray-300");
+
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
+
+    Label percent = new Label(Math.round(share * 100) + "%");
+    TwStyle.apply(percent, "text-sm", "font-semibold", "text-gray-900", "dark:text-white");
+
+    HBox header = new HBox(8, dot, name, spacer, percent);
+    TwStyle.apply(header, "items-center");
+
+    Region track = new Region();
+    TwStyle.apply(track, "rounded-full", "bg-gray-100", "dark:bg-gray-700");
+    Region fill = new Region();
+    TwStyle.apply(fill, "rounded-full", colorClass);
+
+    StackPane bar = new StackPane(track, fill);
+    StackPane.setAlignment(fill, Pos.CENTER_LEFT);
+    fill.prefWidthProperty().bind(bar.widthProperty().multiply(share));
+    fill.maxWidthProperty().bind(bar.widthProperty().multiply(share));
+    bar.setMinHeight(6);
+    bar.setPrefHeight(6);
+    bar.setMaxHeight(6);
+
+    return new VBox(8, header, bar);
+  }
+
+  /** Recent transactions rendered as a compact list with avatar, amount and status pill. */
+  private TwCard buildTransactionsCard() {
+    VBox rows =
+        new VBox(
+            0,
+            transactionRow("Acme Corp", "Enterprise", "$1,240.00", "Paid", "green", true),
+            transactionRow("Globex", "Team", "$480.00", "Paid", "green", true),
+            transactionRow("Initech", "Team", "$480.00", "Pending", "yellow", true),
+            transactionRow("Umbrella", "Starter", "$96.00", "Refunded", "gray", false));
+
+    TwCard card = card("Recent transactions", linkButton("View all"), rows);
+    card.setMinHeight(236);
+    card.setPrefHeight(236);
+    return card;
+  }
+
+  /** One transaction line: initials tile, customer and plan, amount and status pill. */
+  private HBox transactionRow(
+      String customer, String plan, String amount, String status, String tone, boolean divider) {
+    Label initial = new Label(customer.substring(0, 1));
+    TwStyle.apply(initial, "text-sm", "font-semibold", "text-indigo-700", "dark:text-indigo-300");
+
+    StackPane avatar = new StackPane(initial);
+    TwStyle.apply(avatar, "rounded-full", "bg-indigo-100", "dark:bg-indigo-900");
+    avatar.setMinSize(28, 28);
+    avatar.setPrefSize(28, 28);
+    avatar.setMaxSize(28, 28);
+
+    Label name = new Label(customer);
+    TwStyle.apply(name, "text-sm", "font-semibold", "text-gray-900", "dark:text-white");
+    Label planLabel = new Label(plan);
+    TwStyle.apply(planLabel, "text-xs", "text-gray-500", "dark:text-gray-400");
+    VBox who = new VBox(0, name, planLabel);
+
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
+
+    Label value = new Label(amount);
+    TwStyle.apply(value, "text-sm", "font-semibold", "text-gray-900", "dark:text-white");
+
+    HBox row = new HBox(12, avatar, who, spacer, value, TwBadge.pill(status, tone));
+    TwStyle.apply(row, "items-center", "py-1");
+    if (divider) {
+      TwStyle.apply(row, "border-b", "border-gray-100", "dark:border-gray-700");
+    }
+    return row;
+  }
+
+  /** Lightweight text link used in card headers. */
+  private Label linkButton(String text) {
+    Label link = new Label(text + " →");
+    TwStyle.apply(link, "text-sm", "font-semibold", "text-indigo-600", "dark:text-indigo-400");
+    return link;
+  }
+
+  /** Muted caption used under effect samples. */
+  private Label caption(String text) {
+    Label label = new Label(text);
+    TwStyle.apply(label, "text-xs", "text-gray-500", "dark:text-gray-400");
+    return label;
+  }
+
+  /** Notifications column built from TwAlert variants. */
+  private TwCard buildNotificationsCard() {
+    VBox list =
+        new VBox(
+            8,
+            TwAlert.info("Deployment #128 finished in 42 s."),
+            TwAlert.success("Nightly backup verified."),
+            TwAlert.warning("Storage at 72% of the plan."));
+    TwCard card = card("Notifications", TwBadge.pill("3 new", "indigo"), list);
+    card.setMinHeight(236);
+    card.setPrefHeight(236);
+    return card;
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -339,8 +580,8 @@ public class DashboardApp extends Application {
     Label lbl = new Label(label);
     TwStyle.apply(lbl, "text-sm", "text-gray-500", "dark:text-gray-400");
     Label val = new Label(value);
-    TwStyle.apply(val, "text-2xl", "font-bold", "text-gray-900", "dark:text-white");
-    VBox texts = new VBox(2, lbl, val);
+    TwStyle.apply(val, "text-xl", "font-bold", "text-gray-900", "dark:text-white");
+    VBox texts = new VBox(0, lbl, val);
 
     HBox top = new HBox(12, tile, texts);
     TwStyle.apply(top, "items-center");
@@ -353,7 +594,9 @@ public class DashboardApp extends Application {
         up ? "text-green-600" : "text-red-600",
         up ? "dark:text-green-400" : "dark:text-red-400");
 
-    VBox body = new VBox(10, top, trend);
+    VBox body = new VBox(6, top, trend);
+    TwStyle.apply(body, "p-0");
+
     TwCard card = new TwCard();
     card.setBody(body);
     TwStyle.apply(
@@ -361,19 +604,68 @@ public class DashboardApp extends Application {
         "bg-white",
         "dark:bg-gray-800",
         "rounded-xl",
-        "shadow-md",
+        "shadow-sm",
+        "border",
+        "border-gray-200",
+        "dark:border-gray-700",
         "p-4",
-        "gap-2",
-        "hover:shadow-lg");
+        "hover:shadow-md");
     return card;
   }
 
-  /** Creates the rounded 40x40 icon tile shared by the KPI stat cards. */
+  /** Section caption rendered above the component gallery. */
+  private Label sectionHeading(String text) {
+    Label label = new Label(text.toUpperCase());
+    TwStyle.apply(label, "text-xs", "font-semibold", "text-gray-400", "mt-6");
+    return label;
+  }
+
+  /**
+   * Card shell shared by the dashboard widgets: a title row with an optional trailing node plus a
+   * body with no extra padding.
+   */
+  private TwCard card(String title, javafx.scene.Node trailing, javafx.scene.Node body) {
+    Label titleLabel = new Label(title);
+    TwStyle.apply(titleLabel, "text-base", "font-semibold", "text-gray-900", "dark:text-white");
+
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
+
+    HBox header = new HBox(8, titleLabel, spacer);
+    TwStyle.apply(header, "items-center", "pb-2");
+    if (trailing != null) {
+      header.getChildren().add(trailing);
+    }
+
+    // .tw-card-content adds vertical padding; the widgets space their own content.
+    TwStyle.apply(body, "p-0");
+
+    TwCard card = new TwCard();
+    card.setHeader(header);
+    card.setBody(body);
+    TwStyle.apply(
+        card,
+        "bg-white",
+        "dark:bg-gray-800",
+        "rounded-xl",
+        "shadow-sm",
+        "border",
+        "border-gray-200",
+        "dark:border-gray-700",
+        "p-4",
+        "gap-2");
+    return card;
+  }
+
+  /** Creates the rounded 36x36 icon tile shared by the KPI stat cards. */
   private StackPane statTile(String glyph) {
     Label g = new Label(glyph);
-    TwStyle.apply(g, "text-xl", "text-indigo-600", "dark:text-indigo-400");
+    TwStyle.apply(g, "text-lg", "text-indigo-600", "dark:text-indigo-400");
     StackPane tile = new StackPane(g);
-    TwStyle.apply(tile, "w-10", "h-10", "rounded-lg", "bg-indigo-100", "dark:bg-indigo-900");
+    TwStyle.apply(tile, "rounded-lg", "bg-indigo-100", "dark:bg-indigo-900");
+    tile.setMinSize(36, 36);
+    tile.setPrefSize(36, 36);
+    tile.setMaxSize(36, 36);
     return tile;
   }
 
@@ -382,27 +674,32 @@ public class DashboardApp extends Application {
   // ---------------------------------------------------------------------------------------------
 
   private TwCard buildButtonsCard() {
-    TwFlexPane row = TwFlexPane.row().wrap(true).gap(8);
-
-    row.getChildren()
+    TwFlexPane variants = TwFlexPane.row().wrap(true).gap(8);
+    variants
+        .getChildren()
         .addAll(
             TwButton.primary("Primary"),
             TwButton.secondary("Secondary"),
             TwButton.outline("Outline"),
-            TwButton.ghost("Ghost"),
-            TwButton.danger("Danger"));
+            TwButton.ghost("Ghost"));
 
-    TwFlexPane colored = TwFlexPane.row().wrap(true).gap(8);
-    colored
+    TwFlexPane states = TwFlexPane.row().wrap(true).gap(8);
+    states
         .getChildren()
         .addAll(
+            TwButton.danger("Danger"),
+            TwButton.success("Success"),
             TwButton.primary("Indigo", "indigo"),
-            TwButton.primary("Green", "green"),
-            TwButton.outline("Blue", "blue"),
-            TwButton.icon("★", "Icon"),
-            TwButton.success("Success"));
+            TwButton.primary("Green", "green"));
 
-    VBox box = new VBox(8, row, colored);
+    TwFlexPane extra = TwFlexPane.row().wrap(true).gap(8);
+    extra
+        .getChildren()
+        .addAll(
+            TwButton.outline("Blue", "blue"),
+            TwButton.icon("★", "Favourites", "indigo"));
+
+    VBox box = new VBox(10, variants, states, extra);
     return wrapCard("Buttons", box);
   }
 
@@ -513,7 +810,8 @@ public class DashboardApp extends Application {
             .searchable(false)
             .style("text-sm")
             .build();
-    table.setPrefHeight(180);
+    table.getStyleClass().add("table-compact");
+    table.setPrefHeight(168);
     table.setItems(
         java.util.List.of(
             new MetricRow("Revenue", "$48,210", "+12.4%", "up"),
@@ -573,13 +871,23 @@ public class DashboardApp extends Application {
   // ---------------------------------------------------------------------------------------------
 
   private TwCard buildEffectsCard() {
-    Label blurred = new Label("backdropBlur / grayscale");
-    TwStyle.apply(blurred, "p-3", "rounded-lg", "bg-purple-500", "text-white", "font-bold");
+    // Effects are applied to solid samples so the label stays readable next to them.
+    Region blurred = new Region();
+    TwStyle.apply(blurred, "rounded-lg", "bg-purple-500");
+    blurred.setMinSize(72, 40);
+    blurred.setPrefSize(72, 40);
+    blurred.setMaxSize(72, 40);
     TwEffect.backdropBlur(blurred, 8);
 
-    Label gray = new Label("grayscale");
-    TwStyle.apply(gray, "p-3", "rounded-lg", "bg-pink-500", "text-white", "font-bold");
+    Region gray = new Region();
+    TwStyle.apply(gray, "rounded-lg", "bg-pink-500");
+    gray.setMinSize(72, 40);
+    gray.setPrefSize(72, 40);
+    gray.setMaxSize(72, 40);
     TwEffect.grayscale(gray);
+
+    VBox blurSample = new VBox(6, blurred, caption("backdropBlur(8)"));
+    VBox graySample = new VBox(6, gray, caption("grayscale()"));
 
     TwButton pulseBtn = TwButton.primary("Pulse me");
     pulseBtn.setOnAction(e -> TwAnimation.pulse(pulseBtn).cycleCount(3).play());
@@ -590,8 +898,8 @@ public class DashboardApp extends Application {
     TwButton slideBtn = TwButton.outline("Slide up");
     slideBtn.setOnAction(e -> TwAnimation.slideUp(slideBtn).play());
 
-    TwFlexPane row = TwFlexPane.row().wrap(true).gap(8);
-    row.getChildren().addAll(blurred, gray);
+    TwFlexPane row = TwFlexPane.row().wrap(true).gap(16);
+    row.getChildren().addAll(blurSample, graySample);
     TwFlexPane btns = TwFlexPane.row().wrap(true).gap(8);
     btns.getChildren().addAll(pulseBtn, scaleBtn, slideBtn);
 
@@ -607,8 +915,7 @@ public class DashboardApp extends Application {
     metricsLabel = new Label(collectMetricsText());
     TwStyle.apply(metricsLabel, "font-mono", "text-sm", "text-gray-700", "dark:text-gray-300");
 
-    TwButton batchBtn =
-        TwButton.outline("Apply 50 styles in one batch (TwBatch)");
+    TwButton batchBtn = TwButton.outline("Apply 50 styles (TwBatch)");
     batchBtn.setOnAction(
         e -> {
           // Batched style application: coalesces invalidations for better performance.
@@ -644,7 +951,7 @@ public class DashboardApp extends Application {
   private String collectMetricsText() {
     TailwindFXMetrics m = TailwindFXMetrics.instance();
     return String.format(
-        "compilations=%d | cache hits=%d | misses=%d | apply calls=%d | avg compile=%dns | uptime=%dms",
+        "compilations=%d · cache hits=%d · misses=%d%napply calls=%d · avg compile=%dns · uptime=%dms",
         m.compilations(), m.cacheHits(), m.cacheMisses(), m.applyCalls(), m.avgCompileNs(),
         m.uptimeMs());
   }
@@ -653,21 +960,9 @@ public class DashboardApp extends Application {
   // Helpers
   // ---------------------------------------------------------------------------------------------
 
-  /** Wraps content into a titled card with common surface styling. */
+  /** Wraps gallery content into the shared card shell. */
   private TwCard wrapCard(String title, javafx.scene.Node body) {
-    TwCard card = TwCard.withTitle(title);
-    card.setBody(body);
-    // hover:shadow-lg (a variant token) is JIT compiled inline and needs no stylesheet entry.
-    TwStyle.apply(
-        card,
-        "bg-white",
-        "dark:bg-gray-800",
-        "rounded-xl",
-        "shadow-md",
-        "p-4",
-        "gap-2",
-        "hover:shadow-lg");
-    return card;
+    return card(title, null, body);
   }
 
   public static void main(String[] args) {
