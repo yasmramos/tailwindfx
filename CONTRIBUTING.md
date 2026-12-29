@@ -68,16 +68,17 @@ mvn test
 
 ### Running Examples
 
-```bash
-# Build the project first
-mvn clean install
+The root build includes the example modules only with the `examples` profile
+(`mvn -P examples compile`). To run just the dashboard after installing the
+project as shown above, start at the repository root:
 
-# Run example applications from the examples module
-cd tailwindfx-examples
-mvn javafx:run -Djavafx.mainClass=tailwindfx.examples.DashboardApp
+```bash
+cd examples/tailwindfx-examples
+mvn compile exec:java
 ```
 
-For more examples, check the `tailwindfx-examples/src/main/java/tailwindfx/examples/` directory.
+The module's `Launcher` starts `DashboardApp`. See the
+[example sources](examples/tailwindfx-examples/src/main/java/tailwindfx/examples/).
 
 ## Coding Guidelines
 
