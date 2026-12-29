@@ -126,12 +126,31 @@
     -fx-background-color: #9333ea;
 }
 
+.btn-indigo {
+    -fx-background-color: #6366f1;
+}
+
+.btn-indigo:hover {
+    -fx-background-color: #4f46e5;
+}
+
 .btn-gray {
     -fx-background-color: #6b7280;
 }
 
 .btn-gray:hover {
     -fx-background-color: #4b5563;
+}
+
+/* Ghost and outline keep a transparent background even when a color class is present. */
+.btn-ghost,
+.btn-outline {
+    -fx-background-color: transparent;
+}
+
+.btn-ghost:hover,
+.btn-outline:hover {
+    -fx-background-color: -tw-surface-subtle;
 }
 
 /* Disabled button */
@@ -881,6 +900,13 @@
 .data-table .table-row-cell {
     -fx-border-color: -tw-border;
     -fx-border-width: 0 0 1 0;
+}
+
+/*
+ * Padding goes on the cells, not on the row: a TableRow keeps its height from -fx-cell-size,
+ * so padding there shrinks the content box to zero and clips every cell's text.
+ */
+.data-table .table-cell {
     -fx-padding: 12px;
 }
 
@@ -898,7 +924,7 @@
     -fx-background-color: -tw-surface-subtle;
 }
 
-.data-table.table-compact .table-row-cell {
+.data-table.table-compact .table-cell {
     -fx-padding: 4px 12px;
 }
 
