@@ -34,6 +34,29 @@ Unsure where to begin contributing? You can start by looking at issues labeled:
 * `good first issue` - These contain only a few lines of code and are ideal for first-time contributors
 * `help wanted` - These need extra attention and help from contributors
 
+### Claiming an Issue
+
+Issues are reserved, not raced. An issue is taken only when it carries the
+`in progress` label (and, when GitHub allows it, an assignee); until then
+somebody else may be working on it without saying so.
+
+1. Comment on the issue with "I'd like to work on this" and, when the fix is not
+   obvious, a one-line plan.
+2. Wait for a maintainer to reply. When the claim is accepted the issue gets the
+   `in progress` label and an assignee.
+3. Do not open a PR before the claim is accepted: if two contributors solve the
+   same issue, one of the two PRs has to be thrown away.
+4. If an issue already has the `in progress` label, pick another one from the
+   `good first issue` list or from
+   [ISSUES_FOR_CONTRIBUTORS](.github/ISSUES_FOR_CONTRIBUTORS.md).
+5. If you cannot continue, say so in the issue so the label can be removed and
+   somebody else can take it.
+6. Link the PR to the claimed issue with `Closes #<number>` and keep it limited
+   to what the issue asks.
+
+Typo fixes and one-line documentation corrections do not need a claim: open the
+PR directly.
+
 ### Pull Requests
 
 1. Fork the repository
