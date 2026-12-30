@@ -300,7 +300,9 @@ public class DashboardApp extends Application {
         .addAll(revenue, buildTrafficCard(), transactions, buildNotificationsCard());
 
     // Component gallery, kept below the first screen so the dashboard reads as a real app.
-    galleryGrid = TwGridPane.create().cols(3).gap(16).build();
+    // Masonry instead of auto-flow: a fixed grid stretches every card in a row to the tallest
+    // one, so the short cards (Badges, Effects) render as half-empty boxes.
+    galleryGrid = TwGridPane.create().masonry(2).gap(16).build();
     galleryGrid.getChildren().addAll(buildButtonsCard(), buildBadgesCard(), buildAvatarsCard());
     galleryGrid.getChildren().addAll(buildFormCard(), buildAccordionCard(), buildEffectsCard());
     galleryGrid.getChildren().addAll(buildDataCard(), buildUtilitiesCard(), buildMetricsCard());
@@ -865,7 +867,7 @@ public class DashboardApp extends Application {
     Label hover = new Label("hover:bg-red-500 focus:bg-green-500 p-2 rounded");
     TwStyle.apply(hover, "p-2", "rounded", "bg-gray-200", "hover:bg-red-500");
 
-    Label jit = new Label("w-[180px] bg-[#7c3aed] text-white p-2 rounded");
+    Label jit = new Label("w-[180px] bg-[#7c3aed]");
     TwStyle.apply(jit, "w-[180px]", "bg-[#7c3aed]", "text-white", "p-2", "rounded");
 
     Label margin = new Label("m-4 p-2 bg-yellow-200 rounded");
