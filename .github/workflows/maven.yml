@@ -40,6 +40,13 @@ jobs:
     - name: Build with Maven
       run: mvn -B package -DskipTests --file pom.xml
 
+    # Guards the markdown against API drift: every `Class.method(...)` must
+    # resolve against the classes just compiled, project class names must exist
+    # and relative links must point at real files. Known drift is listed in
+    # tools/doc-audit-baseline.txt; see CONTRIBUTING.md ("Documentation").
+    - name: Check documentation against the compiled API
+      run: python3 tools/check-docs.py
+
     # Tests use the Monocle Headless platform configured in systemPropertyVariables
     # of the module poms (glass.platform=Monocle, monocle.platform=Headless), which
     # needs no native display at all. xvfb-run is kept as a safety net for any code

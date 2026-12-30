@@ -20,8 +20,8 @@ assignees: ''
 - `path/to/file.css`
 
 ## Resources
-- [Contributing Guide](../CONTRIBUTING.md)
-- [Code of Conduct](../CODE_OF_CONDUCT.md)
+- [Contributing Guide](../../CONTRIBUTING.md)
+- [Code of Conduct](../../CODE_OF_CONDUCT.md)
 - [TailwindCSS Docs](https://tailwindcss.com/docs)
 
 ## Need help?

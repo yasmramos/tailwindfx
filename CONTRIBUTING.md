@@ -161,6 +161,29 @@ mvn test jacoco:report
 * Update CHANGELOG.md with new features
 * Include code examples in documentation
 
+### Checking the documentation
+
+CI verifies that the markdown does not drift from the code. Run the same check
+locally after touching a doc or a public signature:
+
+```bash
+mvn -B package -DskipTests      # the check reads the compiled classes
+python3 tools/check-docs.py
+```
+
+It reports three things, each with `file:line`:
+
+* a documented `Class.method(...)` that does not resolve, or that is called with
+  the wrong number of arguments (varargs accept `n..N`);
+* a project class name in inline code (`Tw*`, `Tailwind*`, `BP`, `Styles`) that
+  no source file declares - nested types included;
+* a relative markdown link that points at a missing file.
+
+Known offences live in `tools/doc-audit-baseline.txt` so the check can pass
+before they are fixed. Delete an entry once its issue is closed; if the output
+prints `STALE`, the entry is already fixed. `--update-baseline` rewrites the
+file, and `--verbose` also lists the known findings.
+
 ## Release Process
 
 Releases follow semantic versioning (MAJOR.MINOR.PATCH):

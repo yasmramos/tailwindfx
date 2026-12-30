@@ -103,8 +103,8 @@ All good first issues have been resolved! Check back soon for new opportunities,
 
 ## 🆘 Need Help?
 
-- Check our [Contributing Guide](CONTRIBUTING.md)
-- Read the [Code of Conduct](CODE_OF_CONDUCT.md)
+- Check our [Contributing Guide](../CONTRIBUTING.md)
+- Read the [Code of Conduct](../CODE_OF_CONDUCT.md)
 - Ask questions in the issue comments
 - Join our community discussions
 
