@@ -1,6 +1,6 @@
 # TailwindFX Examples
 
-This directory contains example applications demonstrating TailwindFX capabilities.
+This directory holds the example sources for the `tailwindfx-examples` module under the `tailwindfx.examples` package (separate from the library's `io.github.yasmramos.tailwindfx` packages).
 
 ## Examples
 
@@ -159,6 +159,6 @@ Coming soon:
 
 ## Support
 
-- Documentation: [MODULES.md](../tailwindfx/MODULES.md)
-- Main README: [../../README.md](../../README.md)
+- Entry Points & Modules: [EntryPoints.md](../../../../../../../docs/EntryPoints.md)
+- Main README: [README.md](../../../../../../../README.md)
 - Issues: https://github.com/yasmramos/tailwindfx/issues
