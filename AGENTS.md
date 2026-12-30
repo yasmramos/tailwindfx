@@ -18,7 +18,7 @@
   - When a PR is opened, strip any attribution footer that the tooling may have
     appended, so the published description contains only the change summary.
 - Remote: `origin` -> `https://github.com/yasmramos/tailwindfx` (authenticated with a GitHub personal access token).
-- Working branch: **`develop`** (tracks `origin/develop`). Feature work should branch off `develop` and be merged back into it.
+- Working branch: **`main`** (tracks `origin/main`). The long-lived `develop` branch was merged into `main` in #257 and deleted, so feature work branches off `main` and is merged back into it.
 
 ## Commit Convention
 
