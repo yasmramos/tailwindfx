@@ -307,6 +307,8 @@ public final class JitCompiler {
     }
 
     StringBuilder inlineStyle = new StringBuilder();
+    String[] paddingInsets = {"0px", "0px", "0px", "0px"};
+    boolean hasPadding = false;
     List<String> cssClasses = new ArrayList<>();
     boolean hasDarkMode = false;
     boolean hasImportant = false;
@@ -368,7 +370,11 @@ public final class JitCompiler {
             result.hasInlineStyle() ? null : processSpecializedToken(specializedToken);
 
         if (result.hasInlineStyle()) {
+          if (mergePadding(cleanToken, result.inlineStyle(), paddingInsets)) {
+          hasPadding = true;
+        } else {
           inlineStyle.append(result.inlineStyle()).append(" ");
+        }
           if (result.hasCssClass()) {
             cssClasses.add(result.cssClass());
           }
@@ -392,7 +398,43 @@ public final class JitCompiler {
       }
     }
 
+    if (hasPadding) {
+      inlineStyle.append("-fx-padding: " + String.join(" ", paddingInsets) + "; ");
+    }
     return new BatchResult(inlineStyle.toString().trim(), cssClasses, hasDarkMode, hasImportant);
+  }
+
+  private static boolean mergePadding(String token, String style, String[] paddingInsets) {
+    if (token.contains(":") || !style.startsWith("-fx-padding:")) {
+      return false;
+    }
+    String prefix = token.split("-", 2)[0];
+    int[] sides =
+        switch (prefix) {
+          case "p" -> new int[] {0, 1, 2, 3};
+          case "px" -> new int[] {1, 3};
+          case "py" -> new int[] {0, 2};
+          case "pt" -> new int[] {0};
+          case "pr" -> new int[] {1};
+          case "pb" -> new int[] {2};
+          case "pl" -> new int[] {3};
+          default -> null;
+        };
+    if (sides == null) {
+      return false;
+    }
+    String values = style.substring("-fx-padding:".length()).trim();
+    if (values.endsWith(";")) {
+      values = values.substring(0, values.length() - 1).trim();
+    }
+    String[] parts = values.split("\\s+");
+    if (parts.length != 1 && parts.length != 4) {
+      return false;
+    }
+    for (int side : sides) {
+      paddingInsets[side] = parts.length == 1 ? parts[0] : parts[side];
+    }
+    return true;
   }
 
   /**
