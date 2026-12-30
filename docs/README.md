@@ -121,13 +121,13 @@ TwAnimation.onHoverScale(button, 1.05);
 ```java
 // Flexbox layout
 TwFlexPane flex = TwLayout.flexRow();
-flex.applyClass("gap-4");
+flex.gap(16);
 flex.getChildren().addAll(node1, node2);
 
 // Grid layout
 TwGridPane grid = TwLayout.grid()
     .cols(3)
-    .gap("4")
+    .gap(16)
     .build();
 
 // Apply layout tokens
