@@ -1,6 +1,6 @@
 # TailwindFX Examples
 
-This directory contains example applications demonstrating TailwindFX capabilities.
+The `tailwindfx-examples` module contains example applications demonstrating TailwindFX capabilities. Its Java examples are in `src/main/java/tailwindfx/examples/`.
 
 ## Examples
 
@@ -159,6 +159,6 @@ Coming soon:
 
 ## Support
 
-- Documentation: [MODULES.md](../tailwindfx/MODULES.md)
-- Main README: [../../README.md](../../README.md)
+- Documentation: [Entry Points](../../../../../../../docs/EntryPoints.md)
+- Main README: [README.md](../../../../../../../README.md)
 - Issues: https://github.com/yasmramos/tailwindfx/issues
