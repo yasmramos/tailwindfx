@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -35,6 +36,44 @@ public class TailwindCssMojoTest {
     // Verify that the CSS file was created
     File cssFile = new File(outputDir, "tailwindfx-generated.css");
     assertTrue(cssFile.exists(), "CSS file should exist");
+  }
+
+  @Test
+  public void testMojoWithSafelist() throws Exception {
+    String css = generateFromEmptySource(false, List.of("p-4", "bg-red-500"));
+
+    assertTrue(css.contains(".p-4 {"), "Should include safelisted padding");
+    assertTrue(css.contains(".bg-red-500 {"), "Should include the safelisted background");
+  }
+
+  @Test
+  public void testMojoWithGenerateAll() throws Exception {
+    String scanned = generateFromEmptySource(false, List.of());
+    String full = generateFromEmptySource(true, List.of());
+
+    assertFalse(scanned.contains(".p-4 {"));
+    assertTrue(full.contains(".p-4 {"), "The catalog should include unused utilities");
+    assertTrue(full.length() > scanned.length());
+  }
+
+  private String generateFromEmptySource(boolean generateAll, List<String> safelist) throws Exception {
+    Path source = Files.createDirectories(tempDir.resolve("src"));
+    Files.writeString(source.resolve("Empty.java"), "class Empty {}");
+    Path output = tempDir.resolve(generateAll ? "all" : "scan");
+    TailwindCssMojo mojo = new TailwindCssMojo();
+    setField(mojo, "sourceDirectory", source.toFile());
+    setField(mojo, "outputDirectory", output.toFile());
+    setField(mojo, "generateAll", generateAll);
+    setField(mojo, "safelist", safelist);
+
+    mojo.execute();
+    return Files.readString(output.resolve("tailwindfx-generated.css"));
+  }
+
+  private static void setField(TailwindCssMojo mojo, String name, Object value) throws Exception {
+    java.lang.reflect.Field field = TailwindCssMojo.class.getDeclaredField(name);
+    field.setAccessible(true);
+    field.set(mojo, value);
   }
 
   @Test
