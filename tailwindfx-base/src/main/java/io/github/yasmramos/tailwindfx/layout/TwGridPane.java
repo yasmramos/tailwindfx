@@ -801,8 +801,38 @@ public final class TwGridPane extends Pane {
     if (children.isEmpty()) {
       return 0;
     }
+    if (masonryMode) {
+      return masonryColumnHeight(children, width) + padding.getTop() + padding.getBottom();
+    }
     int rowCount = rows > 0 ? rows : (int) Math.ceil((double) children.size() / cols);
     double cellH = computeMaxCellHeight(children);
     return rowCount * cellH + gapY * (rowCount - 1) + padding.getTop() + padding.getBottom();
+  }
+
+  /**
+   * Height of the tallest column produced by the shortest-column placement used in {@link
+   * #layoutMasonry}. Mirrors that loop so the preferred height matches what is actually laid out.
+   */
+  private double masonryColumnHeight(List<Node> children, double width) {
+    int colsCount = Math.max(1, cols);
+    double innerW = width - padding.getLeft() - padding.getRight();
+    double cellW = innerW > 0 ? (innerW - gapX * (colsCount - 1)) / colsCount : -1;
+    double[] heights = new double[colsCount];
+
+    for (Node child : children) {
+      int shortestCol = 0;
+      for (int c = 1; c < colsCount; c++) {
+        if (heights[c] < heights[shortestCol]) {
+          shortestCol = c;
+        }
+      }
+      heights[shortestCol] += child.prefHeight(cellW) + gapY;
+    }
+
+    double tallest = 0;
+    for (double columnHeight : heights) {
+      tallest = Math.max(tallest, columnHeight);
+    }
+    return tallest > 0 ? tallest - gapY : 0;
   }
 }

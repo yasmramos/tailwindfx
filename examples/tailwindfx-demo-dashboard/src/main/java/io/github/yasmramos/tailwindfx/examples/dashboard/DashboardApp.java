@@ -83,7 +83,7 @@ public class DashboardApp extends Application {
     TailwindFXMetrics.instance().setEnabled(true);
 
     BorderPane root = new BorderPane();
-    TwStyle.apply(root, "bg-gray-100", "dark:bg-gray-800");
+    TwStyle.apply(root, "bg-gray-100", "dark:bg-gray-900");
 
     Scene scene = new Scene(root, 1280, 800);
 
@@ -94,7 +94,7 @@ public class DashboardApp extends Application {
 
     // The sidebar runs the full height of the window; the header spans only the content column.
     BorderPane shell = new BorderPane();
-    TwStyle.apply(shell, "bg-gray-100", "dark:bg-gray-800");
+    TwStyle.apply(shell, "bg-gray-100", "dark:bg-gray-900");
     shell.setTop(buildHeader(scene));
     shell.setCenter(buildMainArea(stage, scene));
 
@@ -142,12 +142,12 @@ public class DashboardApp extends Application {
     VBox nav = new VBox(4);
     for (int i = 0; i < items.length; i++) {
       Label item = new Label(items[i][0] + "   " + items[i][1]);
+      // A single p-* keeps both axes: axis utilities reset the sides they do not name (#266).
       if (i == 0) {
         // Active item: indigo accent; hover lightens the accent instead of replacing it.
         TwStyle.apply(
             item,
             "p-2",
-            "px-3",
             "rounded-md",
             "text-sm",
             "bg-indigo-600",
@@ -158,7 +158,6 @@ public class DashboardApp extends Application {
         TwStyle.apply(
             item,
             "p-2",
-            "px-3",
             "rounded-md",
             "text-sm",
             "text-gray-300",
@@ -173,7 +172,7 @@ public class DashboardApp extends Application {
     TwStyle.apply(divider, "h-[1px]", "bg-gray-800");
 
     // User profile pinned to the bottom of the sidebar.
-    TwAvatar profileAvatar = TwAvatar.create("yr", "indigo", "sm");
+    TwAvatar profileAvatar = indigoAvatar("yr", "sm");
     Label name = new Label("Yasmany Ramos");
     TwStyle.apply(name, "text-sm", "font-semibold", "text-white");
     Label role = new Label("Administrator");
@@ -189,7 +188,7 @@ public class DashboardApp extends Application {
 
     VBox sidebar = new VBox(8, brandRow, menuLabel, nav, flex, bottom);
     // Arbitrary value w-[240px] demonstrates JIT bracket syntax alongside standard tokens.
-    TwStyle.apply(sidebar, "w-[240px]", "bg-gray-900", "text-white", "p-4");
+    TwStyle.apply(sidebar, "w-[240px]", "bg-gray-900", "dark:bg-gray-950", "text-white", "p-4");
     return sidebar;
   }
 
@@ -246,7 +245,7 @@ public class DashboardApp extends Application {
     refresh.setOnAction(e -> refreshMetricsCard());
 
     TwAvatar.TwAvatarWithStatus me =
-        TwAvatar.withStatus(TwAvatar.create("yr", "indigo", "sm"), true);
+        TwAvatar.withStatus(indigoAvatar("yr", "sm"), true);
 
     HBox actions = new HBox(8, search, darkToggle, refresh, me);
     TwStyle.apply(actions, "items-center");
@@ -263,8 +262,7 @@ public class DashboardApp extends Application {
         "border-gray-200",
         "shadow-sm",
         "items-center",
-        "p-3",
-        "px-4");
+        "p-4");
     return header;
   }
 
@@ -302,7 +300,9 @@ public class DashboardApp extends Application {
         .addAll(revenue, buildTrafficCard(), transactions, buildNotificationsCard());
 
     // Component gallery, kept below the first screen so the dashboard reads as a real app.
-    galleryGrid = TwGridPane.create().cols(3).gap(16).build();
+    // Masonry instead of auto-flow: a fixed grid stretches every card in a row to the tallest
+    // one, so the short cards (Badges, Effects) render as half-empty boxes.
+    galleryGrid = TwGridPane.create().masonry(2).gap(16).build();
     galleryGrid.getChildren().addAll(buildButtonsCard(), buildBadgesCard(), buildAvatarsCard());
     galleryGrid.getChildren().addAll(buildFormCard(), buildAccordionCard(), buildEffectsCard());
     galleryGrid.getChildren().addAll(buildDataCard(), buildUtilitiesCard(), buildMetricsCard());
@@ -413,6 +413,7 @@ public class DashboardApp extends Application {
           "h-[" + height + "px]",
           "rounded-t",
           current ? "bg-indigo-600" : "bg-indigo-200",
+          current ? "dark:bg-indigo-500" : "dark:bg-indigo-800",
           "hover:bg-indigo-400");
       bar.setMinHeight(height);
       bar.setPrefHeight(height);
@@ -553,6 +554,16 @@ public class DashboardApp extends Application {
     Label label = new Label(text);
     TwStyle.apply(label, "text-xs", "text-gray-500", "dark:text-gray-400");
     return label;
+  }
+
+  /**
+   * Indigo avatar. {@code TwAvatar} only ships colour classes for six families (#264), so the
+   * palette colour is applied as a utility until the component covers the whole palette.
+   */
+  private TwAvatar indigoAvatar(String initials, String size) {
+    TwAvatar avatar = TwAvatar.create(initials, "indigo", size);
+    TwStyle.apply(avatar, "bg-indigo-500");
+    return avatar;
   }
 
   /** Notifications column built from TwAlert variants. */
@@ -856,7 +867,7 @@ public class DashboardApp extends Application {
     Label hover = new Label("hover:bg-red-500 focus:bg-green-500 p-2 rounded");
     TwStyle.apply(hover, "p-2", "rounded", "bg-gray-200", "hover:bg-red-500");
 
-    Label jit = new Label("w-[180px] bg-[#7c3aed] text-white p-2 rounded");
+    Label jit = new Label("w-[180px] bg-[#7c3aed]");
     TwStyle.apply(jit, "w-[180px]", "bg-[#7c3aed]", "text-white", "p-2", "rounded");
 
     Label margin = new Label("m-4 p-2 bg-yellow-200 rounded");
