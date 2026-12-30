@@ -13,6 +13,49 @@ import org.junit.jupiter.params.provider.ValueSource;
 class JitCompilerTest {
 
   @Nested
+  @DisplayName("Padding Merge")
+  class PaddingMergeTests {
+
+    @Test
+    @DisplayName("Should merge p-3 and px-4 keeping the vertical inset")
+    void testPaddingWithHorizontalAxisOverride() {
+      assertEquals(
+          "-fx-padding: 12px 16px 12px 16px;",
+          JitCompiler.compileBatch("p-3", "px-4").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should merge px-4 and py-2")
+    void testHorizontalAndVerticalAxisPadding() {
+      assertEquals(
+          "-fx-padding: 8px 16px 8px 16px;",
+          JitCompiler.compileBatch("px-4", "py-2").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should merge p-4 and pt-0 keeping the other sides")
+    void testPaddingWithTopOverride() {
+      assertEquals(
+          "-fx-padding: 0px 16px 16px 16px;",
+          JitCompiler.compileBatch("p-4", "pt-0").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should expand a lone p-3 to all sides")
+    void testLonePadding() {
+      assertEquals(
+          "-fx-padding: 12px 12px 12px 12px;", JitCompiler.compileBatch("p-3").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should expand a lone px-4 with zero vertical inset")
+    void testLoneHorizontalAxisPadding() {
+      assertEquals(
+          "-fx-padding: 0px 16px 0px 16px;", JitCompiler.compileBatch("px-4").inlineStyle());
+    }
+  }
+
+  @Nested
   @DisplayName("Gradient Support")
   class GradientSupportTests {
 
