@@ -161,6 +161,20 @@ class TwGridPaneLayoutTest extends ApplicationTest {
   }
 
   @Test
+  @DisplayName("Masonry preferred height follows the tallest column, not rows x tallest card")
+  void masonryPrefHeight() {
+    TwGridPane grid = TwGridPane.create().masonry(2).gap(10).build();
+    Region medium = region(40, 100);
+    Region tall = region(40, 200);
+    Region shortRegion = region(40, 100);
+    grid.getChildren().addAll(medium, tall, shortRegion);
+
+    // col0: medium (110) then shortRegion (220); col1: tall (210) -> tallest column is 220,
+    // minus the trailing gap = 210. The auto-flow formula would have returned 2 * 200 + 10.
+    assertEquals(210.0, grid.prefHeight(400), 0.5);
+  }
+
+  @Test
   @DisplayName("Template areas place children by name and support spans")
   void areaLayout() {
     TwGridPane grid =
