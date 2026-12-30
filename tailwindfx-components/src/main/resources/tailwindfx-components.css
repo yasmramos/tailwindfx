@@ -167,7 +167,7 @@
 /* Icon button */
 .btn-icon {
     -fx-padding: 8px;
-    -fx-background-radius: 50%;
+    -fx-background-radius: 9999px;
 }
 
 .btn-circle {
@@ -175,7 +175,7 @@
     -fx-min-height: 40px;
     -fx-max-width: 40px;
     -fx-max-height: 40px;
-    -fx-background-radius: 50%;
+    -fx-background-radius: 9999px;
     -fx-padding: 0;
 }
 
@@ -366,7 +366,7 @@
 
 /* Dot badge variant */
 .dot {
-    -fx-background-radius: 50%;
+    -fx-background-radius: 4px;
     -fx-min-width: 8px;
     -fx-min-height: 8px;
     -fx-max-width: 8px;
@@ -532,7 +532,7 @@
 
 /* Online / offline status dot anchored to the bottom-right of an avatar. */
 .avatar-status-dot {
-    -fx-background-radius: 50%;
+    -fx-background-radius: 6px;
     -fx-min-width: 12px;
     -fx-min-height: 12px;
     -fx-max-width: 12px;
