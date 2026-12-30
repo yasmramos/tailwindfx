@@ -2,6 +2,11 @@ package io.github.yasmramos.tailwindfx;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -24,6 +29,22 @@ class CssUtilitiesTest {
 
       var darkResource = TwStyle.class.getResource("/tailwindfx/tailwindfx-dark.css");
       assertNull(darkResource, "tailwindfx-dark.css should NOT exist (handled by ThemeManager)");
+    }
+
+    @Test
+    @DisplayName("Component stylesheet must not use percentage values for JavaFX radii")
+    void testNoPercentageRadiusInComponentsStylesheet() throws IOException {
+      Path fromRoot = Path.of("tailwindfx-components/src/main/resources/tailwindfx-components.css");
+      Path fromModule = Path.of("../tailwindfx-components/src/main/resources/tailwindfx-components.css");
+      Path cssPath = Files.exists(fromRoot) ? fromRoot : fromModule;
+      assertTrue(Files.exists(cssPath), "Expected tailwindfx-components.css to exist");
+
+      String css = Files.readString(cssPath);
+      Pattern radiusDecl = Pattern.compile("-fx-(?:background|border)-radius\\s*:[^;]*%[^;]*;");
+      Matcher matcher = radiusDecl.matcher(css);
+      assertFalse(
+          matcher.find(),
+          () -> "Invalid percentage radius declaration in JavaFX CSS: " + matcher.group());
     }
   }
 
