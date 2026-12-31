@@ -154,10 +154,10 @@ jobs:
           IFS='.' read -r MAJOR MINOR PATCH <<< "$RELEASED"
           NEXT="$MAJOR.$MINOR.$((PATCH + 1))"
           echo "Bumping revision to $NEXT"
-          git fetch origin develop
-          git checkout develop
+          git fetch origin main
+          git checkout -B main origin/main
           # Update the <revision> property in the root pom.xml
           mvn -q versions:set-property -Dproperty=revision -DnewVersion="$NEXT" -DgenerateBackupPoms=false
           git add pom.xml
           git commit -m "chore: bump revision to $NEXT [skip ci]"
-          git push origin develop
+          git push origin main

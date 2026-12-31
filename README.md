@@ -186,12 +186,11 @@ TwAnimation.onHoverScale(btn, 1.05);
 <dependency>
     <groupId>io.github.yasmramos</groupId>
     <artifactId>tailwindfx-base</artifactId>
-    <version>0.1.1</version>
-    <note>This is an early preview release. The artifact is published to OSSRH/Sonatype snapshot repository.</note>
+    <version>0.1.3</version>
 </dependency>
 ```
 
-**Note:** This is an **early preview** version (`0.1.1`). To use snapshot versions, add the following repository to your `pom.xml`:
+**Note:** This is an **early preview** version (`0.1.3`). To use snapshot versions, add the following repository to your `pom.xml`:
 
 ```xml
 <repositories>
@@ -422,7 +421,7 @@ We welcome contributions from the community! Here's how you can help:
 
 1. **Check existing issues** - Look for [Good First Issues](https://github.com/yasmramos/tailwindfx/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) to get started
 2. **Read our guides** - See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-3. **Fork and submit PRs** - Create a branch from `develop`, make your changes, and submit a pull request
+3. **Fork and submit PRs** - Create a branch from `main`, make your changes, and submit a pull request
 4. **Report bugs** - Use our [bug report template](https://github.com/yasmramos/tailwindfx/issues/new?template=bug_report.md)
 5. **Suggest features** - Use our [feature request template](https://github.com/yasmramos/tailwindfx/issues/new?template=feature_request.md)
 
