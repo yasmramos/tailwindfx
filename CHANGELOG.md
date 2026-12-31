@@ -7,10 +7,89 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-31
+
 ### Added
 
 - `StyleApplyBenchmark` compares warm-cache `TwStyle.apply` throughput and allocation
   with prebuilt inline CSS for 1, 10, 50 and 100 utilities.
+- `tools/check-docs.py` resolves every `Class.method(...)` in the markdown against the compiled
+  classes with `javap`, so the documentation can no longer teach an API that does not exist. The
+  check runs in CI right after `mvn package` and the baseline of known drift is now empty.
+
+### Changed
+
+- The spacing scale, `max-w-*` and `rounded-*` match Tailwind's values instead of the earlier
+  approximations.
+- The remaining Spanish comments and documents were translated to English, per the language policy.
+
+### Fixed
+
+#### Core utilities
+- `compileBatch` merges axis padding (`p-3 px-4`) instead of letting the last token overwrite
+  `-fx-padding`; multi-utility gradient strings are split there too.
+- `aspect-*` utilities drive the JavaFX aspect-ratio binding instead of being dropped.
+- Ring utilities go through `RingProcessor` again, so `ring-*` produces a border at all.
+- Bare and side border utilities (`border`, `border-t`, ...) compile.
+- `group-hover:*` and class-only utilities are applied at runtime; previously they were reported
+  as known and then silently dropped.
+- Arbitrary variants containing colons (`[&>*]:p-2`) parse.
+- Named-colour lookup and `rgba()` formatting are locale independent (`Locale.ROOT`), so a
+  comma-decimal locale no longer emits invalid CSS.
+- Cleanup listeners no longer collide on their keys and `refreshScope` no longer runs twice.
+
+#### Layout
+- Masonry reports the tallest column as the grid height, spanning items wrap instead of
+  overflowing, column auto-flow and `align-content` no longer overflow, flex rows keep `grow`
+  inside the container when a gap is set, and `TwLayout.apply` guards arbitrary values.
+
+#### Components
+- `.btn-ghost` and `.btn-outline` stay transparent, and the emitted table, search, popup and
+  loading classes finally have rules in `tailwindfx-components.css`.
+- `TwAlert` colours its icon through the `alert-icon` class and `setContent(null)` no longer throws.
+- `TwAccordion` and `TwVirtualFlow` stop duplicating their state classes; the accordion rules that
+  could never match are gone.
+- `TwTextField.setError(true)` no longer stacks duplicate classes, text casing and search are
+  locale independent, and the input placeholder follows the theme.
+- Components no longer reflect on the removed `TailwindFX` facade.
+
+#### Theme, style and responsiveness
+- `ThemeCustomizationPanel` output is locale independent.
+- `Styles` clip helpers detach their bounds listeners, skew transforms merge instead of replacing
+  each other, `fillCurrent` reads the reference node's real text colour, and `StyleToken`
+  recognises custom colour families.
+- `ResponsiveNode.refresh()` re-applies its tokens, `ContainerQuery` stops leaking listeners and a
+  resize burst applies its last width.
+- `TwFXML.disableAutoJit` detaches its listener.
+
+#### Animations
+- Easing works, speed and pause values are validated, `onHoverScale` listeners are registered so
+  `removeHoverEffects` can detach them, and a caller's `onFinished` handler survives registration.
+
+#### Build, CI and tests
+- JaCoCo is attached to the Failsafe integration tests again, so their coverage is measured.
+- The release workflow resolves the version from the POM when no tag is given, keeps the Central
+  staging directory intact (no `clean` before `deploy`), and repairs the report paths, badge
+  update and release assets.
+- JMH parameters are isolated per token kind.
+- Coverage raised across `tailwindfx-base` (core utilities, `TwLayout` token parser, responsive
+  variants) and the generated full-utilities CSS fixture was refreshed.
+
+### Documentation
+- `CONTRIBUTING.md` targets `main` (the `develop` branch is retired) and documents how to claim an
+  issue.
+- The layout examples in the README compile again and the links in the in-source examples README
+  were fixed.
+- The JIT examples, the `ThemeConfig` customization block and the `TwStyle.toggle` snippet were
+  rewritten against the real API, and the install snippet in the README is a valid POM again.
+
+### Examples
+- The demo dashboard has a new first screen, a masonry component gallery and a dark theme pass
+  (`dark:bg-gray-900` page, `gray-950` sidebar, themed chart bars).
+
+## [0.1.2] - 2026-10-13
+
+### Added
 
 #### Theme Tokens
 - **`ThemeTokens`** — Semantic `-tw-*` looked-up colors (`-tw-surface`, `-tw-surface-muted`,
