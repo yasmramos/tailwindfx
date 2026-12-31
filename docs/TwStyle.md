@@ -48,11 +48,15 @@ TwStyle.remove(button, "bg-red-500", "text-bold");
 ### Toggling Styles
 
 ```java
-// Toggle a single class
+// Toggle a single class: adds it if missing, removes it if present
 TwStyle.toggle(node, "active");
 
-// Toggle based on condition
-TwStyle.toggle(node, "disabled", isDisabled);
+// Apply or remove based on a condition: `toggle` only flips, so decide here
+if (isDisabled) {
+  TwStyle.apply(node, "opacity-50", "cursor-not-allowed");
+} else {
+  TwStyle.remove(node, "opacity-50", "cursor-not-allowed");
+}
 ```
 
 ### JIT Compilation

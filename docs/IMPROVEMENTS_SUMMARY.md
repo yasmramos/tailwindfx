@@ -124,33 +124,28 @@
 ## 🔧 Usage Examples
 
 ```java
-// Gradients
-String style = JitCompiler.compileBatch(
-    "bg-gradient-to-r",
-    "from-blue-500",
-    "to-purple-500"
-).inlineStyle();
-// Result: -fx-background-color: linear-gradient(to right, #3b82f6, #a855f7);
+// Gradients: multi-token utilities go through compileBatch
+String gradient =
+    JitCompiler.compileBatch("bg-gradient-to-r", "from-blue-500", "to-purple-500").inlineStyle();
+// -fx-background-color: linear-gradient(to right, #3b82f6, #a855f7);
 
-// Ring utilities
-String style = JitCompiler.compile("ring-2", "ring-blue-500").inlineStyle();
-// Result: -fx-border-width: 2px; -fx-border-color: #3b82f6;
+// Ring: width and colour are separate tokens. The colour token also emits the
+// default width, so put the width last until #289 is fixed.
+String ring = JitCompiler.compileBatch("ring-blue-500", "ring-2").inlineStyle();
+// -fx-border-color: #3b82f6; -fx-border-width: 1px; -fx-border-width: 2px;
+// -fx-border-style: solid;
 
-// Aspect ratio
-String style = JitCompiler.compile("aspect-video").inlineStyle();
-// Result: -fx-pref-width: 16px; -fx-pref-height: 9px; (scaled proportionally)
+// Aspect ratio: JavaFX has no -fx-aspect-ratio, so aspect-* emits no inline CSS;
+// Styles binds the size on the node instead (see TwStyle.apply).
 
-// Container queries
-String style = JitCompiler.compile("@min-lg:text-xl").inlineStyle();
-// Result: /* @container (min-width: 1024px) .text-xl */
+// Container queries: @min-lg:text-xl currently resolves the breakpoint to 0px,
+// see #290.
 
-// Transitions
-String style = JitCompiler.compile("transition-all", "duration-300", "ease-in-out").inlineStyle();
-// Result: -fx-transition: -fx-background-color, -fx-text-fill, ...; -fx-transition-duration: 300ms;
-
-// With modifiers
-String style = JitCompiler.compile("p-4!", "dark:bg-gray-800").inlineStyle();
-// Result: -fx-padding: 16px !important; (with hasImportant=true flag)
+// Modifiers: !important is accepted and reported, but JavaFX cannot express it in
+// inline CSS, so the declaration is emitted without it.
+JitCompiler.BatchResult modified = JitCompiler.compileBatch("p-4!", "dark:bg-gray-800");
+// inline: -fx-padding: 16px; -fx-background-color: #1f2937;
+// hasImportant() = true, hasDarkMode() = true
 ```
 
 ## 🚀 Next Steps

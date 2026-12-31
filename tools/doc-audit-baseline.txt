@@ -2,13 +2,3 @@
 # Format: <path>|<kind>|<detail>. Delete an entry once it is solved.
 # Regenerate with: python3 tools/check-docs.py --update-baseline
 #
-# Tracked by open issues:
-#   #281  TwStyle.toggle / ThemeConfig.builder snippets
-#   #282  JitCompiler.compile called with several tokens
-#   #283  broken links in the in-source examples README
-docs/IMPROVEMENTS_SUMMARY.md|method|JitCompiler.compile is called with 2 argument(s), available: 1
-docs/IMPROVEMENTS_SUMMARY.md|method|JitCompiler.compile is called with 3 argument(s), available: 1
-docs/TAILWIND_V4_COMPATIBILITY.md|method|ThemeConfig.builder does not exist
-docs/TwStyle.md|method|TwStyle.toggle is called with 3 argument(s), available: 2
-examples/tailwindfx-examples/src/main/java/tailwindfx/examples/README.md|link|../../README.md does not exist
-examples/tailwindfx-examples/src/main/java/tailwindfx/examples/README.md|link|../tailwindfx/MODULES.md does not exist
