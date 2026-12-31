@@ -129,11 +129,10 @@ String gradient =
     JitCompiler.compileBatch("bg-gradient-to-r", "from-blue-500", "to-purple-500").inlineStyle();
 // -fx-background-color: linear-gradient(to right, #3b82f6, #a855f7);
 
-// Ring: width and colour are separate tokens. The colour token also emits the
-// default width, so put the width last until #289 is fixed.
-String ring = JitCompiler.compileBatch("ring-blue-500", "ring-2").inlineStyle();
-// -fx-border-color: #3b82f6; -fx-border-width: 1px; -fx-border-width: 2px;
-// -fx-border-style: solid;
+// Ring: width and colour are separate tokens and the batch resolves them into a
+// single ring, so the order does not matter.
+String ring = JitCompiler.compileBatch("ring-2", "ring-blue-500").inlineStyle();
+// -fx-border-color: #3b82f6; -fx-border-width: 2px; -fx-border-style: solid;
 
 // Aspect ratio: JavaFX has no -fx-aspect-ratio, so aspect-* emits no inline CSS;
 // Styles binds the size on the node instead (see TwStyle.apply).

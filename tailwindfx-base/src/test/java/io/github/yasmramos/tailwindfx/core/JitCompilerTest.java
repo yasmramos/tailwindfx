@@ -56,6 +56,66 @@ class JitCompilerTest {
   }
 
   @Nested
+  @DisplayName("Ring Merge")
+  class RingMergeTests {
+
+    @Test
+    @DisplayName("Should keep an explicit ring width when the colour token follows it")
+    void testRingWidthSurvivesColourToken() {
+      assertEquals(
+          "-fx-border-color: #3b82f6; -fx-border-width: 2px; -fx-border-style: solid;",
+          JitCompiler.compileBatch("ring-2", "ring-blue-500").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should keep an explicit ring width when it follows the colour token")
+    void testRingWidthAfterColourToken() {
+      assertEquals(
+          "-fx-border-color: #3b82f6; -fx-border-width: 4px; -fx-border-style: solid;",
+          JitCompiler.compileBatch("ring-blue-500", "ring-4").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should keep the default width for a lone colour token")
+    void testLoneRingColour() {
+      assertEquals(
+          "-fx-border-color: #3b82f6; -fx-border-width: 1px;",
+          JitCompiler.compileBatch("ring-blue-500").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should keep a lone ring width unchanged")
+    void testLoneRingWidth() {
+      assertEquals(
+          "-fx-border-width: 2px; -fx-border-style: solid;",
+          JitCompiler.compileBatch("ring-2").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should let ring-0 win over the default width of a colour token")
+    void testRingZeroWithColour() {
+      assertEquals(
+          "-fx-border-color: #3b82f6; -fx-border-width: 0px;",
+          JitCompiler.compileBatch("ring-0", "ring-blue-500").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should apply the last ring width of the batch")
+    void testLastRingWidthWins() {
+      assertEquals(
+          "-fx-border-width: 8px; -fx-border-style: solid;",
+          JitCompiler.compileBatch("ring-2", "ring-8").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should keep ring-offset tokens out of the border merge")
+    void testRingOffsetIsNotMerged() {
+      assertEquals(
+          "-fx-padding: 2px;", JitCompiler.compileBatch("ring-offset-2").inlineStyle());
+    }
+  }
+
+  @Nested
   @DisplayName("Gradient Support")
   class GradientSupportTests {
 
