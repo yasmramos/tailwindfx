@@ -309,6 +309,7 @@ public final class JitCompiler {
     StringBuilder inlineStyle = new StringBuilder();
     String[] paddingInsets = {"0px", "0px", "0px", "0px"};
     boolean hasPadding = false;
+    RingBorder ring = null;
     List<String> cssClasses = new ArrayList<>();
     boolean hasDarkMode = false;
     boolean hasImportant = false;
@@ -379,8 +380,13 @@ public final class JitCompiler {
             cssClasses.add(result.cssClass());
           }
         } else if (specializedStyle != null) {
-          // Specialized output wins; do not also register the dead fallback class.
-          inlineStyle.append(specializedStyle).append(" ");
+          if (RingProcessor.isRingToken(specializedToken)
+              && specializedStyle.contains("-fx-border-")) {
+            ring = mergeRing(ring, specializedStyle);
+          } else {
+            // Specialized output wins; do not also register the dead fallback class.
+            inlineStyle.append(specializedStyle).append(" ");
+          }
         } else {
           if (result.hasCssClass()) {
             cssClasses.add(result.cssClass());
@@ -401,7 +407,60 @@ public final class JitCompiler {
     if (hasPadding) {
       inlineStyle.append("-fx-padding: " + String.join(" ", paddingInsets) + "; ");
     }
+    if (ring != null) {
+      if (ring.color != null) {
+        inlineStyle.append("-fx-border-color: ").append(ring.color).append("; ");
+      }
+      if (ring.width != null) {
+        inlineStyle.append("-fx-border-width: ").append(ring.width).append("; ");
+      }
+      if (ring.solid) {
+        inlineStyle.append("-fx-border-style: solid; ");
+      }
+    }
     return new BatchResult(inlineStyle.toString().trim(), cssClasses, hasDarkMode, hasImportant);
+  }
+
+  /** Border declarations collected from the ring tokens of a batch. */
+  private static final class RingBorder {
+    private String color;
+    private String width;
+    private boolean solid;
+  }
+
+  /**
+   * Folds the border declarations of a ring token into {@code current}.
+   *
+   * <p>A ring colour token carries the default width with it, so appending tokens in order let that
+   * default overwrite an explicit {@code ring-<n>} compiled earlier. The explicit width now always
+   * wins and the colour's width is only used as the fallback, which makes the result independent of
+   * token order.
+   */
+  private static RingBorder mergeRing(RingBorder current, String style) {
+    RingBorder merged = current != null ? current : new RingBorder();
+    String color = declaration(style, "-fx-border-color:");
+    String width = declaration(style, "-fx-border-width:");
+    if (color != null) {
+      merged.color = color;
+      if (merged.width == null) {
+        merged.width = width;
+      }
+    } else if (width != null) {
+      merged.width = width;
+      merged.solid = style.contains("-fx-border-style: solid");
+    }
+    return merged;
+  }
+
+  /** Returns the value of {@code property} in a {@code prop: value; ...} style, or null. */
+  private static String declaration(String style, String property) {
+    for (String part : style.split(";")) {
+      String candidate = part.trim();
+      if (candidate.startsWith(property)) {
+        return candidate.substring(property.length()).trim();
+      }
+    }
+    return null;
   }
 
   private static boolean mergePadding(String token, String style, String[] paddingInsets) {

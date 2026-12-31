@@ -7,6 +7,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `compileBatch` folds the ring tokens of a batch into a single border. A ring colour token
+  carries the default 1px width, which overwrote an explicit `ring-<n>` compiled earlier, so
+  `ring-2 ring-blue-500` drew a 1px ring; the explicit width now wins in either order (#289).
+
 ## [0.1.3] - 2026-12-31
 
 ### Added
