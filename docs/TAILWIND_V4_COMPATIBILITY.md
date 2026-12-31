@@ -243,8 +243,8 @@ Cache hit:                 ~0.5μs
 
 ### Default Settings
 ```java
-// Cache size (tunable)
-JitCompiler.MAX_CACHE_SIZE = 2000;
+// JIT cache: fixed LRU of 2000 entries, read it with cacheSize()
+int cached = JitCompiler.cacheSize();
 
 // Debug mode
 JitCompiler.setDebug(true); // Log all compilations
@@ -256,10 +256,15 @@ ThemeConfig config = ThemeConfig.defaultConfig();
 
 ### Customization
 ```java
-// Extend color palette
-ThemeConfig config = ThemeConfig.builder()
-    .addColor("brand", "blue", 500, "#0066cc")
-    .setSpacing("xl", "24px")
+// Extend the color palette: addColor takes a name and the 11 shades (50 -> 950)
+ThemeConfig config = new ThemeConfig.Builder()
+    .addColor(
+        "brand",
+        new String[] {
+          "#eff6ff", "#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6",
+          "#2563eb", "#1d4ed8", "#1e40af", "#1e3a8a", "#172554"
+        })
+    .addBreakpoint("xs", 480)
     .build();
 
 JitCompiler compiler = new JitCompiler(config);
