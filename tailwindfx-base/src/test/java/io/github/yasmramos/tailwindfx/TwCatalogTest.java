@@ -328,22 +328,33 @@ class TwCatalogTest extends ApplicationTest {
     assertNotNull(css, "Generated CSS should not be null");
     assertFalse(css.isEmpty(), "Generated CSS should not be empty");
 
-    // Write CSS to file in src/test/resources/generated-css directory
-    Path resourcesDir = Paths.get("src", "test", "resources", "generated-css");
-    if (!Files.exists(resourcesDir)) {
-      Files.createDirectories(resourcesDir);
+    // Write generated CSS under target/ so running tests does not dirty the source tree
+    Path outputDir = Paths.get("target", "generated-css");
+    if (!Files.exists(outputDir)) {
+      Files.createDirectories(outputDir);
     }
 
-    Path cssFile = resourcesDir.resolve("tailwindfx-all-utilities.css");
+    Path cssFile = outputDir.resolve("tailwindfx-all-utilities.css");
     Files.writeString(cssFile, css);
 
     // Verify file was created
     assertTrue(Files.exists(cssFile), "CSS file should be created at " + cssFile.toAbsolutePath());
     assertTrue(Files.size(cssFile) > 0, "CSS file should not be empty");
 
-    // Read back and verify content
+    // Read back and verify content against the committed fixture
     String writtenCss = Files.readString(cssFile);
     assertEquals(css, writtenCss, "Written CSS should match generated CSS");
+
+    Path fixtureFile =
+        Paths.get("src", "test", "resources", "generated-css", "tailwindfx-all-utilities.css");
+    assertTrue(
+        Files.exists(fixtureFile),
+        "Committed CSS fixture should exist at " + fixtureFile.toAbsolutePath());
+    String expectedCss = Files.readString(fixtureFile);
+    assertEquals(
+        expectedCss.replace("\r\n", "\n"),
+        writtenCss.replace("\r\n", "\n"),
+        "Generated catalog CSS should match committed fixture");
 
     // Verify CSS contains expected utilities (without prefix)
     assertTrue(writtenCss.contains(".p-4"), "CSS file should contain .p-4 utility");
