@@ -526,4 +526,25 @@ class JitCompilerTest {
       JitCompiler.setDebug(original); // restore
     }
   }
+
+  @Nested
+  @DisplayName("Container query tokens")
+  class ContainerQueryTests {
+
+    @Test
+    @DisplayName("Should not emit a @container declaration JavaFX would ignore")
+    void testContainerQueryProducesNoInlineCss() {
+      var result = JitCompiler.compileBatch("@min-lg:text-xl");
+      assertEquals("", result.inlineStyle().trim());
+      assertTrue(result.cssClasses().isEmpty(), result.cssClasses().toString());
+    }
+
+    @Test
+    @DisplayName("Should leave the other tokens of the batch untouched")
+    void testContainerQueryDoesNotDisturbOtherTokens() {
+      var result = JitCompiler.compileBatch("p-4", "@min-lg:text-xl");
+      assertTrue(result.inlineStyle().contains("-fx-padding"), result.inlineStyle());
+      assertFalse(result.inlineStyle().contains("@container"), result.inlineStyle());
+    }
+  }
 }

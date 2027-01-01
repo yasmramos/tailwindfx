@@ -405,6 +405,85 @@ class VariantManagerTest {
   }
 
   @Test
+  @DisplayName("Container query applies the utility while the container is wide enough")
+  void containerVariantFollowsContainerWidth() throws Exception {
+    onFx(
+        () -> {
+          Pane container = new Pane();
+          Label label = new Label("x");
+          container.getChildren().add(label);
+          container.resize(500, 200);
+
+          VariantManager.processToken(label, "@min-lg:text-xl", new JitCompiler());
+          assertEquals("", label.getStyle(), "the container is narrower than lg");
+
+          container.resize(1100, 200);
+          assertTrue(label.getStyle().contains("-fx-font-size: 20px"), label.getStyle());
+
+          container.resize(500, 200);
+          assertEquals("", label.getStyle(), "shrinking below lg removes the utility");
+          return null;
+        });
+  }
+
+  @Test
+  @DisplayName("Container query with a max bound applies only below it")
+  void containerVariantMaxBound() throws Exception {
+    onFx(
+        () -> {
+          Pane container = new Pane();
+          Label label = new Label("x");
+          container.getChildren().add(label);
+          container.resize(1100, 200);
+
+          VariantManager.processToken(label, "@max-md:text-xl", new JitCompiler());
+          assertEquals("", label.getStyle(), "1100px is wider than md");
+
+          container.resize(600, 200);
+          assertTrue(label.getStyle().contains("-fx-font-size: 20px"), label.getStyle());
+          return null;
+        });
+  }
+
+  @Test
+  @DisplayName("Container query with an unknown size is ignored instead of matching everything")
+  void containerVariantUnknownSizeIsIgnored() throws Exception {
+    onFx(
+        () -> {
+          Pane container = new Pane();
+          Label label = new Label("x");
+          container.getChildren().add(label);
+          container.resize(1100, 200);
+
+          VariantManager.processToken(label, "@min-nope:text-xl", new JitCompiler());
+          assertEquals("", label.getStyle());
+          return null;
+        });
+  }
+
+  @Test
+  @DisplayName("Container query rebinds when the node moves to another container")
+  void containerVariantRebindsOnReparent() throws Exception {
+    onFx(
+        () -> {
+          Pane narrow = new Pane();
+          Pane wide = new Pane();
+          Label label = new Label("x");
+          narrow.getChildren().add(label);
+          narrow.resize(400, 200);
+          wide.resize(1200, 200);
+
+          VariantManager.processToken(label, "@min-lg:text-xl", new JitCompiler());
+          assertEquals("", label.getStyle());
+
+          narrow.getChildren().remove(label);
+          wide.getChildren().add(label);
+          assertTrue(label.getStyle().contains("-fx-font-size: 20px"), label.getStyle());
+          return null;
+        });
+  }
+
+  @Test
   @DisplayName("Responsive bindings ignore null arguments and blank utilities")
   void responsiveBindingNullAndInvalid() throws Exception {
     onFx(

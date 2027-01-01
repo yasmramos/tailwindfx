@@ -137,8 +137,11 @@ String ring = JitCompiler.compileBatch("ring-2", "ring-blue-500").inlineStyle();
 // Aspect ratio: JavaFX has no -fx-aspect-ratio, so aspect-* emits no inline CSS;
 // Styles binds the size on the node instead (see TwStyle.apply).
 
-// Container queries: @min-lg:text-xl currently resolves the breakpoint to 0px,
-// see #290.
+// Container queries: JavaFX has no @container in CSS, so the variant is bound to
+// the width of the nearest Region ancestor and the utility is applied while the
+// condition holds (removed again when the container shrinks).
+TwStyle.apply(label, "@min-lg:text-xl");   // 20px while the container is >= 1024px wide
+TwStyle.apply(label, "@max-md:p-2");       // 8px padding while the container is <= 768px
 
 // Modifiers: !important is accepted and reported, but JavaFX cannot express it in
 // inline CSS, so the declaration is emitted without it.

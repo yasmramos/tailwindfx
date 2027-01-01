@@ -205,7 +205,8 @@ class ContainerQueryProcessorTest {
     assertTrue(result.isContainerQuery());
     assertEquals(ContainerQueryProcessor.QueryType.BREAKPOINT, result.queryType());
     assertEquals("", result.value());
-    assertEquals("@container (min-width: 0px)", result.cssEquivalent());
+    assertNull(result.cssEquivalent(), "an empty size must not resolve to 0px");
+    assertFalse(result.isResolved());
   }
 
   @Test
@@ -213,6 +214,80 @@ class ContainerQueryProcessorTest {
     var result = ContainerQueryProcessor.processContainerQuery("@[invalidrem]");
     assertTrue(result.isContainerQuery());
     assertEquals(ContainerQueryProcessor.QueryType.BREAKPOINT, result.queryType());
-    assertEquals("@container (min-width: 0px)", result.cssEquivalent());
+    assertNull(result.cssEquivalent(), "an unparsable size must not resolve to 0px");
+    assertFalse(result.isResolved());
+  }
+
+  @Test
+  void testProcessContainerQuery_BreakpointName() {
+    var result = ContainerQueryProcessor.processContainerQuery("@min-lg");
+    assertEquals(ContainerQueryProcessor.QueryType.MIN, result.queryType());
+    assertEquals("lg", result.value());
+    assertEquals(Integer.valueOf(1024), result.minWidth());
+    assertNull(result.maxWidth());
+    assertEquals("@container (min-width: 1024px)", result.cssEquivalent());
+    assertTrue(result.isResolved());
+  }
+
+  @Test
+  void testProcessContainerQuery_MaxBreakpointName() {
+    var result = ContainerQueryProcessor.processContainerQuery("@max-md");
+    assertEquals(ContainerQueryProcessor.QueryType.MAX, result.queryType());
+    assertEquals(Integer.valueOf(768), result.maxWidth());
+    assertNull(result.minWidth());
+    assertEquals("@container (max-width: 768px)", result.cssEquivalent());
+  }
+
+  @Test
+  void testProcessContainerQuery_SplitsUtility() {
+    var result = ContainerQueryProcessor.processContainerQuery("@min-lg:text-xl");
+    assertEquals(ContainerQueryProcessor.QueryType.MIN, result.queryType());
+    assertEquals("lg", result.value());
+    assertEquals(Integer.valueOf(1024), result.minWidth());
+    assertEquals("text-xl", result.utility());
+  }
+
+  @Test
+  void testProcessContainerQuery_SplitsUtilityInBracketForm() {
+    var result = ContainerQueryProcessor.processContainerQuery("@[640px]:text-xl");
+    assertEquals(ContainerQueryProcessor.QueryType.BREAKPOINT, result.queryType());
+    assertEquals(Integer.valueOf(640), result.minWidth());
+    assertEquals("text-xl", result.utility());
+  }
+
+  @Test
+  void testProcessContainerQuery_UnknownBreakpointName() {
+    var result = ContainerQueryProcessor.processContainerQuery("@min-nope:text-xl");
+    assertEquals(ContainerQueryProcessor.QueryType.MIN, result.queryType());
+    assertEquals("nope", result.value());
+    assertNull(result.cssEquivalent(), "an unknown name must not resolve to a width");
+    assertNull(result.minWidth());
+    assertFalse(result.isResolved());
+    assertEquals("text-xl", result.utility());
+  }
+
+  @Test
+  void testResolveSize_BreakpointsAndExplicitSizes() {
+    assertEquals(Integer.valueOf(640), ContainerQueryProcessor.resolveSize("sm"));
+    assertEquals(Integer.valueOf(1536), ContainerQueryProcessor.resolveSize("2xl"));
+    assertEquals(Integer.valueOf(640), ContainerQueryProcessor.resolveSize("640px"));
+    assertEquals(Integer.valueOf(320), ContainerQueryProcessor.resolveSize("20rem"));
+    assertEquals(Integer.valueOf(80), ContainerQueryProcessor.resolveSize("5em"));
+    assertEquals(Integer.valueOf(400), ContainerQueryProcessor.resolveSize("400"));
+    assertNull(ContainerQueryProcessor.resolveSize("nope"));
+    assertNull(ContainerQueryProcessor.resolveSize(null));
+  }
+
+  @Test
+  void testResolveSize_FollowsCustomBreakpoints() {
+    ContainerQueryProcessor.addBreakpoint("3xl", 1920);
+    try {
+      assertEquals(Integer.valueOf(1920), ContainerQueryProcessor.resolveSize("3xl"));
+      assertEquals(
+          "@container (min-width: 1920px)",
+          ContainerQueryProcessor.processContainerQuery("@min-3xl:text-xl").cssEquivalent());
+    } finally {
+      ContainerQueryProcessor.removeBreakpoint("3xl");
+    }
   }
 }

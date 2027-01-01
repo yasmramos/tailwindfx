@@ -17,6 +17,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `compileBatch` folds the ring tokens of a batch into a single border. A ring colour token
   carries the default 1px width, which overwrote an explicit `ring-<n>` compiled earlier, so
   `ring-2 ring-blue-500` drew a 1px ring; the explicit width now wins in either order (#289).
+- Container queries (`@min-lg:text-xl`, `@max-md:`, `@[640px]:`) now resolve breakpoint names
+  and explicit sizes, and `TwStyle.apply` binds them to the width of the nearest `Region`
+  ancestor: the utility is applied while the condition holds and removed when it stops. The
+  compiler no longer emits an `@container` declaration that JavaFX ignores, and an unknown size
+  (`@min-nope:`) is reported instead of silently producing a 0px query that matched every
+  container (#290).
 
 ## [0.1.3] - 2026-12-31
 

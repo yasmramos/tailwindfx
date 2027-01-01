@@ -1,6 +1,7 @@
 package io.github.yasmramos.tailwindfx.core;
 
 import io.github.yasmramos.tailwindfx.theme.ThemeConfig;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -42,11 +43,29 @@ public class ContainerQueryProcessor {
    *
    * @param isContainerQuery whether the token is a container query
    * @param queryType the type of query (MIN, MAX, BREAKPOINT)
-   * @param value the query value in pixels or breakpoint name
-   * @param cssEquivalent equivalent CSS container query syntax (for export)
+   * @param value the raw query value: a breakpoint name, an explicit size or a number
+   * @param cssEquivalent equivalent CSS container query syntax (for export), or {@code null} when
+   *     the value cannot be resolved to a width
+   * @param minWidth the resolved minimum width in pixels, or {@code null} for {@code @max-*} and
+   *     unresolvable values
+   * @param maxWidth the resolved maximum width in pixels, or {@code null} for {@code @min-*} and
+   *     unresolvable values
+   * @param utility the utility that follows the query in {@code @min-lg:text-xl}, or {@code null}
    */
   public record ContainerQueryResult(
-      boolean isContainerQuery, QueryType queryType, String value, String cssEquivalent) {}
+      boolean isContainerQuery,
+      QueryType queryType,
+      String value,
+      String cssEquivalent,
+      Integer minWidth,
+      Integer maxWidth,
+      String utility) {
+
+    /** Whether the query resolved to a width and therefore has a usable condition. */
+    public boolean isResolved() {
+      return cssEquivalent != null;
+    }
+  }
 
   /** Types of container queries supported. */
   public enum QueryType {
@@ -72,57 +91,107 @@ public class ContainerQueryProcessor {
   /**
    * Processes a container query token and returns detailed information.
    *
+   * <p>The token may carry the utility it guards, as in {@code @min-lg:text-xl}; the utility is
+   * returned separately and never takes part in the size resolution. Breakpoint names resolve
+   * through {@link #getBreakpoints()}, everything else must be an explicit size ({@code 640px},
+   * {@code 40rem}, {@code 640}).
+   *
    * @param token the container query token to process
-   * @return a ContainerQueryResult with processing details
+   * @return a ContainerQueryResult with processing details; its {@code cssEquivalent} is {@code
+   *     null} when the size cannot be resolved, so a typo cannot silently produce a query that
+   *     matches every container
    */
   public static ContainerQueryResult processContainerQuery(String token) {
     if (!isContainerQuery(token)) {
-      return new ContainerQueryResult(false, QueryType.UNKNOWN, null, null);
+      return new ContainerQueryResult(false, QueryType.UNKNOWN, null, null, null, null, null);
     }
 
-    // Handle @min-* queries
-    if (token.startsWith(MIN_PREFIX)) {
-      String value = token.substring(MIN_PREFIX.length());
-      int pixels = parseSizeValue(value);
-      String css = String.format("@container (min-width: %dpx)", pixels);
-      return new ContainerQueryResult(true, QueryType.MIN, value, css);
+    String query = token;
+    String utility = null;
+    int colon = topLevelColon(token);
+    if (colon > 0) {
+      query = token.substring(0, colon);
+      utility = token.substring(colon + 1);
     }
 
-    // Handle @max-* queries
-    if (token.startsWith(MAX_PREFIX)) {
-      String value = token.substring(MAX_PREFIX.length());
-      int pixels = parseSizeValue(value);
-      String css = String.format("@container (max-width: %dpx)", pixels);
-      return new ContainerQueryResult(true, QueryType.MAX, value, css);
+    if (query.startsWith(MIN_PREFIX)) {
+      return sized(query.substring(MIN_PREFIX.length()), QueryType.MIN, utility);
+    }
+
+    if (query.startsWith(MAX_PREFIX)) {
+      return sized(query.substring(MAX_PREFIX.length()), QueryType.MAX, utility);
     }
 
     // Handle @[breakpoint] queries (token already starts with @)
-    if (token.length() > 2 && token.charAt(1) == '[' && token.endsWith("]")) {
-      String breakpoint = token.substring(2, token.length() - 1);
-      Integer pixels = BREAKPOINTS.get(breakpoint);
-      if (pixels != null) {
-        String css = String.format("@container (min-width: %dpx)", pixels);
-        return new ContainerQueryResult(true, QueryType.BREAKPOINT, breakpoint, css);
-      }
-      // Custom breakpoint
-      int customPixels = parseSizeValue(breakpoint);
-      String css = String.format("@container (min-width: %dpx)", customPixels);
-      return new ContainerQueryResult(true, QueryType.BREAKPOINT, breakpoint, css);
+    if (query.length() > 2 && query.charAt(1) == '[' && query.endsWith("]")) {
+      return sized(query.substring(2, query.length() - 1), QueryType.BREAKPOINT, utility);
     }
 
     // Unknown container query format
-    return new ContainerQueryResult(true, QueryType.UNKNOWN, token, null);
+    return new ContainerQueryResult(true, QueryType.UNKNOWN, query, null, null, null, utility);
+  }
+
+  private static ContainerQueryResult sized(String value, QueryType type, String utility) {
+    Integer pixels = resolveSize(value);
+    if (pixels == null) {
+      return new ContainerQueryResult(true, type, value, null, null, null, utility);
+    }
+    String css =
+        String.format(
+            Locale.ROOT,
+            type == QueryType.MAX ? "@container (max-width: %dpx)" : "@container (min-width: %dpx)",
+            pixels);
+    boolean max = type == QueryType.MAX;
+    return new ContainerQueryResult(
+        true, type, value, css, max ? null : pixels, max ? pixels : null, utility);
+  }
+
+  /**
+   * Resolves a breakpoint name or an explicit size to pixels.
+   *
+   * @param value a breakpoint name ({@code lg}), an explicit size ({@code 640px}, {@code 40rem},
+   *     {@code 640}) or {@code null}
+   * @return the width in pixels, or {@code null} when the value cannot be resolved
+   */
+  public static Integer resolveSize(String value) {
+    if (value == null || value.isEmpty()) {
+      return null;
+    }
+    Integer breakpoint = BREAKPOINTS.get(value);
+    if (breakpoint != null) {
+      return breakpoint;
+    }
+    int pixels = parseSizeValue(value);
+    return pixels < 0 ? null : pixels;
+  }
+
+  /** Returns the index of the first {@code :} outside square brackets, or -1 when there is none. */
+  private static int topLevelColon(String token) {
+    int depth = 0;
+    for (int i = 0; i < token.length(); i++) {
+      char c = token.charAt(i);
+      if (c == '[') {
+        depth++;
+      } else if (c == ']') {
+        if (depth > 0) {
+          depth--;
+        }
+      } else if (c == ':' && depth == 0) {
+        return i;
+      }
+    }
+    return -1;
   }
 
   /**
    * Parses a size value string into pixels.
    *
    * @param value the size value string (e.g., "320", "20rem", "50%")
-   * @return the size in pixels
+   * @return the size in pixels, or -1 when the value is not a size this processor understands
    */
   private static int parseSizeValue(String value) {
     if (value == null || value.isEmpty()) {
-      return 0;
+      return -1;
     }
 
     // Handle pixel values
@@ -130,7 +199,7 @@ public class ContainerQueryProcessor {
       try {
         return Integer.parseInt(value.substring(0, value.length() - 2));
       } catch (NumberFormatException e) {
-        return 0;
+        return -1;
       }
     }
 
@@ -140,7 +209,7 @@ public class ContainerQueryProcessor {
         double rems = Double.parseDouble(value.substring(0, value.length() - 3));
         return (int) Math.round(rems * 16);
       } catch (NumberFormatException e) {
-        return 0;
+        return -1;
       }
     }
 
@@ -150,7 +219,7 @@ public class ContainerQueryProcessor {
         double ems = Double.parseDouble(value.substring(0, value.length() - 2));
         return (int) Math.round(ems * 16);
       } catch (NumberFormatException e) {
-        return 0;
+        return -1;
       }
     }
 
@@ -158,7 +227,7 @@ public class ContainerQueryProcessor {
     try {
       return Integer.parseInt(value);
     } catch (NumberFormatException e) {
-      return 0;
+      return -1;
     }
   }
 

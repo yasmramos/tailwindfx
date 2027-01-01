@@ -337,6 +337,12 @@ public final class JitCompiler {
           continue;
         }
 
+        // Container queries are applied at runtime by VariantManager; compiling them would only
+        // register a style class that has no rule, and "@container" is not valid inline CSS.
+        if (ContainerQueryProcessor.isContainerQuery(t)) {
+          continue;
+        }
+
         // Handle modifiers (!important, dark mode)
         String cleanToken = t;
 
@@ -516,11 +522,11 @@ public final class JitCompiler {
       return ScrollSnapProcessor.processScrollSnap(token);
     }
 
-    // Container Query Utilities
+    // Container queries have no inline-CSS equivalent: JavaFX ignores "@container", so emitting it
+    // produced a plausible-looking declaration that never applied. They are bound to the container
+    // width at runtime instead (VariantManager.bindContainerVariant).
     if (ContainerQueryProcessor.isContainerQuery(token)) {
-      ContainerQueryProcessor.ContainerQueryResult result =
-          ContainerQueryProcessor.processContainerQuery(token);
-      return result != null ? result.cssEquivalent() : null;
+      return null;
     }
 
     // Transition and Animation Utilities

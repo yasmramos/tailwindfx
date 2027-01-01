@@ -198,7 +198,13 @@ class VariantParserTest {
 
   @Test
   void testGetVariantType_unknown() {
+    assertEquals("container", VariantParser.getVariantType("@min-lg"));
+    assertEquals("container", VariantParser.getVariantType("@max-640px"));
+    assertEquals("container", VariantParser.getVariantType("@[lg]"));
+
     assertEquals("unknown", VariantParser.getVariantType("invalid-variant"));
+    assertEquals("unknown", VariantParser.getVariantType("@min-"));
+    assertEquals("unknown", VariantParser.getVariantType("@lg"));
     assertEquals("unknown", VariantParser.getVariantType(null));
   }
 

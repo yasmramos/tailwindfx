@@ -3,8 +3,13 @@ package io.github.yasmramos.tailwindfx.core;
 import io.github.yasmramos.tailwindfx.breakpoint.BreakpointManager;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.beans.value.ChangeListener;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.Region;
 
 /**
  * Variant Manager for TailwindFX — Handles variant application to JavaFX nodes.
@@ -24,6 +29,8 @@ import javafx.scene.Scene;
  * @see BreakpointManager
  */
 public class VariantManager {
+
+  private static final Logger LOG = Logger.getLogger(VariantManager.class.getName());
 
   /** Tracks nodes that need responsive variant updates per Scene */
   private static final Map<Scene, List<ResponsiveBinding>> responsiveNodes = new WeakHashMap<>();
@@ -545,6 +552,9 @@ public class VariantManager {
         case "arbitrary":
           applyArbitraryVariant(node, variant, utility, jitCompiler);
           break;
+        case "container":
+          bindContainerVariant(node, variant, utility, jitCompiler);
+          break;
         default:
           // Unknown variant, apply directly
           JitCompiler.CompileResult compileResult = jitCompiler.compile(utility);
@@ -552,6 +562,127 @@ public class VariantManager {
             applyStyle(node, compileResult.inlineStyle());
           }
       }
+    }
+  }
+
+  /**
+   * Binds a container-query variant ({@code @min-lg:}, {@code @max-640px:}, {@code @[lg]:}) to the
+   * width of the nearest {@link Region} ancestor and applies the utility while the condition holds.
+   *
+   * <p>JavaFX cannot express {@code @container} in inline CSS, so this is the only way the syntax
+   * can take effect. The container width is used instead of the node's own width so a utility that
+   * resizes the node cannot oscillate its own condition.
+   *
+   * @param node the target node
+   * @param variant the container query variant, e.g. {@code @min-lg}
+   * @param utility the utility to apply while the query matches
+   * @param jitCompiler JIT compiler for generating the style
+   */
+  public static void bindContainerVariant(
+      Node node, String variant, String utility, JitCompiler jitCompiler) {
+    if (node == null || variant == null || utility == null) {
+      return;
+    }
+
+    ContainerQueryProcessor.ContainerQueryResult query =
+        ContainerQueryProcessor.processContainerQuery(variant);
+    if (!query.isResolved()) {
+      LOG.log(
+          Level.WARNING,
+          "TailwindFX: container query ''{0}'' does not name a size (use a breakpoint, 640px or"
+              + " 40rem), the utility was not applied",
+          variant);
+      return;
+    }
+
+    JitCompiler.CompileResult result = jitCompiler.compile(utility);
+    if (result == null || !result.hasInlineStyle()) {
+      return;
+    }
+
+    new ContainerVariantBinding(node, query.minWidth(), query.maxWidth(), result.inlineStyle())
+        .attach();
+  }
+
+  /** Keeps one container-query utility in sync with the width of the node's container. */
+  private static final class ContainerVariantBinding {
+    private final Node node;
+    private final Integer minWidth;
+    private final Integer maxWidth;
+    private final String style;
+
+    private final ChangeListener<Number> widthListener = (obs, oldWidth, newWidth) -> sync();
+    private final ChangeListener<Parent> parentListener = (obs, oldParent, newParent) -> rebind();
+    private final ChangeListener<Scene> sceneListener =
+        (obs, oldScene, newScene) -> {
+          if (newScene == null) {
+            detach();
+          }
+        };
+
+    private Region container;
+    private boolean applied;
+
+    ContainerVariantBinding(Node node, Integer minWidth, Integer maxWidth, String style) {
+      this.node = node;
+      this.minWidth = minWidth;
+      this.maxWidth = maxWidth;
+      this.style = style;
+    }
+
+    void attach() {
+      node.parentProperty().addListener(parentListener);
+      node.sceneProperty().addListener(sceneListener);
+      rebind();
+    }
+
+    private void rebind() {
+      Region next = containerOf(node);
+      if (next == container) {
+        sync();
+        return;
+      }
+      if (container != null) {
+        container.widthProperty().removeListener(widthListener);
+      }
+      container = next;
+      if (container != null) {
+        container.widthProperty().addListener(widthListener);
+      }
+      sync();
+    }
+
+    private void sync() {
+      double width = container == null ? 0 : container.getWidth();
+      boolean active =
+          (minWidth == null || width >= minWidth) && (maxWidth == null || width <= maxWidth);
+      if (active == applied) {
+        return;
+      }
+      applied = active;
+      if (active) {
+        applyStyle(node, style);
+      } else {
+        removeStyle(node, style);
+      }
+    }
+
+    private void detach() {
+      if (container != null) {
+        container.widthProperty().removeListener(widthListener);
+        container = null;
+      }
+      node.parentProperty().removeListener(parentListener);
+      node.sceneProperty().removeListener(sceneListener);
+    }
+
+    private static Region containerOf(Node node) {
+      for (Parent parent = node.getParent(); parent != null; parent = parent.getParent()) {
+        if (parent instanceof Region region) {
+          return region;
+        }
+      }
+      return node instanceof Region region ? region : null;
     }
   }
 
