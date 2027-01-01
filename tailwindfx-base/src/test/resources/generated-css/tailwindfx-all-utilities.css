@@ -2858,85 +2858,85 @@
   -fx-opacity: 0.95;
 }
 .p-0 {
-  -fx-padding: 0px;
+  -fx-padding: 0px 0px 0px 0px;
 }
 .p-1 {
-  -fx-padding: 4px;
+  -fx-padding: 4px 4px 4px 4px;
 }
 .p-10 {
-  -fx-padding: 40px;
+  -fx-padding: 40px 40px 40px 40px;
 }
 .p-11 {
-  -fx-padding: 44px;
+  -fx-padding: 44px 44px 44px 44px;
 }
 .p-12 {
-  -fx-padding: 48px;
+  -fx-padding: 48px 48px 48px 48px;
 }
 .p-14 {
-  -fx-padding: 56px;
+  -fx-padding: 56px 56px 56px 56px;
 }
 .p-16 {
-  -fx-padding: 64px;
+  -fx-padding: 64px 64px 64px 64px;
 }
 .p-2 {
-  -fx-padding: 8px;
+  -fx-padding: 8px 8px 8px 8px;
 }
 .p-20 {
-  -fx-padding: 80px;
+  -fx-padding: 80px 80px 80px 80px;
 }
 .p-24 {
-  -fx-padding: 96px;
+  -fx-padding: 96px 96px 96px 96px;
 }
 .p-28 {
-  -fx-padding: 112px;
+  -fx-padding: 112px 112px 112px 112px;
 }
 .p-3 {
-  -fx-padding: 12px;
+  -fx-padding: 12px 12px 12px 12px;
 }
 .p-32 {
-  -fx-padding: 128px;
+  -fx-padding: 128px 128px 128px 128px;
 }
 .p-36 {
-  -fx-padding: 144px;
+  -fx-padding: 144px 144px 144px 144px;
 }
 .p-4 {
-  -fx-padding: 16px;
+  -fx-padding: 16px 16px 16px 16px;
 }
 .p-40 {
-  -fx-padding: 160px;
+  -fx-padding: 160px 160px 160px 160px;
 }
 .p-44 {
-  -fx-padding: 176px;
+  -fx-padding: 176px 176px 176px 176px;
 }
 .p-48 {
-  -fx-padding: 192px;
+  -fx-padding: 192px 192px 192px 192px;
 }
 .p-5 {
-  -fx-padding: 20px;
+  -fx-padding: 20px 20px 20px 20px;
 }
 .p-52 {
-  -fx-padding: 208px;
+  -fx-padding: 208px 208px 208px 208px;
 }
 .p-56 {
-  -fx-padding: 224px;
+  -fx-padding: 224px 224px 224px 224px;
 }
 .p-6 {
-  -fx-padding: 24px;
+  -fx-padding: 24px 24px 24px 24px;
 }
 .p-60 {
-  -fx-padding: 240px;
+  -fx-padding: 240px 240px 240px 240px;
 }
 .p-64 {
-  -fx-padding: 256px;
+  -fx-padding: 256px 256px 256px 256px;
 }
 .p-7 {
-  -fx-padding: 28px;
+  -fx-padding: 28px 28px 28px 28px;
 }
 .p-8 {
-  -fx-padding: 32px;
+  -fx-padding: 32px 32px 32px 32px;
 }
 .p-9 {
-  -fx-padding: 36px;
+  -fx-padding: 36px 36px 36px 36px;
 }
 .pb-0 {
   -fx-padding: 0px 0px 0px 0px;
