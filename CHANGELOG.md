@@ -7,6 +7,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Refresh the contributor guide with a live good first issue search, current ticket labels,
+  and links to completed work (#245).
+
 ### Fixed
 
 - `compileBatch` folds the ring tokens of a batch into a single border. A ring colour token
