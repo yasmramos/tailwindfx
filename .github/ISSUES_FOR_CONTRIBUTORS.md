@@ -7,87 +7,76 @@ This document contains curated issues for contributors at all levels.
 The following issues have been completed and merged into the main branch:
 
 - ~~**1. Add Missing Cursor Utilities** - Implemented in v0.1.0~~
-- ~~**2. Add User-Select Utilities** - Implemented in Styles.java~~
+- ~~**2. Add User-Select Utilities** - Implemented in [Styles.java](../tailwindfx-base/src/main/java/io/github/yasmramos/tailwindfx/style/Styles.java)~~
 - ~~**3. Add Resize Utilities** - Implemented in v0.1.0~~
-- ~~**4. Document TwAnimation Class** - docs/TwAnimation.md created~~
-- ~~**5. Add Unit Tests for ColorPalette** - ColorPaletteTest.java added with 80%+ coverage~~
-- ~~**6. Create Example Project** - basic-app and demo-app examples created~~
-- ~~**7. Add Touch-Action Utilities** - Implemented in Styles.java~~
-- ~~**8. Fix Typos in Documentation** - README.md and CONTRIBUTING.md reviewed~~
+- ~~**4. Document TwAnimation Class** - [docs/TwAnimation.md](../docs/TwAnimation.md) created~~
+- ~~**5. Add Unit Tests for ColorPalette** - [ColorPaletteTest.java](../tailwindfx-base/src/test/java/io/github/yasmramos/tailwindfx/color/ColorPaletteTest.java) added with 80%+ coverage~~
+- ~~**6. Create Example Project** - [basic-app](../examples/basic-app) and [demo-app](../examples/demo-app) examples created~~
+- ~~**7. Add Touch-Action Utilities** - Implemented in [Styles.java](../tailwindfx-base/src/main/java/io/github/yasmramos/tailwindfx/style/Styles.java)~~
+- ~~**8. Fix Typos in Documentation** - [README.md](../README.md) and [CONTRIBUTING.md](../CONTRIBUTING.md) reviewed~~
 - ~~**9. Optimize JitCompiler Cache Performance** - LRU cache with ReadWriteLock implemented~~
 - ~~**10. Add Container Queries Support** - ContainerQuery class implemented~~
-- ~~**12. Implement Scroll-Snap Utilities** - Implemented in Styles.java~~
-- ~~**14. Implement Columns Utilities** - Implemented in Styles.java~~
+- ~~**12. Implement Scroll-Snap Utilities** - Implemented in [Styles.java](../tailwindfx-base/src/main/java/io/github/yasmramos/tailwindfx/style/Styles.java)~~
+- ~~**14. Implement Columns Utilities** - Implemented in [Styles.java](../tailwindfx-base/src/main/java/io/github/yasmramos/tailwindfx/style/Styles.java)~~
 
 ---
 
 ## 🟢 Good First Issues (Perfect for Newcomers)
 
-### None Currently Available
-
-All good first issues have been resolved! Check back soon for new opportunities, or consider tackling a medium-level issue with guidance from maintainers.
+Browse the [open, unclaimed good first issues](https://github.com/yasmramos/tailwindfx/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20-label%3A%22in%20progress%22).
 
 ---
 
 ## 🟡 Medium Issues (Some Experience Required)
 
-### 11. Create CLI Tool for CSS Scanning
-**Difficulty:** Intermediate  
-**Labels:** `enhancement`, `tooling`, `cli`  
-**Description:** Build a CLI tool that scans Java/FXML files and reports unused CSS utilities.  
-**Expected:** `java -jar tailwindfx-cli.jar scan --input src/ --output report.json`
+### [#13 Create CLI tool to scan and report unused CSS utilities](https://github.com/yasmramos/tailwindfx/issues/13)
 
-### 13. Add E-commerce Example
-**Difficulty:** Intermediate  
-**Labels:** `example`, `documentation`  
-**Description:** Create a complete e-commerce product page example with cart, product grid, and filters.  
-**Files:** `examples/ecommerce/`  
-**Expected:** Full working demo with multiple screens.
+**Labels:** `enhancement`, `help wanted`, `tooling`
 
-### 15. Add Theme Customization UI
-**Difficulty:** Intermediate  
-**Labels:** `enhancement`, `ui`, `theme`  
-**Description:** Create a runtime theme customization panel (color picker, font selector, preview).  
-**Files:** `src/main/java/io/github/yasmramos/tailwindfx/theme/ThemeCustomizer.java`  
-**Expected:** Modal dialog with live preview.
+Scan Java and FXML files and report which CSS utilities are unused.
+
+### Completed work
+
+- [#30 E-commerce demo](https://github.com/yasmramos/tailwindfx/issues/30) — Browse the [example application](../examples/ecommerce-demo/).
+- [#32 Theme customization UI](https://github.com/yasmramos/tailwindfx/issues/32) — See the [theme customization panel](../tailwindfx-base/src/main/java/io/github/yasmramos/tailwindfx/theme/ThemeCustomizationPanel.java).
 
 ---
 
 ## 🔴 Advanced Issues (Experienced Contributors)
 
-### 16. IntelliJ IDEA Plugin
-**Difficulty:** Advanced  
-**Labels:** `enhancement`, `plugin`, `ide`  
-**Description:** Develop an IntelliJ plugin providing autocomplete, linting, and preview for TailwindFX utilities.  
-**Skills:** IntelliJ Platform SDK, Java, CSS  
+### [#33 Develop IntelliJ IDEA Plugin](https://github.com/yasmramos/tailwindfx/issues/33)
+
+**Labels:** `enhancement`, `advanced`, `plugin`, `ide`\
+**Description:** Develop an IntelliJ plugin providing autocomplete, linting, and preview for TailwindFX utilities.\
+**Skills:** IntelliJ Platform SDK, Java, CSS\
 **Expected:** Autocomplete suggestions, real-time validation, color preview.
 
-### 17. Hot-Reload Development Server
-**Difficulty:** Advanced  
-**Labels:** `enhancement`, `devtools`, `hot-reload`  
-**Description:** Implement a file watcher that automatically recompiles and applies CSS changes during development.  
-**Files:** `tailwindfx-base/src/main/java/io/github/yasmramos/tailwindfx/TwInstall.java` (stylesheet watch support)  
+### [#34 Implement Hot-Reload Development Server](https://github.com/yasmramos/tailwindfx/issues/34)
+
+**Labels:** `enhancement`, `advanced`, `devtools`, `hot-reload`\
+**Description:** Implement a file watcher that automatically recompiles and applies CSS changes during development.\
+**Files:** [TwInstall.java](../tailwindfx-base/src/main/java/io/github/yasmramos/tailwindfx/TwInstall.java) (stylesheet watch support)\
 **Expected:** Sub-second reload on CSS file changes.
 
-### 18. Visual Builder Tool
-**Difficulty:** Advanced  
-**Labels:** `enhancement`, `tooling`, `gui`  
-**Description:** Create a drag-and-drop visual builder for designing JavaFX layouts with TailwindFX utilities.  
-**Skills:** JavaFX, CSS, UI/UX  
+### [#35 Create Visual Builder Tool](https://github.com/yasmramos/tailwindfx/issues/35)
+
+**Labels:** `enhancement`, `advanced`, `tooling`, `gui`\
+**Description:** Create a drag-and-drop visual builder for designing JavaFX layouts with TailwindFX utilities.\
+**Skills:** JavaFX, CSS, UI/UX\
 **Expected:** Standalone application that exports Java/FXML code.
 
-### 19. Accessibility Improvements
-**Difficulty:** Advanced  
-**Labels:** `accessibility`, `enhancement`, `a11y`  
-**Description:** Audit and improve accessibility support (ARIA labels, focus states, reduced motion).  
-**Files:** Multiple - framework-wide  
+### [#36 Accessibility Improvements (WCAG 2.1 AA)](https://github.com/yasmramos/tailwindfx/issues/36)
+
+**Labels:** `enhancement`, `advanced`, `accessibility`, `a11y`\
+**Description:** Audit and improve accessibility support (ARIA labels, focus states, reduced motion).\
+**Files:** Multiple - framework-wide\
 **Expected:** WCAG 2.1 AA compliance checklist completed.
 
-### 20. Performance Benchmarking Suite
-**Difficulty:** Advanced  
-**Labels:** `performance`, `benchmark`, `tests`  
-**Description:** Create automated performance benchmarks comparing TailwindFX vs manual CSS styling.  
-**Files:** `src/test/java/io/github/yasmramos/tailwindfx/perf/`  
+### [#37 Performance Benchmarking Suite](https://github.com/yasmramos/tailwindfx/issues/37)
+
+**Labels:** `performance`, `advanced`, `tests`, `benchmark`\
+**Description:** Create automated performance benchmarks comparing TailwindFX vs manual CSS styling.\
+**Files:** [JMH benchmark module](../tailwindfx-benchmarks/) (build with Maven profile `-P benchmarks`)\
 **Expected:** CI integration with performance regression detection.
 
 ---
