@@ -258,6 +258,10 @@ public final class LayoutApplier {
         return; // Malformed bracket syntax - skip silently (parseTailwindValue logs in debug)
       }
       px = parseCssValue(token.substring(start, end));
+    } else if (token.endsWith("-px")) {
+      // Tailwind's hairline value: m-px is one pixel, not one spacing unit, so it must not be
+      // multiplied by TwConfig.unit().
+      px = 1;
     } else {
       // Numeric Tailwind scale value (m-4): parseTailwindValue returns scale units, convert once.
       double value = parseTailwindValue(token);
