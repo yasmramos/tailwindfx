@@ -91,6 +91,30 @@ class StyleResolverTest {
   }
 
   @Test
+  void testResolveHairlineSpacingValue() {
+    // Tailwind's "px" is the literal 1px, for every family that takes a spacing value.
+    for (String token :
+        new String[] {
+          "p-px", "px-px", "py-px", "pt-px", "pr-px", "pb-px", "pl-px",
+          "m-px", "mx-px", "my-px", "mt-px", "mr-px", "mb-px", "ml-px",
+          "gap-px", "gap-x-px", "gap-y-px", "space-x-px", "space-y-px",
+          "w-px", "h-px", "min-w-px", "min-h-px", "max-w-px", "max-h-px",
+          "translate-x-px", "translate-y-px", "inset-px", "top-px", "size-px"
+        }) {
+      assertEquals("1px", resolver.resolve(StyleToken.parse(token)), token);
+    }
+    assertEquals("-1px", resolver.resolve(StyleToken.parse("-p-px")), "-p-px");
+    assertEquals("-1px", resolver.resolve(StyleToken.parse("-mt-px")), "-mt-px");
+  }
+
+  @Test
+  void testResolveHairlineDoesNotLeakIntoOtherPrefixes() {
+    // "px" stays an unknown value where it is not a spacing value.
+    assertNull(resolver.resolve(StyleToken.parse("border-px")));
+    assertNull(resolver.resolve(StyleToken.parse("bg-px")));
+  }
+
+  @Test
   void testResolveUnknownToken() {
     StyleToken token = StyleToken.parse("unknown-token");
     String result = resolver.resolve(token);

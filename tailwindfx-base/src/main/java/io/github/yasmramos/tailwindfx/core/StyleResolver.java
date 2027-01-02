@@ -189,7 +189,26 @@ public final class StyleResolver {
     return token.arbitraryVal;
   }
 
+  /**
+   * Prefixes whose {@code px} value means one pixel (Tailwind's hairline value): spacing, gaps,
+   * insets, dimensions and translations. The value travels through here so every family resolves
+   * it the same way; prefixes without a CSS property (insets, margins) still degrade to a style
+   * class and are applied programmatically.
+   */
+  private static final Set<String> HAIRLINE_PREFIXES =
+      Set.of(
+          "p", "px", "py", "pt", "pr", "pb", "pl",
+          "m", "mx", "my", "mt", "mr", "mb", "ml",
+          "gap", "gap-x", "gap-y", "space-x", "space-y",
+          "top", "right", "bottom", "left", "inset", "inset-x", "inset-y",
+          "w", "h", "min-w", "min-h", "max-w", "max-h", "size", "translate");
+
   private String resolveNamed(StyleToken token) {
+    // Tailwind's "px" is the literal value 1px, not a color or a dimension keyword. Without this
+    // branch the token stayed unknown and p-px/gap-px/w-px were silent no-ops.
+    if ("px".equals(token.namedValue) && HAIRLINE_PREFIXES.contains(token.prefix)) {
+      return token.negative ? "-1px" : "1px";
+    }
     return propertyMapper.resolveNamedValue(token.prefix, token.namedValue);
   }
 

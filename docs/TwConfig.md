@@ -23,6 +23,9 @@ The unit size is the base multiplier for spacing utilities. By default, it's set
 - `p-2` = 8px (2 × 4)
 - `p-4` = 16px (4 × 4)
 
+The `px` value is the exception: it is Tailwind's hairline and always means exactly one pixel,
+independently of the unit, so `p-px` = `gap-px` = `w-px` = 1px (and `-mt-px` = -1px).
+
 ```java
 // Get current unit size
 double currentUnit = TwConfig.unit(); // Returns 4.0 by default

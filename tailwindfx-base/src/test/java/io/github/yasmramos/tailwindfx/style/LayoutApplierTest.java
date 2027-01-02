@@ -74,6 +74,35 @@ public class LayoutApplierTest extends ApplicationTest {
   }
 
   @Test
+  public void testApplyMarginHairlineValue() {
+    Label node = new Label("margin-hairline-test");
+    interact(() -> hBox.getChildren().add(node));
+
+    LayoutApplier.applyLayoutDependentStyles(node, Arrays.asList("m-px"));
+
+    Insets hboxMargin = HBox.getMargin(node);
+    assertNotNull(hboxMargin, "HBox margin should be set for m-px");
+    // Tailwind's px is one pixel, not one spacing unit: it must not scale with TwConfig.unit().
+    assertEquals(1.0, hboxMargin.getTop(), 0.1, "m-px should produce a 1px top margin");
+    assertEquals(1.0, hboxMargin.getRight(), 0.1, "m-px should produce a 1px right margin");
+    assertEquals(1.0, hboxMargin.getBottom(), 0.1, "m-px should produce a 1px bottom margin");
+    assertEquals(1.0, hboxMargin.getLeft(), 0.1, "m-px should produce a 1px left margin");
+  }
+
+  @Test
+  public void testApplyNegativeMarginHairlineValue() {
+    Label node = new Label("negative-margin-hairline-test");
+    interact(() -> hBox.getChildren().add(node));
+
+    LayoutApplier.applyLayoutDependentStyles(node, Arrays.asList("-mt-px"));
+
+    Insets hboxMargin = HBox.getMargin(node);
+    assertNotNull(hboxMargin, "HBox margin should be set for -mt-px");
+    assertEquals(-1.0, hboxMargin.getTop(), 0.1, "-mt-px should produce a -1px top margin");
+    assertEquals(0.0, hboxMargin.getLeft(), 0.1, "-mt-px must only touch the top inset");
+  }
+
+  @Test
   public void testApplyMarginArbitraryValue() {
     Label node = new Label("margin-arbitrary-test");
     interact(() -> hBox.getChildren().add(node));

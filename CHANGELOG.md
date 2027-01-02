@@ -23,6 +23,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   compiler no longer emits an `@container` declaration that JavaFX ignores, and an unknown size
   (`@min-nope:`) is reported instead of silently producing a 0px query that matched every
   container (#290).
+- The `px` spacing value resolves to one pixel: `p-px`, the side and axis forms (`px-px`,
+  `pt-px`, ...), `gap-px`, `w-px`, `h-px`, `min-w-px`, `max-h-px`, `translate-x-px` and the
+  negative `-mt-px` now compile instead of staying unknown and silently applying nothing. The
+  value is a literal pixel, so it does not scale with `TwConfig.unit()`; margins follow the same
+  rule (#288).
 
 ## [0.1.3] - 2026-12-31
 

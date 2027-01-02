@@ -547,4 +547,72 @@ class JitCompilerTest {
       assertFalse(result.inlineStyle().contains("@container"), result.inlineStyle());
     }
   }
+
+  @Nested
+  @DisplayName("Hairline (px) spacing value")
+  class HairlineValueTests {
+
+    @Test
+    @DisplayName("Should resolve p-px to a single pixel of padding")
+    void testPaddingHairline() {
+      assertEquals("-fx-padding: 1px;", JitCompiler.compile("p-px").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should resolve the axis and side padding forms")
+    void testPaddingAxisHairline() {
+      assertEquals("-fx-padding: 0px 1px 0px 1px;", JitCompiler.compile("px-px").inlineStyle());
+      assertEquals("-fx-padding: 1px 0px 1px 0px;", JitCompiler.compile("py-px").inlineStyle());
+      assertEquals("-fx-padding: 0px 0px 0px 1px;", JitCompiler.compile("pl-px").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should merge the hairline with the other padding of a batch")
+    void testPaddingHairlineMergesInBatch() {
+      assertEquals(
+          "-fx-padding: 1px 16px 1px 16px;",
+          JitCompiler.compileBatch("py-px", "px-4").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should resolve gap-px on both axes")
+    void testGapHairline() {
+      assertEquals("-fx-hgap: 1px; -fx-vgap: 1px;", JitCompiler.compile("gap-px").inlineStyle());
+      assertEquals("-fx-hgap: 1px;", JitCompiler.compile("gap-x-px").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should resolve the size and translate forms")
+    void testDimensionHairline() {
+      assertEquals("-fx-pref-width: 1px;", JitCompiler.compile("w-px").inlineStyle());
+      assertEquals("-fx-pref-height: 1px;", JitCompiler.compile("h-px").inlineStyle());
+      assertEquals("-fx-min-width: 1px;", JitCompiler.compile("min-w-px").inlineStyle());
+      assertEquals("-fx-max-height: 1px;", JitCompiler.compile("max-h-px").inlineStyle());
+      assertEquals("-fx-translate-x: 1px;", JitCompiler.compile("translate-x-px").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should honour the negative form")
+    void testNegativeHairline() {
+      assertEquals("-fx-padding: -1px;", JitCompiler.compile("-p-px").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should not change the other spacing spellings")
+    void testOtherSpacingValuesUnchanged() {
+      assertEquals("-fx-padding: 1px;", JitCompiler.compile("p-[1px]").inlineStyle());
+      assertEquals("-fx-padding: 2px;", JitCompiler.compile("p-0.5").inlineStyle());
+      assertEquals("-fx-padding: 0px;", JitCompiler.compile("p-0").inlineStyle());
+      assertEquals("-fx-padding: 16px;", JitCompiler.compile("p-4").inlineStyle());
+    }
+
+    @Test
+    @DisplayName("Should report the hairline token as known with a real declaration")
+    void testHairlineIsKnown() {
+      var result = JitCompiler.compile("p-px");
+      assertTrue(result.isKnown());
+      assertTrue(result.hasInlineStyle());
+      assertTrue(result.cssClass() == null || result.cssClass().isEmpty(), "no class fallback");
+    }
+  }
 }
