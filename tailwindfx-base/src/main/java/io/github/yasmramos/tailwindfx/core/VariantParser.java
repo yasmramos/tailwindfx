@@ -205,6 +205,11 @@ public class VariantParser {
       return true;
     }
 
+    // Container query variant: @min-lg, @max-640px, @[lg]
+    if (isContainerQueryVariant(variant)) {
+      return true;
+    }
+
     // Known variant
     return ALL_VARIANTS.contains(variant);
   }
@@ -256,9 +261,25 @@ public class VariantParser {
     if (GROUP_VARIANTS.contains(variant)) return "group";
     if (SCREEN_VARIANTS.contains(variant)) return "screen";
     if (THEME_VARIANTS.contains(variant)) return "theme";
+    if (isContainerQueryVariant(variant)) return "container";
     if (variant.startsWith("[") && variant.endsWith("]")) return "arbitrary";
 
     return "unknown";
+  }
+
+  /**
+   * Checks if a variant is a container query ({@code @min-lg}, {@code @max-640px}, {@code @[lg]}).
+   * JavaFX has no container queries in CSS, so these are applied against the container width at
+   * runtime instead of being compiled to a stylesheet rule.
+   */
+  public static boolean isContainerQueryVariant(String variant) {
+    if (variant == null || variant.length() < 2) {
+      return false;
+    }
+    if (variant.startsWith("@min-") || variant.startsWith("@max-")) {
+      return variant.length() > 5;
+    }
+    return variant.startsWith("@[") && variant.endsWith("]");
   }
 
   /** Converts a variant to its equivalent CSS selector. */
